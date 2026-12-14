@@ -110,6 +110,50 @@ blockquote{margin:0;background:var(--card);border-left:2px solid var(--em);borde
 footer{background:radial-gradient(60% 120% at 100% 100%,rgb(255 20 102 / .2),transparent 70%),var(--sunk);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
 footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--mute);font-size:14px}footer .sig img{height:18px;width:auto}
+
+.photo{margin:0;position:relative;justify-self:center;width:min(100%,440px)}
+.photo::before{content:"";position:absolute;inset:-2px;border-radius:30px;background:linear-gradient(140deg,var(--em),var(--violet) 55%,var(--ok));z-index:0;filter:blur(0)}
+.photo::after{content:"";position:absolute;inset:8% -6% -6% 8%;border-radius:40px;background:radial-gradient(closest-side,rgb(255 20 102 / .45),transparent);z-index:-1;filter:blur(30px)}
+.photo img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:28px;border:2px solid transparent}
+.tgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:24px}
+.tg{background:linear-gradient(158deg,rgb(255 255 255 / .07),rgb(255 255 255 / .012)),var(--card);border:1px solid rgb(255 255 255 / .09);border-radius:18px;padding:18px}
+.tg h3{font-size:16px;margin-bottom:12px;color:var(--soft)}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px 6px 8px;font-size:14px;font-weight:600}
+.ic{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;background:rgb(255 255 255 / .06);color:#fff}
+.ic svg{width:15px;height:15px;fill:currentColor}
+.ic.mono{font:800 10px/1 "Inter",sans-serif;background:var(--em);letter-spacing:-.02em}
+.marquee{margin-top:36px;overflow:hidden;border-block:1px solid var(--line);padding-block:18px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:run 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--soft);white-space:nowrap}
+.track .ic{width:34px;height:34px;border-radius:10px}.track .ic svg{width:20px;height:20px}.track .ic.mono{font-size:13px}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;gap:18px 32px}.track .dup{display:none}}
+
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,20rem);gap:56px 28px;align-items:center}
+@media(max-width:1000px){.ba{grid-template-columns:minmax(0,1fr)}.baarrow{transform:rotate(90deg);justify-self:center}}
+.bacard{position:relative;border-radius:24px;padding:44px 32px 34px;background:linear-gradient(158deg,rgb(255 255 255 / .07),rgb(255 255 255 / .012)),var(--card);border:1px solid rgb(255 255 255 / .09);overflow:hidden}
+.bacard:not(.neon)::after{content:"";position:absolute;right:-90px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgb(34 211 238 / .3),transparent 65%);pointer-events:none}
+.bacard.neon{overflow:visible;background:rgb(12 10 26 / .72);border:1.5px solid var(--em);box-shadow:0 0 0 1px rgb(255 20 102 / .25),0 0 40px -6px rgb(255 20 102 / .55),inset 0 0 30px -12px rgb(255 20 102 / .5)}
+.batab{position:absolute;top:-17px;left:50%;transform:translateX(-50%);z-index:2;border-radius:999px;padding:7px 24px;font-weight:700;font-size:15px;background:#20233a;border:1px solid rgb(255 255 255 / .12);color:rgb(255 255 255 / .9)}
+.bacard:not(.neon){overflow:visible}
+.bacard:not(.neon) .batab{box-shadow:0 8px 26px -14px #000}
+.batab.pink{background:linear-gradient(135deg,#ff3b7f,#ff0f5f);border:0;color:#fff;box-shadow:0 8px 26px -8px rgb(255 20 102 / .9)}
+.ba ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.ba li{display:flex;align-items:center;gap:16px;font-size:16px;color:rgb(255 255 255 / .9)}
+.ba li i{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid rgb(255 255 255 / .22);background:rgb(255 255 255 / .04);color:rgb(255 255 255 / .85)}
+.ba li i.p{border-color:rgb(255 20 102 / .55);background:rgb(255 20 102 / .18);color:var(--em-d);box-shadow:0 0 16px -4px rgb(255 20 102 / .8)}
+.ba li svg{width:16px;height:16px}
+.bain{display:flex;align-items:center;gap:20px}
+.clock{width:104px;margin-left:auto;flex:none}
+@media(max-width:520px){.clock{display:none}}
+.baarrow{width:54px;height:54px;color:var(--ok);filter:drop-shadow(0 0 10px rgb(34 211 238 / .8))}
+.balead .eyebrow{display:block;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.balead h2{font-size:clamp(30px,3.4vw,44px);margin:0}.balead h2 span{color:var(--em)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.why div{background:linear-gradient(158deg,rgb(255 255 255 / .07),rgb(255 255 255 / .012)),var(--card);border:1px solid rgb(255 255 255 / .09);border-radius:18px;padding:22px}
+.why h3{font-size:19px;margin-bottom:8px}.why p{margin:0;color:var(--soft);font-size:16px}
 </style>
 </head>
 <body>
@@ -138,30 +182,46 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
       <p class="small" style="margin-top:18px">Anna Jansen · automatizace a AI pro byznys</p>
     </div>
 
-    <div class="screen" aria-label="Náhled aplikace marketingového oddělení">
-      <div class="app">
-        <div class="side">
-          <b>Strategie</b><b>Brand Voice</b><b>Content Studio</b><b>Lead Generation</b><b>CRM</b><b class="on">Analytics</b><b>Automatizace</b>
-        </div>
-        <div class="main">
-          <div class="kpis">
-            <div class="kpi"><span>Registrace</span><strong>412</strong> <em>+18 %</em></div>
-            <div class="kpi"><span>CAC</span><strong>2 340 Kč</strong> <em>−9 %</em></div>
-            <div class="kpi"><span>ROAS</span><strong>3,8×</strong> <em>+0,4</em></div>
-          </div>
-          <div class="bars" aria-hidden="true">
-            <div style="height:38%"></div><div style="height:45%"></div><div style="height:41%"></div><div style="height:52%"></div><div style="height:58%"></div><div style="height:55%"></div><div style="height:66%"></div><div style="height:71%"></div><div class="hi" style="height:84%"></div>
-          </div>
-          <div class="feed">
-            <div><span class="dot"></span>Rozhovor → článek, newsletter, 3× LinkedIn, scénář reels</div>
-            <div><span class="dot p"></span>Nový lead: účetní kancelář, 14 klientů, skóre 82/100</div>
-            <div><span class="dot"></span>Pondělní report odeslán vedení v 7:00</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <figure class="photo"><img src="media/anna.webp" alt="Anna Jansen" width="720" height="958"></figure>
   </div>
 </header>
+
+<section class="band" id="nastroje">
+  <div class="wrap">
+    <h2>Co umím propojit</h2>
+    <p class="lead">Marketingové nástroje, ze kterých stahuji data do jednoho přehledu a nad kterými stavím automatizace.</p>
+    <div class="tgroups" id="tgroups"></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+</section>
+
+<section class="band" id="vysledek">
+  <div class="wrap ba">
+    <div class="bacard"><span class="batab">Před</span>
+      <ul><li><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Ruční přepisování dokladů</li><li><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Data z deseti nástrojů zvlášť</li><li><i class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Report v Excelu do noci</li></ul>
+    </div>
+    <svg class="baarrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="bacard neon"><span class="batab pink">Po</span>
+      <div class="bain"><ul><li><i class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Automaticky</li><li><i class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Okamžitě</li><li><i class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Bez námahy</li></ul>
+      <svg class="clock" viewBox="0 0 86 64" fill="none" aria-hidden="true"><defs><linearGradient id="ck" x1="0" y1="56" x2="80" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff1466"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#ck)" stroke-width="3.4" stroke-linecap="round"><path d="M2 20h18"/><path d="M0 32h22"/><path d="M4 44h16"/></g><circle cx="56" cy="32" r="22" stroke="url(#ck)" stroke-width="3.4" stroke-dasharray="112 26" stroke-linecap="round"/><path d="M56 18v14l10 7" stroke="url(#ck)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="balead"><span class="eyebrow">Výsledek</span><h2>Více času<br>na to, <span>co má smysl</span></h2></div>
+  </div>
+</section>
+
+<section class="band" id="proc">
+  <div class="wrap">
+    <h2>Proč spolupracovat se mnou</h2>
+    <div class="why">
+      <div><h3>Propojím marketing a techniku</h3><p>Rozumím kampaním, obsahu i datům a umím je spojit do jednoho systému. Nemusíte překládat mezi marketingem a IT.</p></div>
+      <div><h3>Ukazuji funkční věci, ne slajdy</h3><p>Všechno na tomhle webu si můžete vyzkoušet. Stejně pracuji i s klienty: nejdřív malá funkční verze, pak rozšíření.</p></div>
+      <div><h3>Rozumím účetním dokladům</h3><p>Vytěžování faktur, párování plateb, třídění dokladů. Vím, co musí sedět, aby účetní výstupu věřila.</p></div>
+      <div><h3>Člověk má poslední slovo</h3><p>Automatizace připraví, zkontroluje a navrhne. Odeslání, zaúčtování a schválení zůstává na člověku.</p></div>
+      <div><h3>Důvěrná data zůstávají důvěrná</h3><p>Klientská data ani interní know-how nezveřejňuji. Proto tady všechno běží na fiktivní značce a modelových datech.</p></div>
+      <div><h3>Systém, ne jednorázovka</h3><p>Stavím automatizace, které běží každý den, mají jasná pravidla a dají se předat dalším lidem v týmu.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="band pinkband">
   <div class="wrap claim">
@@ -271,6 +331,15 @@ const top3=[
 ];
 document.getElementById('three').innerHTML=top3.map(t=>`<div class="prio"><div class="h"><h3>${t[0]}</h3><span class="t">${t[1]}</span></div><div class="meter"><i style="width:${t[2]}%"></i></div><p>${t[3]}</p></div>`).join('')+'<p class="small" style="grid-column:1/-1">Časy jsou odhad přípravy s AI.</p>';
 
+
+const IC={"meta": "M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z", "googleads": "M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z", "openai": "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z", "posthog": "M9.854 14.5 5 9.647.854 5.5A.5.5 0 0 0 0 5.854V8.44a.5.5 0 0 0 .146.353L5 13.647l.147.146L9.854 18.5l.146.147v-.049c.065.03.134.049.207.049h2.586a.5.5 0 0 0 .353-.854L9.854 14.5zm0-5-4-4a.487.487 0 0 0-.409-.144.515.515 0 0 0-.356.21.493.493 0 0 0-.089.288V8.44a.5.5 0 0 0 .147.353l9 9a.5.5 0 0 0 .853-.354v-2.585a.5.5 0 0 0-.146-.354l-5-5zm1-4a.5.5 0 0 0-.854.354V8.44a.5.5 0 0 0 .147.353l4 4a.5.5 0 0 0 .853-.354V9.854a.5.5 0 0 0-.146-.354l-4-4zm12.647 11.515a3.863 3.863 0 0 1-2.232-1.1l-4.708-4.707a.5.5 0 0 0-.854.354v6.585a.5.5 0 0 0 .5.5H23.5a.5.5 0 0 0 .5-.5v-.6c0-.276-.225-.497-.499-.532zm-5.394.032a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zM.854 15.5a.5.5 0 0 0-.854.354v2.293a.5.5 0 0 0 .5.5h2.293c.222 0 .39-.135.462-.309a.493.493 0 0 0-.109-.545L.854 15.501zM5 14.647.854 10.5a.5.5 0 0 0-.854.353v2.586a.5.5 0 0 0 .146.353L4.854 18.5l.146.147h2.793a.5.5 0 0 0 .353-.854L5 14.647z", "googlesearchconsole": "M8.548 1.156L6.832 2.872v1.682h1.716zm0 3.398v.035H6.832v-.035H3.386L0 7.844v3.577h2.826V8.94c0-.525.429-.954.954-.954h16.476c.525 0 .954.43.954.954v2.48h2.754V7.844l-3.386-3.29H17.3v.035h-1.717v-.035zm7.035 0H17.3V2.872l-1.717-1.716zM8.679 1.188V2.84h6.773V1.188zm11.471 7.07a.834.834 0 00-.132.01l-.543.002c-5.216.014-10.432-.008-15.648.01-.435-.063-.794.436-.716.883v2.264h17.812c-.016-.888.045-1.782-.034-2.666-.104-.342-.427-.502-.739-.502zm-15.422.634a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zm2.134 0a.689.698 0 01.689.698.689.698 0 01-.689.697.689.698 0 01-.688-.697.689.698 0 01.688-.698zM.036 11.645v9.156c0 1.05.858 1.908 1.907 1.908h.883V11.645zm21.174 0v11.064h.882c1.05 0 1.908-.858 1.908-1.908v-9.156zM4.057 13.133v6.85h6.137v-6.85zm13.243.021v3.777l-1.708.977-1.708-.977v-3.758a4.006 4.006 0 000 7.23v2.441h3.457v-2.442a4.006 4.006 0 00-.041-7.248zm-13.243 8.26v1.43h7.925v-1.43z", "googleanalytics": "M22.84 2.9982v17.9987c.0086 1.6473-1.3197 2.9897-2.967 2.9984a2.9808 2.9808 0 01-.3677-.0208c-1.528-.226-2.6477-1.5558-2.6105-3.1V3.1204c-.0369-1.5458 1.0856-2.8762 2.6157-3.1 1.6361-.1915 3.1178.9796 3.3093 2.6158.014.1201.0208.241.0202.3619zM4.1326 18.0548c-1.6417 0-2.9726 1.331-2.9726 2.9726C1.16 22.6691 2.4909 24 4.1326 24s2.9726-1.3309 2.9726-2.9726-1.331-2.9726-2.9726-2.9726zm7.8728-9.0098c-.0171 0-.0342 0-.0513.0003-1.6495.0904-2.9293 1.474-2.891 3.1256v7.9846c0 2.167.9535 3.4825 2.3505 3.763 1.6118.3266 3.1832-.7152 3.5098-2.327.04-.1974.06-.3983.0593-.5998v-8.9585c.003-1.6474-1.33-2.9852-2.9773-2.9882z", "perplexity": "M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z", "googlegemini": "M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81", "claude": "m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z", "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "linkedin": "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z", "youtube": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"};
+const TG=[["Placená reklama", [["Meta Ads", "meta"], ["Google Ads", "googleads"], ["Sklik", null], ["ChatGPT Ads", "openai"]]], ["Analytika, SEO a heatmapy", [["PostHog", "posthog"], ["Microsoft Clarity", null], ["Search Console", "googlesearchconsole"], ["Google Analytics", "googleanalytics"], ["Ahrefs", null]]], ["AI asistenti a GEO", [["ChatGPT", "openai"], ["Perplexity", "perplexity"], ["Gemini", "googlegemini"], ["Claude", "claude"]]], ["Organické sociální sítě", [["Facebook", "facebook"], ["Instagram", "instagram"], ["LinkedIn", "linkedin"], ["YouTube", "youtube"]]]];
+const MONO={'Sklik':'Sk','Microsoft Clarity':'Cl','Ahrefs':'ah'};
+const ico=(n,k)=>k?`<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg></span>`:`<span class="ic mono">${MONO[n]}</span>`;
+document.getElementById('tgroups').innerHTML=TG.map(g=>`<div class="tg"><h3>${g[0]}</h3><div class="chips2">${g[1].map(t=>`<span class="chip">${ico(t[0],t[1])}${t[0]}</span>`).join('')}</div></div>`).join('');
+const uniq=[...new Map(TG.flatMap(g=>g[1]).map(t=>[t[0],t])).values()];
+const one=uniq.map(t=>`<span>${ico(t[0],t[1])}${t[0]}</span>`).join('');
+document.getElementById('track').innerHTML=one+one.replace(/<span>/g,'<span class="dup">');
 }
 </script>
 </body>
