@@ -616,11 +616,11 @@ img.tl{object-fit:contain}
   <script>
   (()=>{
     const root=document.getElementById('vyber4'),q=s=>root.querySelector(s);
-    const names=['Tvorba obsahu','Oslovení firem','Marketingový report','Zpracování faktur','Párování plateb','Třídění dokladů'];
-    const files=['obsah','leady','dashboard','faktury','platby','doklady'];
-    const defaults=[11,7,2,4,3,2,45000,2500];
+    const names=['Marketingový report','Tvorba obsahu','Oslovení firem','Zpracování faktur','Párování plateb','Třídění dokladů'];
+    const files=['dashboard','obsah','leady','faktury','platby','doklady'];
+    const defaults=[2,11,7,4,3,2,45000,2500];
     const fmt=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:2});
-    names.forEach((n,i)=>q('.ulohy').insertAdjacentHTML('beforeend',`<div class="radek"><label><input type="checkbox"${i<2?' checked':''}>${n}<span></span></label><a href="${files[i]}.html" target="_blank" rel="noopener" aria-label="Spustit demo: ${n}">Demo</a></div>`));
+    names.forEach((n,i)=>q('.ulohy').insertAdjacentHTML('beforeend',`<div class="radek"><label><input type="checkbox"${i===1||i===2?' checked':''}>${n}<span></span></label><a href="${files[i]}.html" target="_blank" rel="noopener" aria-label="Spustit demo: ${n}">Demo</a></div>`));
     [...names.map(n=>n+' (h/měs.)'),'Nasazení (Kč)','Provoz (Kč/měs.)'].forEach((n,i)=>q('.vstupy').insertAdjacentHTML('beforeend',`<label>${n}<input type="number" min="0" step="any" value="${defaults[i]}"></label>`));
     root.querySelectorAll('.radek a').forEach((a,i)=>a.onclick=e=>{
       if(window.ajOpenDemo&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();window.ajOpenDemo(files[i]+'.html')}
