@@ -81,21 +81,6 @@ function apply(frame){
  }
  if(key==='leady')toggle('Upravit váhy pro výběr firem',main.querySelectorAll(':scope > .wrap:first-child:has(#weights)'));
  if(key==='doklady')toggle('Všechny zprávy',main.querySelectorAll('.mails'),true);
- if(key==='dashboard'){
-  const groups=[];
-  main.querySelectorAll('.sec:not(#prehled)').forEach(el=>{
-   const title=el.querySelector('h2');if(!title)return;
-   const box=d.createElement('details'),summary=d.createElement('summary');
-   box.className='aj-report';summary.textContent=title.textContent;
-   el.before(box);box.append(summary,el);title.classList.add('aj-hidden');
-   groups.push([el,box]);
-   box.addEventListener('toggle',()=>{if(box.open)d.defaultView.dispatchEvent(new Event('resize'))});
-  });
-  const reveal=hash=>{for(const [el,box] of groups)if('#'+el.id===hash)box.open=true};
-  head.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>reveal(a.hash),true));
-  reveal(d.location.hash);
-  d.defaultView.addEventListener('hashchange',()=>reveal(d.location.hash));
- }
 }
 document.addEventListener('load',e=>{if(e.target instanceof HTMLIFrameElement)apply(e.target)},true);
 document.querySelectorAll('iframe').forEach(apply);
