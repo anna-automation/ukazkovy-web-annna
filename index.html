@@ -543,7 +543,7 @@ img.tl{object-fit:contain}
         <output aria-live="polite"></output>
         <p>Zaškrtněte úkoly, které chcete předat AI.</p>
         <div class="roi"></div>
-        <details><summary>Upravit odhady a náklady</summary><div class="vstupy"></div></details>
+        <details><summary>Upravit odhady</summary><div class="vstupy"></div></details>
       </aside>
     </div>
   </div>
@@ -630,9 +630,9 @@ img.tl{object-fit:contain}
       q('#sazba').textContent=fmt(rate)+' Kč';
       sl.style.setProperty('--fill',(rate-sl.min)/(sl.max-sl.min)*100+'%');
       const monthly=hours*rate,impl=v[6],run=v[7],cost=impl+12*run,net=12*monthly-cost,roi=cost>0?net/cost*100:null;
-      q('output').innerHTML=`<strong>${fmt(hours)} h</strong>Hodnota času ${fmt(monthly)} Kč`;
-      q('aside p').textContent=count?'Modelový odhad při sazbě '+fmt(rate)+' Kč/h.':'Zaškrtněte úkoly, které chcete předat AI.';
-      q('.roi').innerHTML=count?`<div>ROI za 12 měsíců <b>${roi!==null?fmt(Math.round(roi))+' %':'—'}</b></div><div>Čistý roční přínos <b>${fmt(net)} Kč</b></div><p>Model počítá s plným využitím ušetřeného času. Nasazení ${fmt(impl)} Kč, provoz ${fmt(run)} Kč měsíčně.</p>`:'';
+      q('output').innerHTML=`<strong>${fmt(hours)} h</strong>${fmt(monthly)} Kč`;
+      q('aside p').hidden=!!count;
+      q('.roi').innerHTML=count?`<div>ROI za 12 měsíců <b>${roi!==null?fmt(Math.round(roi))+' %':'—'}</b></div><div>Roční přínos <b>${fmt(net)} Kč</b></div>`:'';
     }
     root.addEventListener('input',update);update();
   })();
