@@ -232,6 +232,7 @@ img.tl{object-fit:contain}
   #ai .popis h3{margin:0 0 7px;font-size:22px;letter-spacing:-.6px}
   #ai .popis p{color:#c6c3d4;margin:auto;max-width:365px;min-height:72px;line-height:1.5}
   #ai .volby{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(min-width:851px){#ai .volby{grid-template-columns:repeat(5,1fr)}#ai .volby button{min-height:128px}}
   #ai .volby button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:15px;position:relative;border:1px solid #252431;background:#0d0c16;border-radius:20px;min-height:140px;overflow-wrap:anywhere;padding:12px 6px;color:#e8e7f2;font-size:16px;font-weight:600;line-height:1.25;text-align:center;cursor:pointer;transition:.2s}
   #ai .volby button:is(:hover,[aria-pressed=true]){background:#1b0c1a;border-color:var(--em);color:#fff}
   #ai .volby button:focus-visible{outline:2px solid var(--em);outline-offset:3px}
@@ -260,7 +261,8 @@ img.tl{object-fit:contain}
       ['Plánované úlohy','ffbd55','M21 12a9 9 0 1 1-9-9M12 7v5l4 2M17 3h4v4M21 3l-5 5','Nastavím, kdy se má úloha spustit a kam má výsledek dorazit. Třeba týdenní přehled nových kontaktů.'],
       ['Lokální modely','92aaff','M2 4h20v13H2zM12 17v4M7 21h10M7 11h2l2-4 3 7 2-3h2','V lokálním prostředí zkouším, které úlohy zvládne model přímo v počítači bez odesílání dat do cloudu.'],
       ['Kontrola výstupů','e88afe','M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6M6 10l3 3 5-6','Porovnávám čísla, citace a produktová tvrzení s původními podklady. Co nesedí, vracím k úpravě.'],
-      ['Schválení člověkem','ff7295','M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21q0-7 8-7l2 .2M14 18l3 3 5-7','U zpráv zákazníkům nechávám poslední krok na člověku. Návrh můžu upravit, schválit nebo zamítnout.']
+      ['Schválení člověkem','ff7295','M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21q0-7 8-7l2 .2M14 18l3 3 5-7','U zpráv zákazníkům nechávám poslední krok na člověku. Návrh můžu upravit, schválit nebo zamítnout.'],
+      ['Tvorba webů','7dd3fc','M3 4h18v16H3zM3 8h18M6 6h.01M9 6h.01M8 13l-2 2 2 2M16 13l2 2-2 2M13 12l-2 6','S Claude Code stavím weby a landing pages od návrhu po nasazení na GitHub. Třeba tenhle web i jeho interaktivní dema.']
     ];
     const root=document.getElementById('ai'),ctx=root.querySelector('canvas').getContext('2d'),nav=root.querySelector('.volby');
     const num=root.querySelector('.prsten b'),h3=root.querySelector('.popis h3'),p=root.querySelector('.popis p');
@@ -273,7 +275,7 @@ img.tl{object-fit:contain}
       }
     }
     data.forEach(([label,color,path,text],i)=>{
-      const b=document.createElement('button'),n='0'+(i+1);
+      const b=document.createElement('button'),n=String(i+1).padStart(2,'0');
       b.type='button';
       b.innerHTML='<i>'+n+'</i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#'+color+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+label;
       nav.append(b);
