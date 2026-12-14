@@ -329,7 +329,8 @@ img.tl{object-fit:contain}
 </section>
 <section class="band" id="faq-aj">
   <style>
-  #faq-aj .faqg{display:grid;gap:7%;grid-template-columns:34% 1fr}
+  #faq-aj .faqg{display:grid;gap:7%;grid-template-columns:1fr 34%}
+  #faq-aj .faqg>.slead{order:2}
   #faq-aj details{border-bottom:1px solid #2b2937}
   #faq-aj summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;font-size:18px;font-weight:600;line-height:1.35;transition:color .2s ease}
   #faq-aj summary::-webkit-details-marker{display:none}
