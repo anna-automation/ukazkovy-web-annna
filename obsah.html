@@ -3,7 +3,7 @@
 <head><script>if(window.top!==window.self)document.documentElement.classList.add("inmodal")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Content Studio · demo</title>
+<title>AI Content Studio · demo</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml"><link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <meta name="description" content="Demo content automation: z jednoho rozhovoru článek, newsletter, LinkedIn a scénář reels. Brand voice ve třech tónech a živá kontrola textu podle pravidel značky. Fiktivní data.">
@@ -24,6 +24,46 @@
 .rules li.x i{background:var(--bad)}
 .big{font-size:44px;font-weight:800;line-height:1}
 textarea.plain{font-family:inherit;font-size:16px;min-height:180px}
+/* AI Content Studio – horní část */
+body{background:#080710}
+.studio{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.studio h1{font-size:clamp(32px,4vw,56px);font-weight:700;letter-spacing:-.055em;line-height:1.06;margin:0 0 24px}
+.studio h1 span{display:block;color:#ff206a}
+.studio .description{color:#b7b4c5;font-size:16px;line-height:1.65;margin:0 0 32px}
+.studio .author{color:#ff508a;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.studio blockquote{margin:18px 0 30px;border-left:2px solid #ff206a;padding-left:20px;font-family:Georgia,serif;font-style:italic;font-size:21px;line-height:1.55}
+.studio button{font-family:inherit;cursor:pointer;transition:all .2s ease;box-shadow:none;min-height:0;gap:0}
+.studio .generate{border:none;border-radius:50px;background:#ff206a;color:#fff;padding:17px 26px;font-size:15px;font-weight:600}
+.studio .generate:hover{background:#ff407e;transform:translateY(-2px);box-shadow:none}
+.studio .generate:disabled{opacity:.6;cursor:wait}
+.studio .disclaimer{display:block;margin-top:18px;color:#8e8a9f;font-size:12px;line-height:1.5}
+.studio .paper{background:#faf9f7;border-radius:22px;min-height:440px;padding:clamp(22px,3vw,40px);color:#17161c;display:flex;flex-direction:column}
+.studio .tabs{display:flex;gap:23px;border-bottom:1px solid #dedde2;flex-wrap:wrap}
+.studio .tabs button{background:none;border:none;border-bottom:2px solid transparent;border-radius:0;color:#77747e;padding:0 0 15px;font-size:14px;font-weight:500}
+.studio .tabs button:hover{background:none;color:#131219}
+.studio .tabs button.active{color:#131219;border-bottom-color:#ff206a;font-weight:700}
+.studio .tabs button:disabled{opacity:.45;cursor:default}
+.studio .empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:45px 10px}
+.studio .empty h2{font-size:23px;font-weight:700;letter-spacing:-.8px;margin:0 0 10px;color:#17161c}
+.studio .empty p{color:#85818c;font-size:14px;line-height:1.6;max-width:270px;margin:0}
+.studio .output{display:none;white-space:pre-line;font-size:15px;line-height:1.65;padding:22px 0;flex:1;color:#28262e;animation:appear .35s ease}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.studio .copy{display:none;align-self:flex-start;border:0;border-radius:30px;padding:13px 22px;background:#17161c;color:#fff;font-size:13px;font-weight:600}
+.studio .copy:hover{background:#35333d}
+.studio .processing{display:none;flex:1;justify-content:center;flex-direction:column}
+.studio .processing h2{font-size:23px;font-weight:700;letter-spacing:-.7px;margin:0 0 24px;color:#17161c}
+.studio .step{font-size:14px;color:#aaa7af;padding:13px 0;border-bottom:1px solid #e8e6eb;transition:color .3s}
+.studio .step.active{color:#ff206a;font-weight:600}
+.studio .step.done{color:#17161c}
+.studio .step.done::after{content:"✓";color:#15956c;float:right}
+.studio .progress{height:4px;background:#e8e6eb;border-radius:20px;overflow:hidden;margin-top:28px}
+.studio .progress-bar{height:100%;width:0;background:#ff206a;transition:width .6s ease}
+@media(max-width:760px){.studio{grid-template-columns:1fr;gap:35px}.studio .paper{min-height:370px}.studio .tabs{gap:15px}.studio .tabs button{font-size:13px}.studio blockquote{font-size:19px}}
+/* spodní sekce ve stejném duchu */
+main.band h2.sh{font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.045em}
+main.band .card{background:#11111e;border:1px solid #2a2939;border-radius:16px;box-shadow:none}
+main.band .outtxt{background:#11111e;border-color:#2a2939}
+@media(prefers-reduced-motion:reduce){.studio *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -37,32 +77,42 @@ textarea.plain{font-family:inherit;font-size:16px;min-height:180px}
     </div>
 </div></nav>
 
-<header class="band" style="padding-bottom:0">
-  <div class="wrap">
-    <span class="tag">Demo · fiktivní rozhovor</span>
-    <h1>Jeden rozhovor s účetní, celý týden obsahu ve stejném hlasu značky</h1>
-    <p class="lead">Ze zápisu rozhovoru se vyberou nejsilnější myšlenky a z nich vznikne článek, newsletter, příspěvek na LinkedIn a scénář reels. Klikněte na výstup a uvidíte, ze kterých citací vychází.</p>
-  </div>
-</header>
-
 <main class="band">
-  <div class="wrap grid2">
-    <section class="card">
-      <h2>Vstup: rozhovor</h2>
-      <p class="small">Hana Pokorná, majitelka fiktivní účetní kanceláře, 25 minut. Vybrané pasáže jsou zvýrazněné.</p>
-      <div class="tr" id="tr"></div>
-    </section>
-    <section class="card">
-      <h2>Výstup pro kanály</h2>
-      <div class="seg" id="ch"></div>
-      <div class="outtxt" id="ot"></div>
-      <div class="src" id="os"></div>
-      <div class="row" style="margin-top:12px"><button class="ghost" id="cp">Kopírovat text</button><span class="small" id="cmsg"></span></div>
-    </section>
+  <div class="wrap studio">
+    <div>
+      <h1>Jeden rozhovor.<span>Čtyři formáty.</span></h1>
+      <p class="description">Z přepisu rozhovoru připraví AI čtyři návrhy. Já ověřím citace a upravím texty před publikací.</p>
+      <div class="author">Hana Pokorná / účetní</div>
+      <blockquote>„Mám čas na poradenství. To je práce, za kterou mi klienti rádi zaplatí. Za přepisování mi nikdy nikdo neděkoval.“</blockquote>
+      <button type="button" class="generate" id="generate">Spustit automatizaci →</button>
+      <small class="disclaimer">Interaktivní simulace · Fiktivní rozhovor</small>
+    </div>
+    <div class="paper">
+      <div class="tabs">
+        <button type="button" data-tab="linkedin" disabled>LinkedIn</button>
+        <button type="button" data-tab="newsletter" disabled>Newsletter</button>
+        <button type="button" data-tab="article" disabled>Článek</button>
+        <button type="button" data-tab="reels" disabled>Reels</button>
+      </div>
+      <div class="empty" id="empty">
+        <h2>Co z toho vznikne?</h2>
+        <p>Spusťte automatizaci a podívejte se, jak se jeden rozhovor promění v obsah pro čtyři různé kanály.</p>
+      </div>
+      <div class="processing" id="processing" aria-live="polite">
+        <h2>Připravuji obsah…</h2>
+        <div class="step">Analýza rozhovoru</div>
+        <div class="step">Výběr hlavních myšlenek a citací</div>
+        <div class="step">Přizpůsobení stylu značky</div>
+        <div class="step">Příprava čtyř formátů</div>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+      <div class="output" id="output" aria-live="polite"></div>
+      <button type="button" class="copy" id="copy">Kopírovat text</button>
+    </div>
   </div>
 
   <div class="wrap" style="margin-top:48px">
-    <h2>Brand Voice: stejné sdělení ve třech tónech</h2>
+    <h2 class="sh">Brand Voice: stejné sdělení ve třech tónech</h2>
     <p class="lead">Sdělení: Kvitance zpracuje doklady za vás, účetní je jen schválí.</p>
     <div class="seg" id="tone" style="margin:14px 0"></div>
     <div class="outtxt" id="tt"></div>
@@ -70,7 +120,7 @@ textarea.plain{font-family:inherit;font-size:16px;min-height:180px}
 
   <div class="wrap grid2" style="margin-top:48px">
     <section>
-      <h2>Kontrola textu podle pravidel značky</h2>
+      <h2 class="sh">Kontrola textu podle pravidel značky</h2>
       <p>Takhle funguje kontrolní krok mého brand voice skillu. Napište nebo vložte libovolný text a uvidíte, v čem odpovídá pravidlům Kvitance.</p>
       <label for="chk">Text ke kontrole</label>
       <textarea class="plain" id="chk">Ahoj! Máš doma chaos v dokladech? Naše revoluční a nejlepší AI řešení ti 100% vyřeší všechno!!!</textarea>
@@ -83,7 +133,7 @@ textarea.plain{font-family:inherit;font-size:16px;min-height:180px}
     </section>
   </div>
   <div class="wrap">
-    <p class="note">V reálném nasazení texty píše Claude podle skillu s pravidly značky a člověk je schvaluje. Tady jsou výstupy připravené předem, aby šlo porovnat vstup a výsledek. Kontrola textu běží naživo v prohlížeči. Rozhovor, osoba i kancelář jsou fiktivní.</p>
+    <p class="note">V reálném nasazení texty píše Claude podle skillu s pravidly značky a člověk je schvaluje. Tady jsou výstupy připravené předem. Kontrola textu běží naživo v prohlížeči. Rozhovor, osoba i kancelář jsou fiktivní.</p>
   </div>
 </main>
 
@@ -91,82 +141,102 @@ textarea.plain{font-family:inherit;font-size:16px;min-height:180px}
 
 <script>
 {
-const T=[
- ['Moderátor','Co vás před dvěma lety nejvíc trápilo?',0],
- ['Hana','Březen. Každý rok jsme v březnu seděly do deseti večer a přepisovaly účtenky. Ne účetnictví, přepisování.',1],
- ['Moderátor','Kolik dokladů měsíčně zpracujete?',0],
- ['Hana','Kolem čtyř tisíc. Polovina z nich přijde jako fotka z mobilu, často pomačkaná.',1],
- ['Moderátor','Jak jste automatizaci zaváděli?',0],
- ['Hana','Opatrně. První měsíc jsme všechno kontrolovaly dvakrát. Pak jsme zjistily, že chyby dělá spíš člověk po desáté hodině než stroj.',1],
- ['Moderátor','Co se změnilo pro klienty?',0],
- ['Hana','Doklady jsou v účetnictví do druhého dne, ne do konce měsíce. Klient vidí, jak na tom je, a ne až když je pozdě.',1],
- ['Moderátor','A pro vás?',0],
- ['Hana','Mám čas na poradenství. To je práce, za kterou mi klienti rádi zaplatí. Za přepisování mi nikdy nikdo neděkoval.',1],
- ['Moderátor','Co byste doporučila kancelářím, které váhají?',0],
- ['Hana','Začněte s jedním klientem. Za měsíc budete vědět víc než z deseti prezentací.',1]
-];
-const C={
- 'Článek':{q:[1,5,7,9],t:`Za přepisování mi nikdy nikdo neděkoval: jak účetní kancelář získala zpět březen
+const $=id=>document.getElementById(id);
+const content={
+linkedin:`„Za přepisování mi nikdy nikdo neděkoval.“
 
-Perex: Čtyři tisíce dokladů měsíčně, polovina z nich jako fotka z mobilu. Hana Pokorná popisuje, co se v její kanceláři změnilo, když přestala doklady přepisovat a začala je jen schvalovat.
+Tuhle větu mi řekla Hana Pokorná, majitelka účetní kanceláře.
 
-1. Březen do deseti večer
-2. První měsíc kontrolujte všechno dvakrát
-3. Chyby dělá unavený člověk, ne stroj
-4. Doklady v účetnictví do druhého dne
-5. Čas na poradenství, za které klienti rádi zaplatí
+Ještě před dvěma lety trávila březnové večery přepisováním účtenek.
 
-„Každý rok jsme v březnu seděly do deseti večer a přepisovaly účtenky. Ne účetnictví, přepisování.“ Takhle Hana Pokorná vzpomíná na dobu před dvěma lety…`},
- 'Newsletter':{q:[1,7,11],t:`Předmět: Březen bez přesčasů? Jedna kancelář to zkusila
-Preheader: A začala u jediného klienta.
+Dnes ten čas věnuje poradenství.
+
+Práci, za kterou jí klienti rádi zaplatí.
+
+Kolik času týdně u vás zabere ruční přepisování dokladů?`,
+newsletter:`Předmět: Za přepisování mi nikdy nikdo neděkoval
 
 Dobrý den,
 
-Hana Pokorná vedla kancelář, kde se v březnu sedělo do deseti večer. Ne kvůli účetnictví, ale kvůli přepisování účtenek.
+Hana Pokorná ještě před dvěma lety trávila březnové večery nad hromadami účtenek.
 
-Dnes má doklady v účetnictví do druhého dne a její klienti vidí, jak na tom jsou, dřív než je pozdě.
+Dnes má čas na finanční poradenství a její klienti mají doklady zpracované do druhého dne.
 
-Její rada pro všechny, kdo váhají: „Začněte s jedním klientem. Za měsíc budete vědět víc než z deseti prezentací.“
+Co se změnilo?
 
-Přečtěte si celý rozhovor →`},
- 'LinkedIn':{q:[9,5],t:`„Za přepisování mi nikdy nikdo neděkoval.“
+Začala automatizovat zpracování dokladů. Nejdříve u jediného klienta.
 
-Tuhle větu řekla v rozhovoru Hana Pokorná, majitelka účetní kanceláře.
+Přečtěte si celý rozhovor →`,
+article:`Jak účetní kancelář získala čas na skutečné poradenství
 
-Před dvěma lety přepisovala s kolegyněmi v březnu účtenky do deseti večer.
-Dnes ten čas věnuje poradenství, tedy práci, za kterou klienti rádi zaplatí.
+Čtyři tisíce dokladů měsíčně. Polovina z nich jako fotografie z mobilního telefonu.
 
-Nejvíc mě zaujalo, co zjistila po prvním měsíci, kdy všechno kontrolovaly dvakrát:
-chyby dělá spíš unavený člověk než stroj.
+Tak vypadala každodenní realita účetní kanceláře Hany Pokorné.
 
-Kolik hodin týdně u vás padne na přepisování dokladů?`},
- 'Reels':{q:[1,9,11],t:`Délka: 30 s · formát 9:16 · titulky povinně
+„Za přepisování mi nikdy nikdo neděkoval,“ vzpomíná Hana.
 
-0–3 s  HOOK  Hana do kamery: „Za přepisování mi nikdy nikdo neděkoval.“
-3–10 s  PROBLÉM  Střih na stůl plný účtenek, text: „Březen. Do deseti večer.“
-10–20 s  ZMĚNA  Telefon vyfotí účtenku → údaje se samy vyplní. Text: „Do účetnictví do druhého dne“
-20–27 s  RADA  Hana: „Začněte s jedním klientem.“
-27–30 s  CTA  Logo Kvitance + „Vyzkoušejte na 20 dokladech zdarma“`}
+Jak začít s automatizací
+
+Hana začala s jediným klientem. První měsíc kontrolovala všechny zpracované doklady.
+
+Postupně automatizaci rozšířila i na další klienty.
+
+Čas, který dříve věnovala rutinnímu přepisování, dnes využívá k individuálnímu poradenství.`,
+reels:`SCÉNÁŘ VIDEA · 30 SEKUND
+
+0–3 s
+Hana do kamery:
+„Za přepisování mi nikdy nikdo neděkoval.“
+
+3–10 s
+Záběr na stůl plný účtenek.
+Titulek: Každý březen do deseti večer.
+
+10–20 s
+Ukázka automatického zpracování dokladu.
+Údaje z fotografie se přenesou do systému.
+
+20–27 s
+Hana při konzultaci s klientem.
+„Teď mám čas na poradenství.“
+
+27–30 s
+Logo Kvitance.
+Výzva: Vyzkoušejte automatizaci dokladů.`
 };
+const generate=$('generate'),empty=$('empty'),processing=$('processing'),output=$('output'),copy=$('copy'),progressBar=$('progressBar');
+const tabs=document.querySelectorAll('.tabs button'),steps=document.querySelectorAll('.step');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function showContent(key){
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===key));
+  output.style.display='none';output.textContent=content[key];void output.offsetWidth;
+  output.style.display='block';copy.style.display='block';copy.textContent='Kopírovat text';
+}
+tabs.forEach(t=>t.addEventListener('click',()=>showContent(t.dataset.tab)));
+generate.addEventListener('click',async()=>{
+  generate.disabled=true;generate.textContent='Zpracovávám…';
+  empty.style.display='none';output.style.display='none';copy.style.display='none';
+  processing.style.display='flex';progressBar.style.width='0%';
+  tabs.forEach(t=>{t.disabled=true;t.classList.remove('active')});
+  steps.forEach(st=>st.classList.remove('active','done'));
+  if(window.innerWidth<760)document.querySelector('.paper').scrollIntoView({behavior:'smooth',block:'center'});
+  for(let i=0;i<steps.length;i++){steps[i].classList.add('active');progressBar.style.width=((i+1)/steps.length*100)+'%';await wait(750);steps[i].classList.remove('active');steps[i].classList.add('done')}
+  await wait(350);
+  processing.style.display='none';
+  tabs.forEach(t=>t.disabled=false);
+  showContent('linkedin');
+  generate.disabled=false;generate.textContent='Spustit znovu ↻';
+});
+copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(output.textContent);copy.textContent='Zkopírováno ✓';setTimeout(()=>copy.textContent='Kopírovat text',2000)}
+  catch{const r=document.createRange();r.selectNodeContents(output);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);copy.textContent='Stiskněte Ctrl + C'}
+});
+
 const TONE={
  'Odborný':`Kvitance automaticky vytěží údaje z přijatých dokladů, ověří IČO, výpočet DPH a duplicity a připraví záznamy k zaúčtování ve vašem účetním programu. Role účetní se mění z pořizování dat na jejich kontrolu a schválení. U kanceláře se čtyřmi tisíci doklady měsíčně to představuje úsporu desítek hodin práce.`,
  'Přátelský':`Přepisování účtenek vás nebaví? Nás taky ne. Kvitance si doklady přečte sama, zkontroluje, co se dá, a vy jen kliknete na Schválit. Ušetřený čas můžete věnovat klientům – nebo konečně odejít z kanceláře před šestou.`,
  'Prodejný':`Vaše účetní stojí příliš mnoho na to, aby přepisovaly účtenky. Kvitance zpracuje doklady za ně a ony je jen schválí. Vyzkoušejte to na 20 svých dokladech zdarma, za 15 minut uvidíte rozdíl.`
 };
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('tr').innerHTML=T.map((x,i)=>`<p id="q${i}"><b>${x[0]}${x[2]?' · citace':''}</b>${esc(x[1])}</p>`).join('');
-$('ch').innerHTML=Object.keys(C).map((k,i)=>`<button aria-pressed="${i===0}" data-k="${k}">${k}</button>`).join('');
-const showC=k=>{
-  [...$('ch').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-  $('ot').textContent=C[k].t;
-  $('os').textContent='Vychází z pasáží: '+C[k].q.map(i=>'„'+T[i][1].split(/[.?!]/)[0]+'…“').join(', ');
-  T.forEach((_,i)=>$('q'+i).classList.toggle('hl',C[k].q.includes(i)));
-};
-$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showC(b.dataset.k)});
-showC('Článek');
-$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('ot').textContent);$('cmsg').textContent='Zkopírováno.'}catch{$('cmsg').textContent='Kopírování prohlížeč nepovolil.'}});
-
 $('tone').innerHTML=Object.keys(TONE).map((k,i)=>`<button aria-pressed="${i===0}" data-k="${k}">${k}</button>`).join('');
 const showT=k=>{[...$('tone').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('tt').textContent=TONE[k]};
 $('tone').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(b.dataset.k)});

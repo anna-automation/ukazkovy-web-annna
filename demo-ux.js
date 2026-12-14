@@ -1,6 +1,5 @@
 (()=>{
 const tips={
- obsah:'Vyberte formát a podívejte se, jak se rozhovor promění v obsah.',
  leady:'Vyberte firmu a upravte návrh oslovení.',
  faktury:'Vyberte fakturu a klikněte na „Vytěžit a zkontrolovat“.',
  platby:'Spárujte platby a zkontrolujte nejasné shody.',
