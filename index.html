@@ -145,8 +145,9 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 @media(prefers-reduced-motion:reduce){.ring{animation:none}.pill{transition:none}}
 
 .lpsec{position:relative;z-index:10}
-#ai~:is(section.lpsec,section.band){position:relative}
-#ai~:is(section.lpsec,section.band)::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1312px,100%);height:1px;padding-inline:max(5vw,16px);box-sizing:border-box;background:linear-gradient(90deg,transparent,#2a2838 12%,#2a2838 88%,transparent) content-box;pointer-events:none}
+#ai~:is(section.lpsec,section.band,footer.band){position:relative}
+#ai~footer.band{border-top:0}
+#ai~:is(section.lpsec,section.band,footer.band)::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1312px,100%);height:1px;padding-inline:max(5vw,16px);box-sizing:border-box;background:linear-gradient(90deg,transparent,#2a2838 12%,#2a2838 88%,transparent) content-box;pointer-events:none}
 .lpsec h2{font-weight:800;letter-spacing:-.035em;line-height:1.02}
 .lpin{max-width:1312px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .divider{height:1px;margin-bottom:48px;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .12) 18%,rgb(255 255 255 / .12) 82%,transparent)}
@@ -362,7 +363,6 @@ img.tl{object-fit:contain}
 
 <section id="nastroje" class="lpsec">
   <div class="lpin">
-    <div class="divider" aria-hidden="true"></div>
     <div class="intg">
       <div class="slead up"><p class="eyebrow">Co umím</p><h2>Propojit</h2><span class="uline" aria-hidden="true"></span></div>
       <ul class="tiles" id="tiles"></ul>
