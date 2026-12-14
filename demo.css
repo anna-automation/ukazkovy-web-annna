@@ -24,7 +24,7 @@ header.band{background-image:radial-gradient(60% 80% at 85% 0%,rgb(255 20 102 / 
 .small{font-size:14px;color:var(--mute)}
 .tag{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--em-d);border:1px solid rgb(255 20 102 / .4);background:rgb(255 20 102 / .08);padding:6px 12px;border-radius:999px;margin-bottom:16px}
 
-nav{position:sticky;top:0;z-index:5;background:rgb(7 6 15 / .82);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:100;background:rgb(7 6 15 / .82);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:22px;min-height:64px;padding-inline:max(5vw,16px)}
 .logo{flex:none;text-decoration:none;font:900 21px/1 "Montserrat","Inter",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#fff;white-space:nowrap}.logo b{font-weight:900;color:var(--em)}
 .links{display:flex;gap:24px;margin-left:auto;overflow-x:auto;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
