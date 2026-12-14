@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead → e-mail · demo</title>
+<meta name="description" content="Funkční demo B2B lead generation: kvalifikace účetních kanceláří podle signálů, nastavitelné skórování a personalizovaný e-mail. Fiktivní data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+.weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-top:10px}
+.weights output{float:right;color:var(--em-d);font-weight:700}
+.leads{display:grid;gap:8px;margin-top:14px}
+.lead-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;min-height:64px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:400}
+.lead-row[aria-pressed=true]{border-color:var(--em);box-shadow:0 0 0 2px var(--em) inset}
+.lead-row b{font-size:16px}.lead-row small{grid-column:1;color:var(--mute);font-size:13px}
+.score{grid-row:1/3;grid-column:2;text-align:right}
+.score strong{font-size:24px;display:block;line-height:1}
+.pill{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+.hot{background:var(--em);color:#fff}.warm{background:var(--pink);color:var(--pink-ink)}.cold{background:var(--line);color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--em)}
+.need{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+textarea.mail{font-family:inherit;font-size:16px;min-height:360px}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Ukázkový web – úvod">Ukázkový <b>web</b></a>
+  <div class="links">
+    <a href="faktury.html">Vytěžení faktury</a>
+    <a href="leady.html" aria-current="page">Lead → e-mail</a>
+    <a href="obsah.html">Content Studio</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+</div></nav>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="tag">Funkční demo · fiktivní firmy a kontakty</span>
+    <h1>Od veřejného signálu k osobnímu e-mailu, který si člověk před odesláním jen zkontroluje</h1>
+    <p class="lead">Automatizace sleduje účetní kanceláře, které právě teď dávají najevo, že potřebují ulevit od ručního zpracování dokladů. Každou ohodnotí, popíše jejich potřebu a napíše oslovení na míru.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section class="card">
+      <h2>Jak skórovat</h2>
+      <p class="small" style="margin:0">Posuňte váhy a pořadí leadů se hned přepočítá.</p>
+      <div class="weights" id="weights"></div>
+    </section>
+  </div>
+  <div class="wrap grid2" style="margin-top:24px">
+    <section>
+      <h2>Kvalifikované leady</h2>
+      <div class="seg" id="filter"><button aria-pressed="true" data-f="all">Všechny</button><button aria-pressed="false" data-f="hot">Hot</button><button aria-pressed="false" data-f="warm">Warm</button></div>
+      <div class="leads" id="leads"></div>
+    </section>
+    <section class="card" id="detail" aria-live="polite"></section>
+  </div>
+  <div class="wrap">
+    <p class="note">V reálném nasazení signály sbírá agent z pracovních portálů, LinkedInu a webů firem a e-mail píše jazykový model podle pravidel značky. Tady běží skórování i šablony přímo v prohlížeči. Nic se neodesílá: e-mail vždy schvaluje a posílá člověk. Všechny firmy, osoby a signály jsou fiktivní.</p>
+  </div>
+</main>
+
+<footer><div class="in"><span>Anna Jansen · ukázky na fiktivní značce Kvitance a modelových datech</span><a href="index.html">Zpět na přehled</a></div></footer>
+
+<script>
+{
+const SIG={
+  cap:{s:95,need:'Nestíhají kapacitně a hledají další účetní.',pain:'nabírat dalšího člověka jen kvůli přepisování dokladů',hook:'viděla jsem, že hledáte novou kolegyni nebo kolegu na účtárnu'},
+  efak:{s:85,need:'Řeší přechod na elektronické faktury a nové povinnosti.',pain:'přechod na e-faktury, který vám práci spíš přidá, než aby ji ubral',hook:'zaujal mě váš článek o přechodu na elektronickou fakturaci'},
+  web:{s:80,need:'Aktivně se zajímají o automatizaci (účast na webináři).',pain:'jak automatizaci zavést v praxi, aby nezlobila',hook:'děkuji, že jste byli na našem webináři o automatizaci účtárny'},
+  load:{s:75,need:'Veřejně zmiňují přetížení v sezóně daňových přiznání.',pain:'každoroční nápor kolem přiznání a přesčasy celého týmu',hook:'četla jsem váš příspěvek o tom, jak náročné je období přiznání'},
+  grow:{s:70,need:'Rostou (nová pobočka) a budou potřebovat škálovat procesy.',pain:'udržet stejné tempo zpracování i s novou pobočkou',hook:'gratuluji k otevření nové pobočky'},
+  rev:{s:55,need:'Klienti si v recenzích stěžují na pomalé zpracování.',pain:'rychlost, se kterou se doklady dostanou do účetnictví',hook:'všimla jsem si, že klienti oceňují vaši odbornost'}
+};
+const SW={Pohoda:100,'Money S3':90,ABRA:80,Helios:60,Excel:40};
+const L=[
+  {f:'Účetní ateliér Kopretina s.r.o.',m:'Brno',p:'Jana Vlčková',r:'jednatelka',lidi:9,kl:140,sw:'Pohoda',sig:'cap',dny:3,det:'Inzerát na pozici „účetní – zpracování prvotních dokladů“'},
+  {f:'Saldo Plus s.r.o.',m:'Praha',p:'Martin Kovář',r:'vedoucí účtárny',lidi:22,kl:310,sw:'Money S3',sig:'efak',dny:6,det:'Článek na webu o přípravě na e-fakturaci'},
+  {f:'Bilance Morava s.r.o.',m:'Olomouc',p:'Petra Šimková',r:'majitelka',lidi:6,kl:85,sw:'Pohoda',sig:'web',dny:2,det:'Registrace a účast na webináři o automatizaci'},
+  {f:'Daně Pod Lípou s.r.o.',m:'Plzeň',p:'Tomáš Beneš',r:'daňový poradce a jednatel',lidi:4,kl:60,sw:'Excel',sig:'load',dny:12,det:'Příspěvek na LinkedInu o přesčasech v březnu'},
+  {f:'Kontace Jih s.r.o.',m:'České Budějovice',p:'Lucie Marková',r:'provozní ředitelka',lidi:15,kl:200,sw:'ABRA',sig:'grow',dny:9,det:'Tisková zpráva o otevření pobočky v Táboře'},
+  {f:'Rozvaha & spol. s.r.o.',m:'Hradec Králové',p:'Ondřej Dvořák',r:'jednatel',lidi:11,kl:150,sw:'Helios',sig:'rev',dny:20,det:'Dvě recenze s výtkou k rychlosti zpracování'},
+  {f:'Debet Kredit Ostrava s.r.o.',m:'Ostrava',p:'Eva Horáková',r:'jednatelka',lidi:18,kl:260,sw:'Pohoda',sig:'cap',dny:15,det:'Dva inzeráty na účetní během měsíce'},
+  {f:'Účetní dům Vltava s.r.o.',m:'Praha',p:'Karel Novotný',r:'partner',lidi:30,kl:420,sw:'Money S3',sig:'load',dny:25,det:'Rozhovor v oborovém magazínu o nedostatku lidí'}
+];
+const W=[['sig','Síla signálu',40],['size','Velikost (počet klientů)',25],['fit','Napojení na účetní software',20],['fresh','Čerstvost signálu',15]];
+const w=Object.fromEntries(W.map(x=>[x[0],x[2]]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel=0,filt='all';
+const parts=l=>({sig:SIG[l.sig].s,size:Math.min(l.kl/300,1)*100,fit:SW[l.sw],fresh:Math.max(0,100-l.dny*3)});
+const score=l=>{const p=parts(l),t=W.reduce((a,x)=>a+w[x[0]],0)||1;return Math.round(W.reduce((a,x)=>a+p[x[0]]*w[x[0]],0)/t)};
+const cls=s=>s>=75?'hot':s>=60?'warm':'cold';
+const name=s=>({hot:'Hot',warm:'Warm',cold:'Cold'})[cls(s)];
+const VOC={'Jana Vlčková':'paní Vlčková','Martin Kovář':'pane Kováři','Petra Šimková':'paní Šimková','Tomáš Beneš':'pane Beneši','Lucie Marková':'paní Marková','Ondřej Dvořák':'pane Dvořáku','Eva Horáková':'paní Horáková','Karel Novotný':'pane Novotný'};
+const voc=p=>'Dobrý den, '+(VOC[p]||'');
+function mail(l){
+  const s=SIG[l.sig],kus=Math.round(l.kl*35/10)*10,hod=Math.round(kus*1.5/60);
+  return `Předmět: ${l.f.replace(/ s\.r\.o\.$/,'')} a ${l.sig==='efak'?'e-faktury bez práce navíc':'méně přepisování dokladů'}
+
+${voc(l.p)},
+
+${s.hook[0].toUpperCase()+s.hook.slice(1)}. Kanceláře velikosti té vaší (kolem ${l.kl} klientů) obvykle zpracují zhruba ${kus.toLocaleString('cs-CZ')} dokladů měsíčně – a ruční přepis z nich je odhadem ${hod} hodin práce.
+
+Proto vás oslovuji. Kvitance doklady sama vytěží, zkontroluje IČO, DPH i duplicity a pošle je rovnou do ${l.sw==='Excel'?'účetního programu':l.sw}. Účetní pak jen schvaluje, místo aby přepisovala. Hodí se to hlavně, když řešíte ${s.pain}.
+
+Můžu vám to ukázat na 20 vašich skutečných dokladech – zdarma a bez závazku, celé zabere 15 minut. Hodil by se vám čtvrtek nebo pátek?
+
+S pozdravem
+Anna
+Kvitance`;
+}
+function renderW(){
+  $('weights').innerHTML=W.map(x=>`<div><label for="w-${x[0]}">${x[1]} <output id="o-${x[0]}">${w[x[0]]}</output></label><input type="range" id="w-${x[0]}" min="0" max="60" value="${w[x[0]]}" data-k="${x[0]}"></div>`).join('');
+}
+function renderL(){
+  const list=L.map((l,i)=>({l,i,s:score(l)})).sort((a,b)=>b.s-a.s).filter(x=>filt==='all'||cls(x.s)===filt);
+  if(!list.some(x=>x.i===sel)&&list.length)sel=list[0].i;
+  $('leads').innerHTML=list.map(x=>`<button class="lead-row" aria-pressed="${x.i===sel}" data-i="${x.i}"><b>${esc(x.l.f)}</b><small>${esc(x.l.m)} · ${x.l.kl} klientů · ${esc(SIG[x.l.sig].need)}</small><span class="score"><strong>${x.s}</strong><span class="pill ${cls(x.s)}">${name(x.s)}</span></span></button>`).join('')||'<p class="small">Žádný lead v této kategorii.</p>';
+  renderD();
+}
+function renderD(){
+  const l=L[sel],p=parts(l),s=score(l);
+  $('detail').innerHTML=`<h2>${esc(l.f)}</h2>
+   <p class="small" style="margin:0 0 10px">${esc(l.p)}, ${esc(l.r)} · ${esc(l.m)} · ${l.lidi} lidí · ${esc(l.sw)}</p>
+   <div class="need"><b>Signál (před ${l.dny} dny):</b> ${esc(l.det)}<br><b>Potřeba:</b> ${esc(SIG[l.sig].need)}</div>
+   ${W.map(x=>`<div class="small">${x[1]} · ${Math.round(p[x[0]])}</div><div class="bar"><i style="width:${p[x[0]]}%"></i></div>`).join('')}
+   <p><b>Celkové skóre ${s}</b> <span class="pill ${cls(s)}">${name(s)}</span></p>
+   <label for="mail">Navržený e-mail (můžete upravit)</label>
+   <textarea class="mail" id="mail">${esc(mail(l))}</textarea>
+   <div class="row" style="margin-top:10px"><button class="em" id="cp">Kopírovat e-mail</button><button class="ghost" id="rs">Obnovit návrh</button><span class="small" id="cmsg"></span></div>`;
+}
+renderW();renderL();
+$('weights').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;w[k]=+e.target.value;$('o-'+k).textContent=w[k];renderL()});
+$('leads').addEventListener('click',e=>{const b=e.target.closest('.lead-row');if(!b)return;sel=+b.dataset.i;renderL()});
+$('filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('filter').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderL()});
+$('detail').addEventListener('click',async e=>{
+  if(e.target.id==='rs'){$('mail').value=mail(L[sel])}
+  if(e.target.id==='cp'){try{await navigator.clipboard.writeText($('mail').value);$('cmsg').textContent='Zkopírováno.'}catch{$('cmsg').textContent='Kopírování prohlížeč nepovolil.'}}
+});
+}
+</script>
+</body>
+</html>

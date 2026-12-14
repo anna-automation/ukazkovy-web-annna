@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vytěžení faktury · demo</title>
+<meta name="description" content="Funkční demo automatizace: vytěžení údajů z faktury, kontrola IČO, DPH a splatnosti, návrh předkontace a export. Fiktivní data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fields div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fields span{display:block;font-size:13px;color:var(--mute)}
+.fields b{font-size:15px;overflow-wrap:anywhere}
+.checks{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.checks i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#07060f;background:var(--ok)}
+.checks li.x i{background:var(--bad)}
+.status{padding:12px 14px;border-radius:12px;font-weight:700;margin-top:6px}
+.status.ok{background:var(--ok);color:#07060f}.status.warn{background:var(--pink);color:var(--pink-ink)}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Ukázkový web – úvod">Ukázkový <b>web</b></a>
+  <div class="links">
+    <a href="faktury.html" aria-current="page">Vytěžení faktury</a>
+    <a href="leady.html">Lead → e-mail</a>
+    <a href="obsah.html">Content Studio</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+</div></nav>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="tag">Funkční demo · fiktivní faktury</span>
+    <h1>Faktura za pár sekund vytěžená, zkontrolovaná a připravená k zaúčtování</h1>
+    <p class="lead">Vyberte vzorovou fakturu nebo vložte vlastní text. Automatizace vytáhne údaje, ověří IČO, DPH, splatnost a duplicitu, navrhne předkontaci a připraví export.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid2">
+    <section class="card">
+      <h2>Doklad</h2>
+      <div class="seg" id="samples" style="margin-bottom:12px"></div>
+      <label for="src">Text faktury</label>
+      <textarea id="src" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="em" id="run">Vytěžit a zkontrolovat</button>
+        <label class="btn ghost" for="file" style="font-weight:700">Nahrát .txt</label>
+        <input type="file" id="file" accept=".txt,text/plain" hidden>
+      </div>
+      <div class="steps" id="steps"><span>Načtení</span><span>Vytěžení</span><span>Kontrola</span><span>Předkontace</span><span>Export</span></div>
+    </section>
+
+    <section class="card" id="out" aria-live="polite">
+      <h2>Výsledek</h2>
+      <p class="empty">Spusťte vytěžení vlevo.</p>
+    </section>
+  </div>
+
+  <div class="wrap" style="margin-top:32px">
+    <h2>Fronta zpracovaných dokladů</h2>
+    <div class="scroll">
+      <table class="stack" id="queue"><thead><tr><th>Číslo</th><th>Dodavatel</th><th>Celkem</th><th>Splatnost</th><th>Předkontace</th><th>Stav</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="ghost" id="csv" disabled>Stáhnout CSV</button>
+      <button class="ghost" id="copy" disabled>Kopírovat JSON</button>
+      <span class="small" id="msg"></span>
+    </div>
+    <p class="note">V reálném nasazení čte údaje z PDF nebo fotky OCR a jazykový model. Tady je vytěžuje sada pravidel přímo v prohlížeči, aby demo běželo bez serveru a bez odesílání dat. Kontroly a výstup jsou stejné. Všechny firmy, IČO a částky jsou fiktivní.</p>
+  </div>
+</main>
+
+<footer><div class="in"><span>Anna Jansen · ukázky na fiktivní značce Kvitance a modelových datech</span><a href="index.html">Zpět na přehled</a></div></footer>
+
+<script>
+{
+const OUR_ICO='44190271';
+const PROCESSED_VS=['20260398','20260377'];
+const S={
+'Tiskárna':`FAKTURA – DAŇOVÝ DOKLAD
+Faktura č.: 2026-0412
+
+Dodavatel:
+Tiskárna Modrá Vlna s.r.o.
+Polní 12, 602 00 Brno
+IČO: 27481638
+DIČ: CZ27481638
+
+Odběratel:
+Zelený Dvůr s.r.o.
+Nádražní 5, 370 01 České Budějovice
+IČO: 44190271
+DIČ: CZ44190271
+
+Datum vystavení: 2. 12. 2026
+DUZP: 2. 12. 2026
+Datum splatnosti: 16. 12. 2026
+Variabilní symbol: 20260412
+Bankovní účet: 1234567890/0800
+
+Položky:
+Tisk letáků A5, 5 000 ks        8 400,00 Kč
+Grafická úprava letáku          2 000,00 Kč
+
+Základ DPH 21 %: 10 400,00 Kč
+DPH 21 %: 2 184,00 Kč
+Celkem k úhradě: 12 584,00 Kč`,
+'Chybná':`FAKTURA
+Číslo faktury: FV-88/2026
+
+Dodavatel:
+Stavby Horák s.r.o.
+Lipová 3, 779 00 Olomouc
+IČO: 18573046
+DIČ: CZ18573046
+
+Odběratel:
+Zelený Dvůr s.r.o.
+IČO: 44190271
+
+Datum vystavení: 5. 12. 2026
+DUZP: 5. 12. 2026
+Datum splatnosti: 1. 12. 2026
+Variabilní symbol: 88262026
+
+Položky:
+Oprava fasády, práce            15 000,00 Kč
+
+Základ DPH 21 %: 15 000,00 Kč
+DPH 21 %: 3 200,00 Kč
+Celkem k úhradě: 18 200,00 Kč`,
+'Duplicitní':`FAKTURA – DAŇOVÝ DOKLAD
+Faktura č.: 2026/398
+
+Dodavatel:
+Kancelářské potřeby Hrot s.r.o.
+Skladová 40, 301 00 Plzeň
+IČO: 06315925
+DIČ: CZ06315925
+
+Odběratel:
+Zelený Dvůr s.r.o.
+IČO: 44190271
+
+Datum vystavení: 28. 11. 2026
+DUZP: 28. 11. 2026
+Datum splatnosti: 12. 12. 2026
+Variabilní symbol: 20260398
+
+Položky:
+Kancelářský papír A4, 20 balení   1 680,00 Kč
+Tonery do tiskárny, 2 ks            800,00 Kč
+
+Základ DPH 21 %: 2 480,00 Kč
+DPH 21 %: 520,80 Kč
+Celkem k úhradě: 3 000,80 Kč`
+};
+const $=id=>document.getElementById(id);
+const src=$('src'),out=$('out'),steps=[...$('steps').children];
+const queue=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>s==null?null:parseFloat(s.replace(/[\s ]/g,'').replace(',','.'));
+const kc=n=>n==null||isNaN(n)?'—':n.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' Kč';
+const date=s=>{if(!s)return null;const m=s.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null};
+const fmtD=d=>d?d.toLocaleDateString('cs-CZ'):'—';
+const icoOk=ico=>{if(!/^\d{8}$/.test(ico))return false;let s=0;for(let i=0;i<7;i++)s+=ico[i]*(8-i);const a=s%11,c=a===0?1:a===1?0:11-a;return c%10===+ico[7]};
+const pick=(t,re)=>{const m=t.match(re);return m?m[1].trim():null};
+const AMT='([\\d\\s\\u00a0]+,\\d{2})';
+
+function extract(t){
+  const iD=t.search(/Dodavatel\s*:/i),iO=t.search(/Odběratel\s*:/i);
+  const sup=iD>=0?t.slice(iD,iO>iD?iO:undefined):'',cus=iO>=0?t.slice(iO):'';
+  const firstLine=b=>(b.split('\n').slice(1).find(l=>l.trim())||'').trim();
+  return {
+    cislo:pick(t,/(?:Faktura č\.|Číslo faktury)\s*:?\s*(\S+)/i),
+    dodavatel:firstLine(sup),ico:pick(sup,/IČO\s*:?\s*(\d{8})/i),dic:pick(sup,/DIČ\s*:?\s*(CZ\d{8,10})/i),
+    odberatel:firstLine(cus),icoOdb:pick(cus,/IČO\s*:?\s*(\d{8})/i),
+    vystaveni:pick(t,/Datum vystavení\s*:?\s*([\d.\s]+\d{4})/i),duzp:pick(t,/DUZP\s*:?\s*([\d.\s]+\d{4})/i),
+    splatnost:pick(t,/(?:Datum splatnosti|Splatnost)\s*:?\s*([\d.\s]+\d{4})/i),
+    vs:pick(t,/(?:Variabilní symbol|VS)\s*:?\s*(\d+)/i),ucet:pick(t,/(?:Bankovní účet|Účet)\s*:?\s*([\d-]+\/\d{4})/i),
+    sazba:num(pick(t,/DPH\s*(\d{1,2})\s*%/i)),
+    zaklad:num(pick(t,new RegExp('Základ DPH[^:\\n]*:\\s*'+AMT,'i'))),
+    dph:num(pick(t,new RegExp('\\nDPH[^:\\n]*:\\s*'+AMT,'i'))),
+    celkem:num(pick(t,new RegExp('Celkem[^:\\n]*:\\s*'+AMT,'i')))
+  };
+}
+const RULES=[[/papír|toner|kancelářsk/i,'501 / 321','Spotřeba materiálu'],[/tisk|leták|grafick|reklam/i,'518 / 321','Služby – propagace'],[/oprav|fasád|údržb/i,'511 / 321','Opravy a udržování']];
+function check(d,t){
+  const c=[];
+  c.push([icoOk(d.ico||''),`IČO dodavatele ${d.ico||'chybí'} ${icoOk(d.ico||'')?'má platný kontrolní součet':'má neplatný kontrolní součet'}`]);
+  c.push([!!d.dic&&d.dic==='CZ'+d.ico,d.dic?`DIČ ${d.dic} odpovídá IČO`:'DIČ dodavatele chybí']);
+  c.push([d.icoOdb===OUR_ICO,d.icoOdb===OUR_ICO?'Odběratel je naše firma (IČO sedí)':'Odběratel neodpovídá naší firmě']);
+  const dphCalc=d.zaklad!=null&&d.sazba!=null?Math.round(d.zaklad*d.sazba)/100:null;
+  const dphOk=dphCalc!=null&&d.dph!=null&&Math.abs(dphCalc-d.dph)<0.02;
+  c.push([dphOk,dphOk?`DPH ${d.sazba} % ze základu sedí (${kc(dphCalc)})`:`DPH nesedí: ze základu vychází ${kc(dphCalc)}, na faktuře ${kc(d.dph)}`]);
+  const sumOk=d.zaklad!=null&&d.dph!=null&&d.celkem!=null&&Math.abs(d.zaklad+d.dph-d.celkem)<0.02;
+  c.push([sumOk,sumOk?'Základ + DPH = celkem k úhradě':'Součet základu a DPH neodpovídá celkové částce']);
+  const v=date(d.vystaveni),s=date(d.splatnost);
+  c.push([!!v&&!!s&&s>=v,v&&s?(s>=v?`Splatnost ${Math.round((s-v)/864e5)} dní po vystavení`:'Splatnost je dřív než datum vystavení'):'Chybí datum vystavení nebo splatnosti']);
+  const dup=PROCESSED_VS.includes(d.vs)||queue.some(q=>q.vs===d.vs&&q.cislo!==d.cislo);
+  c.push([!!d.vs&&!dup,!d.vs?'Chybí variabilní symbol':dup?`VS ${d.vs} už byl zpracován – možná duplicita`:'Variabilní symbol není duplicitní']);
+  const r=RULES.find(r=>r[0].test(t));
+  d.predkontace=r?r[1]:'—';d.predkontaceText=r?r[2]:'Neurčeno, rozhodne účetní';
+  return c;
+}
+const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms));
+async function run(){
+  const t=src.value;$('run').disabled=true;steps.forEach(s=>s.classList.remove('on'));
+  for(let i=0;i<5;i++){steps[i].classList.add('on');await wait(260)}
+  const d=extract(t),c=check(d,t),bad=c.filter(x=>!x[0]).length;
+  d.stav=bad?'Ke kontrole':'K zaúčtování';
+  const F=[['Číslo faktury',d.cislo],['Variabilní symbol',d.vs],['Dodavatel',d.dodavatel],['IČO / DIČ',`${d.ico||'—'} / ${d.dic||'—'}`],['Vystaveno',fmtD(date(d.vystaveni))],['DUZP',fmtD(date(d.duzp))],['Splatnost',fmtD(date(d.splatnost))],['Účet',d.ucet],['Základ',kc(d.zaklad)],['DPH '+(d.sazba??'')+' %',kc(d.dph)],['Celkem',kc(d.celkem)],['Předkontace',`${d.predkontace} · ${d.predkontaceText}`]];
+  out.innerHTML=`<h2>Výsledek</h2>
+   <div class="fields">${F.map(f=>`<div><span>${f[0]}</span><b>${esc(f[1]||'—')}</b></div>`).join('')}</div>
+   <ul class="checks">${c.map(x=>`<li class="${x[0]?'':'x'}"><i>${x[0]?'✓':'!'}</i><span>${esc(x[1])}</span></li>`).join('')}</ul>
+   <div class="status ${bad?'warn':'ok'}">${bad?`${bad} ${bad===1?'problém':bad<5?'problémy':'problémů'} – doklad jde ke kontrole účetní`:'Vše v pořádku – doklad je připravený k zaúčtování'}</div>
+   <h3 style="margin-top:18px">Export (JSON)</h3><pre>${esc(JSON.stringify(row(d),null,2))}</pre>`;
+  const i=queue.findIndex(q=>q.cislo===d.cislo);if(i>=0)queue.splice(i,1);
+  queue.unshift(d);renderQ();$('run').disabled=false;
+}
+const row=d=>({cislo:d.cislo,vs:d.vs,dodavatel:d.dodavatel,ico:d.ico,dic:d.dic,vystaveni:d.vystaveni,duzp:d.duzp,splatnost:d.splatnost,zaklad:d.zaklad,sazba_dph:d.sazba,dph:d.dph,celkem:d.celkem,predkontace:d.predkontace,stav:d.stav});
+function renderQ(){
+  $('queue').tBodies[0].innerHTML=queue.map(d=>`<tr><td>${esc(d.cislo)}</td><td>${esc(d.dodavatel)}</td><td>${kc(d.celkem)}</td><td>${fmtD(date(d.splatnost))}</td><td>${esc(d.predkontace)}</td><td class="${d.stav==='K zaúčtování'?'ok':'bad'}">${d.stav}</td></tr>`).join('');
+  $('csv').disabled=$('copy').disabled=!queue.length;
+}
+$('samples').innerHTML=Object.keys(S).map((k,i)=>`<button aria-pressed="${i===0}" data-k="${k}">${k==='Tiskárna'?'Faktura v pořádku':k==='Chybná'?'Faktura s chybami':'Duplicitní faktura'}</button>`).join('');
+$('samples').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('samples').children].forEach(x=>x.setAttribute('aria-pressed',x===b));src.value=S[b.dataset.k]});
+src.value=S['Tiskárna'];
+$('run').addEventListener('click',run);
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){src.value=await f.text();[...$('samples').children].forEach(x=>x.setAttribute('aria-pressed',false))}});
+$('csv').addEventListener('click',()=>{
+  const rows=queue.map(row),h=Object.keys(rows[0]);
+  const csv='﻿'+[h.join(';'),...rows.map(r=>h.map(k=>`"${String(r[k]??'').replace(/"/g,'""')}"`).join(';'))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='doklady-export.csv';a.click();
+  $('msg').textContent='CSV připraveno ke stažení.';
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(queue.map(row),null,2));$('msg').textContent='JSON zkopírován.'}catch{$('msg').textContent='Kopírování prohlížeč nepovolil.'}});
+}
+</script>
+</body>
+</html>
