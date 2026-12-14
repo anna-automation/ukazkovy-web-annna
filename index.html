@@ -694,5 +694,28 @@ document.getElementById('moreBtn')?.addEventListener('click',e=>{const b=e.curre
 }
 </script>
 <script src="./demo-ux.js"></script>
+<style>
+#uvod{box-sizing:border-box;width:min(460px,92vw);padding:clamp(26px,5vw,44px);border:0;border-radius:22px;background:#fff;color:#15141c;text-align:left;font:16px/1.55 Inter,Arial,sans-serif;box-shadow:0 24px 80px #0004}
+#uvod::backdrop{background:rgba(8,7,19,.6);backdrop-filter:blur(4px)}
+#uvod h2{margin:18px 0 14px;font:bold clamp(30px,5vw,40px)/1.08 Inter,Arial,sans-serif;letter-spacing:-.05em;color:#15141c;text-transform:none}
+#uvod p{margin:0 0 26px;color:#555461;font:inherit}
+#uvod button{cursor:pointer;border:none;background:#15141c;color:#fff;border-radius:30px;padding:14px 24px;font:600 15px Inter,Arial,sans-serif;transition:all .2s ease}
+#uvod button:hover{opacity:.8;transform:translateY(-2px)}
+#uvod .zavrit{position:absolute;top:12px;right:12px;background:#f4f4f6;color:#333;width:36px;height:36px;padding:0;font:22px Arial}
+</style>
+<dialog id="uvod" aria-labelledby="pozdrav">
+  <form method="dialog" style="margin:0">
+    <button class="zavrit" value="x" aria-label="Zavřít">×</button>
+    <h2 id="pozdrav">Speciálně<br>pro Digitoo<span style="color:#ff206a">.</span></h2>
+    <p>Většina mých automatizací patří klientům. Proto jsem pro vás vytvořila ukázky na fiktivních datech.</p>
+    <button value="dema" autofocus>Prohlédnout ukázky　→</button>
+  </form>
+</dialog>
+<script>
+(()=>{const d=document.getElementById('uvod');
+ d.addEventListener('close',()=>{if(d.returnValue==='dema')document.getElementById('dema').scrollIntoView({behavior:'smooth'})});
+ if(!location.hash)d.showModal();
+})();
+</script>
 </body>
 </html>
