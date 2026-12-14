@@ -650,5 +650,6 @@ tl.innerHTML=MAIN.map(n=>tile(n)).join('')+EXTRA.map(n=>tile(n,1)).join('')+(EXT
 document.getElementById('moreBtn')?.addEventListener('click',e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);tl.classList.toggle('open',o);b.querySelector('span').textContent=o?'Méně nástrojů':'Další nástroje'});
 }
 </script>
+<script src="./demo-ux.js"></script>
 </body>
 </html>
