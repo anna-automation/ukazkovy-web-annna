@@ -466,6 +466,7 @@ img.tl{object-fit:contain}
       out.innerHTML=`<h3>Co teď dělám</h3><ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'');
       if(old!==-1||s>1)out.animate([{transform:'translateY(-4px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:ms,easing:'ease-out'});
     }
+    out.addEventListener('click',e=>{const l=e.target.closest('a[href$=".html"]');if(!l||!window.ajOpenDemo||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();window.ajOpenDemo(l.getAttribute('href'))});
     const tpl=root.querySelector('template');
     items.forEach(([name],i)=>{
       const b=document.createElement('button');
