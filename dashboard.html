@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--line)}
 
   <section class="sec" id="placene">
     <h2>Placená reklama</h2>
-    <p class="srcl">Zdroj: <b>Meta Ads, Google Ads, Sklik, ChatGPT Ads</b> · registrace podle konverzí platformy, tržby jako roční hodnota nových platících zákazníků</p>
+    <p class="srcl">Zdroj: <b>Meta Ads, Google Ads, Sklik, ChatGPT Ads</b></p>
     <div class="kpis" id="paidK"></div>
     <div class="grid2">
       <div class="card">
@@ -348,7 +348,7 @@ function bars(svg,vals,fmt){
   let s='';
   for(let t=0;t<=max;t+=tk)s+=`<line x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${nf(t)}</text>`;
   const B=vals.map((v,i)=>({x:pl+i*bw+(bw-bwid)/2,w:bwid,yy:y(v.v),v}));
-  s+=B.map(b=>{const r=Math.min(4,b.w/2);return `<path d="M${b.x},${H-pb}V${b.yy+r}q0,-${r} ${r},-${r}h${b.w-2*r}q${r},0 ${r},${r}V${H-pb}Z" fill="#ff3982"/>`}).join('');
+  s+=B.map(b=>{const r=Math.min(4,b.w/2);return `<path d="M${b.x},${H-pb}V${b.yy+r}q0,-${r} ${r},-${r}h${b.w-2*r}q${r},0 ${r},${r}V${H-pb}Z" fill="${b.v.on?'#ff3982':'#3a3550'}"/>`}).join('');
   const ev=vals.length>6&&W<520?2:1;
   s+=B.map((b,i)=>(vals.length-1-i)%ev?'':`<text x="${b.x+b.w/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mute)">${b.v.l}</text>`).join('');
   s+=B.map((b,i)=>`<rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="transparent" data-i="${i}"/>`).join('');
@@ -356,7 +356,7 @@ function bars(svg,vals,fmt){
   svg.onpointermove=e=>{const i=e.target.dataset?.i;if(i==null){tip.style.opacity=0;return}const b=B[i];tip.textContent=`${b.v.l} · ${fmt(b.v.v)}`;tip.style.left=(b.x+b.w/2)+'px';tip.style.top=(b.yy+6)+'px';tip.style.opacity=1};
   svg.onpointerleave=()=>tip.style.opacity=0;
 }
-const series=(arr,f,field)=>{const o=[];for(let m=R.from;m<R.to;m++)o.push({l:R.to-R.from>3?MS[m]:M[m],v:sum(pick(arr,m,m+1,f),field)});return o};
+const series=(arr,f,field)=>{const o=[],a=Math.max(0,Math.min(R.from,R.to-6));for(let m=a;m<R.to;m++)o.push({l:R.to-a>3?MS[m]:M[m],v:sum(pick(arr,m,m+1,f),field),on:m>=R.from});return o};
 const label=()=>R.to-R.from===1?M[R.from]:`${M[R.from]} – ${M[R.to-1]}`;
 
 function render(){
