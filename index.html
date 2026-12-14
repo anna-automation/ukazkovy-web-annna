@@ -330,45 +330,33 @@ img.tl{object-fit:contain}
   </div>
 </section>
 
-<section class="band" id="shoda">
+<section class="band" id="faq-aj">
   <style>
-  #shoda .slead{margin-bottom:36px}
-  #shoda a{color:var(--em)}
-  #shoda table{font:inherit;font-size:16px;line-height:1.45;color:inherit;width:100%;border-collapse:collapse;text-align:left}
-  #shoda th,#shoda td{padding:18px 12px;border-bottom:1px solid #252431}
-  #shoda thead th{color:#a5a2b7;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
-  #shoda th:first-child{width:24%;padding-left:16px}
-  #shoda td{color:#cccbd7}
-  #shoda td:nth-child(3){width:15%;color:#aaa8bc}
-  #shoda tr>:last-child{width:12%;text-align:right}
-  #shoda a{font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-  #shoda a::after{content:"→";margin-left:6px}
-  #shoda a:hover{text-decoration:underline}
-  #shoda tbody tr{transition:background .2s ease,box-shadow .2s ease}
-  #shoda tbody tr:is(:hover,:focus-within){box-shadow:inset 3px 0 var(--em);background:#110d19}
-  @media(max-width:800px){
-    #shoda table,#shoda tbody{display:block}
-    #shoda thead{position:absolute;clip-path:inset(100%)}
-    #shoda tbody tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #252431;padding:15px 10px;gap:7px}
-    #shoda tbody tr>*:nth-child(n){width:auto;border:none;padding:0}
-    #shoda tbody tr>:nth-child(-n+2){grid-column:1/-1}
-    #shoda td:nth-child(3){font-size:14px}
-  }
-  @media(prefers-reduced-motion:reduce){#shoda tbody tr{transition:none}}
+  #faq-aj .faqg{display:grid;gap:7%;grid-template-columns:34% 1fr}
+  #faq-aj details{border-bottom:1px solid #2b2937}
+  #faq-aj summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;font-size:18px;font-weight:600;line-height:1.35;transition:color .2s ease}
+  #faq-aj summary::-webkit-details-marker{display:none}
+  #faq-aj summary::after{content:"+";flex:none;font-size:26px;line-height:1;font-weight:400;color:var(--em)}
+  #faq-aj details[open] summary::after{content:"−"}
+  #faq-aj summary:hover{color:#ff5993}
+  #faq-aj summary:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
+  #faq-aj details p{color:#c5c2d2;margin:0 6% 20px 0;max-width:none;line-height:1.55}
+  @media(prefers-reduced-motion:no-preference){#faq-aj details[open] p{animation:aj-in .18s ease-out}@keyframes aj-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+  @media(max-width:850px){#faq-aj .faqg{display:block}#faq-aj summary{font-size:17px}#faq-aj .slead{margin-bottom:32px}}
   </style>
-  <div class="wrap">
-    <div class="slead up"><p class="eyebrow">Pro Digitoo</p><h2>Co hledáte <span>a co už dělám</span></h2><span class="uline" aria-hidden="true"></span></div>
-    <table>
-      <thead><tr><th>Co hledáte</th><th>Co už dělám</th><th>Kde</th><th>Ukázka</th></tr></thead>
-      <tbody>
-        <tr><th>Marketing v Claude</th><td>Tvořím pro tým skilly, které drží styl značky.</td><td>Repilot</td><td><a href="obsah.html">Obsah</a></td></tr>
-        <tr><th>B2B automatizace</th><td>Propojuji výběr firem, osobní oslovení a CRM.</td><td>Repilot</td><td><a href="leady.html">Leady</a></td></tr>
-        <tr><th>Obsah a video</th><td>Z rozhovoru připravím příspěvek, video i newsletter.</td><td>Repilot</td><td></td></tr>
-        <tr><th>Práce s daty</th><td>Sleduji cestu od návštěvy webu po placený účet.</td><td>Repilot</td><td><a href="dashboard.html">Report</a></td></tr>
-        <tr><th>Technická samostatnost</th><td>V Claude Code stavím interaktivní prototypy.</td><td>MakaSamo</td><td><a href="faktury.html">Faktury</a></td></tr>
-        <tr><th>Zkušenost se SaaS</th><td>Pomáhám Product Ownerovi se zadáním a testuji nové funkce.</td><td>Repilot</td><td><a href="https://www.repilot.cz/" target="_blank" rel="noopener">Produkt</a></td></tr>
-      </tbody>
-    </table>
+  <div class="wrap faqg">
+    <div class="slead up"><p class="eyebrow">FAQ pro Digitoo</p><h2>Předejdeme pár otázkám <span>u&nbsp;pohovoru</span></h2><span class="uline" aria-hidden="true"></span></div>
+    <div>
+      <details name="aj" open><summary>Máte zkušenosti s účetnictvím?</summary><p>Pracovala jsem jako juniorní účetní v P.U.K. a STRUKTUR servis. Když píšu o automatizaci faktur, zajímá mě hlavně to, co už účetní nebude muset přepisovat a co si ještě bude chtít zkontrolovat.</p></details>
+      <details name="aj"><summary>Co máte na starosti v Repilotu?</summary><p>Zastřešuji marketing české aplikace pro správu pronájmů. Podílela jsem se na rebrandingu, připravuji obsah a s PPC agenturou vyhodnocuji kampaně.</p></details>
+      <details name="aj"><summary>Jak zvládáte marketing v malém týmu?</summary><p>Propojuji ho s obchodem a podporou. Když se zákazníci opakovaně ptají na stejnou věc, mám téma pro návod i podnět pro Product Ownera. Pomáhám mu se zadáním a nové funkce také testuji.</p></details>
+      <details name="aj"><summary>Jak váš tým využívá Claude?</summary><p>Pro příspěvky na LinkedIn jsem vytvořila skill, který zachycuje styl zakladatele. Obsahuje příklady, strukturu příspěvku i obraty, kterým se vyhýbáme. Kolegové tak mohou začít rovnou tématem.</p></details>
+      <details name="aj"><summary>Co už jste v B2B marketingu automatizovala?</summary><p>V Silic Media jsem se věnovala B2B marketingové automatizaci. V Repilotu dnes propojuji výběr firem s přípravou osobního oslovení a evidencí v Notionu. Zprávu před odesláním kontroluji.</p></details>
+      <details name="aj"><summary>Jak poznáte, že kampaň funguje?</summary><p>Sleduji, kolik lidí se po návštěvě webu zaregistruje a kolik jich začne platit. Když registrace rostou a platby ne, podívám se, kde lidé po registraci končí.</p></details>
+      <details name="aj"><summary>Co když vám hotové nástroje nestačí?</summary><p>Postavím si prototyp. Třeba na tomhle webu si můžete vyzkoušet práci s fakturami na modelových datech. Ukážu tak svůj postup a klientská data zůstanou v soukromí.</p></details>
+      <details name="aj"><summary>Proč právě Digitoo?</summary><p>Dřív jsem pracovala v účetnictví, dnes se věnuji marketingu a automatizacím. U vás bych mohla všechny tři zkušenosti využít při práci na produktu, který bych sama jako účetní ocenila.</p></details>
+      <details name="aj"><summary>A proč bychom vás měli pozvat na pohovor?</summary><p>Protože zatímco ostatní kandidáti vám možná poslali životopis, já jsem vám k němu rovnou postavila marketingové oddělení na zkoušku.</p></details>
+    </div>
   </div>
 </section>
 
@@ -522,35 +510,6 @@ img.tl{object-fit:contain}
   </div>
 </section>
 
-<section class="band" id="faq-aj">
-  <style>
-  #faq-aj .faqg{display:grid;gap:7%;grid-template-columns:34% 1fr}
-  #faq-aj details{border-bottom:1px solid #2b2937}
-  #faq-aj summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;font-size:18px;font-weight:600;line-height:1.35;transition:color .2s ease}
-  #faq-aj summary::-webkit-details-marker{display:none}
-  #faq-aj summary::after{content:"+";flex:none;font-size:26px;line-height:1;font-weight:400;color:var(--em)}
-  #faq-aj details[open] summary::after{content:"−"}
-  #faq-aj summary:hover{color:#ff5993}
-  #faq-aj summary:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
-  #faq-aj details p{color:#c5c2d2;margin:0 6% 20px 0;max-width:none;line-height:1.55}
-  @media(prefers-reduced-motion:no-preference){#faq-aj details[open] p{animation:aj-in .18s ease-out}@keyframes aj-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
-  @media(max-width:850px){#faq-aj .faqg{display:block}#faq-aj summary{font-size:17px}#faq-aj .slead{margin-bottom:32px}}
-  </style>
-  <div class="wrap faqg">
-    <div class="slead up"><p class="eyebrow">FAQ pro Digitoo</p><h2>Předejdeme pár otázkám <span>u&nbsp;pohovoru</span></h2><span class="uline" aria-hidden="true"></span></div>
-    <div>
-      <details name="aj" open><summary>Máte zkušenosti s účetnictvím?</summary><p>Pracovala jsem jako juniorní účetní v P.U.K. a STRUKTUR servis. Když píšu o automatizaci faktur, zajímá mě hlavně to, co už účetní nebude muset přepisovat a co si ještě bude chtít zkontrolovat.</p></details>
-      <details name="aj"><summary>Co máte na starosti v Repilotu?</summary><p>Zastřešuji marketing české aplikace pro správu pronájmů. Podílela jsem se na rebrandingu, připravuji obsah a s PPC agenturou vyhodnocuji kampaně.</p></details>
-      <details name="aj"><summary>Jak zvládáte marketing v malém týmu?</summary><p>Propojuji ho s obchodem a podporou. Když se zákazníci opakovaně ptají na stejnou věc, mám téma pro návod i podnět pro Product Ownera. Pomáhám mu se zadáním a nové funkce také testuji.</p></details>
-      <details name="aj"><summary>Jak váš tým využívá Claude?</summary><p>Pro příspěvky na LinkedIn jsem vytvořila skill, který zachycuje styl zakladatele. Obsahuje příklady, strukturu příspěvku i obraty, kterým se vyhýbáme. Kolegové tak mohou začít rovnou tématem.</p></details>
-      <details name="aj"><summary>Co už jste v B2B marketingu automatizovala?</summary><p>V Silic Media jsem se věnovala B2B marketingové automatizaci. V Repilotu dnes propojuji výběr firem s přípravou osobního oslovení a evidencí v Notionu. Zprávu před odesláním kontroluji.</p></details>
-      <details name="aj"><summary>Jak poznáte, že kampaň funguje?</summary><p>Sleduji, kolik lidí se po návštěvě webu zaregistruje a kolik jich začne platit. Když registrace rostou a platby ne, podívám se, kde lidé po registraci končí.</p></details>
-      <details name="aj"><summary>Co když vám hotové nástroje nestačí?</summary><p>Postavím si prototyp. Třeba na tomhle webu si můžete vyzkoušet práci s fakturami na modelových datech. Ukážu tak svůj postup a klientská data zůstanou v soukromí.</p></details>
-      <details name="aj"><summary>Proč právě Digitoo?</summary><p>Dřív jsem pracovala v účetnictví, dnes se věnuji marketingu a automatizacím. U vás bych mohla všechny tři zkušenosti využít při práci na produktu, který bych sama jako účetní ocenila.</p></details>
-      <details name="aj"><summary>A proč bychom vás měli pozvat na pohovor?</summary><p>Protože zatímco ostatní kandidáti vám možná poslali životopis, já jsem vám k němu rovnou postavila marketingové oddělení na zkoušku.</p></details>
-    </div>
-  </div>
-</section>
 
 <footer class="band" id="kontakt">
   <div class="wrap">
