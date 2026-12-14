@@ -468,32 +468,35 @@ img.tl{object-fit:contain}
 
 <section class="band" id="dema">
   <style>
-  #dema .dsub{margin:24px 0 0;color:var(--soft);font-size:clamp(1rem,1.4vw,1.12rem)}
-  #dema .dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-  #dema .dtotal{font-size:.9rem;color:var(--mute)}
-  #dema .dtotal b{color:#fff;font-size:1.1rem}
-  #dema .dcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;border:1px solid #252431;background:#0d0c16;overflow:hidden;transition:border-color .25s,transform .4s cubic-bezier(.16,1,.3,1)}
-  #dema .dcard:hover{border-color:var(--em);transform:translateY(-4px)}
-  #dema .dcard:focus-visible{outline:2px solid var(--em);outline-offset:3px}
-  #dema .dprev{display:block;padding:18px 18px 6px;background:#0a0912;border-bottom:1px solid #1d1b29}
-  #dema .dprev svg{display:block;width:100%;height:auto}
-  #dema .dmeta{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px}
-  #dema .dmeta i{font:12px ui-monospace,monospace;font-style:normal;color:#89869c}
-  #dema .dmeta b{font-size:1.2rem;letter-spacing:-.02em;color:#fff}
-  #dema .dmeta span{color:var(--soft);font-size:.97rem}
-  #dema .dmeta em{margin-top:8px;font-style:normal;font-weight:700;color:#ff3d85}
-  #dema .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
-  #dema .dgrid .dcard{display:grid;grid-template-columns:26% minmax(0,1fr);align-items:center;gap:20px;padding:22px;background:#0e0d17;border:1px solid #252431;border-radius:18px;box-shadow:none;text-align:left;min-width:0;cursor:pointer;transition:background .2s,border-color .2s}
-  #dema .dgrid .dcard:is(:hover,:focus-visible){border-color:#ff367b;background:#150f1b;transform:none}
-  #dema .dcard .dprev{display:block;width:100%;height:auto;aspect-ratio:1.55;padding:0;background:none;border:0;filter:saturate(.75)}
-  #dema .dprev svg{width:100%;height:100%;object-fit:contain}
-  #dema .dcard .dmeta{display:grid;gap:7px;padding:0;background:none;border:0}
-  #dema .dmeta>i{display:none}
-  #dema .dmeta>b{font-size:20px;letter-spacing:-.5px;color:#faf9ff;margin:0}
-  #dema .dmeta>span{color:#bdbacb;font-size:15px;line-height:1.45;margin:0}
-  #dema .dmeta>em{margin:6px 0 0;color:#ff4689;line-height:1.4;font-family:inherit;font-size:14px;font-style:normal;font-weight:600}
-  @media(max-width:980px){#dema .dgrid{grid-template-columns:1fr}#dema .dgrid .dcard{grid-template-columns:min(26%,150px) 1fr}}
-  @media(max-width:520px){#dema .dgrid .dcard{gap:12px;padding:16px;grid-template-columns:23% 1fr}#dema .dmeta>b{font-size:18px}#dema .dmeta>span{font-size:14px}}
+  #vyber4{display:grid;grid-template-columns:58% 34%;justify-content:space-between;align-items:center;accent-color:var(--em)}
+  #vyber4 .slead{margin-bottom:28px}
+  #vyber4 .rate{display:flex;justify-content:space-between;align-items:baseline;gap:14px;color:var(--soft)}
+  #vyber4 #sazba{color:var(--em-d);font-size:20px}
+  #vyber4 #hodina{display:block;width:100%;margin:12px 0 24px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--em) var(--fill,30%),#343043 var(--fill,30%));border-radius:8px;height:5px;cursor:pointer}
+  #vyber4 #hodina::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;background:#fff;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 4px var(--em);cursor:pointer}
+  #vyber4 #hodina::-moz-range-thumb{background:#fff;width:16px;height:16px;border:none;border-radius:50%;box-shadow:0 0 0 4px var(--em);cursor:pointer}
+  #vyber4 #hodina:focus-visible{outline:2px solid var(--em);outline-offset:6px}
+  #vyber4 .radek{display:flex;align-items:center;border-bottom:1px solid #282634;gap:26px}
+  #vyber4 .radek label{display:flex;align-items:center;gap:14px;cursor:pointer;flex:1;padding:16px 0}
+  #vyber4 input[type=checkbox]{width:19px;height:19px;margin:0;cursor:pointer;flex:none}
+  #vyber4 .radek span{margin-left:auto;color:var(--mute);white-space:nowrap;transition:color .2s}
+  #vyber4 :checked~span{color:var(--em-d)}
+  #vyber4 .radek a,#vyber4 summary{font-size:14px;color:#e3e1ef;cursor:pointer;text-underline-offset:4px;transition:color .2s}
+  #vyber4 .radek a:hover,#vyber4 summary:hover{color:var(--em-d)}
+  #vyber4 aside{border-left:1px solid #302d40;padding:15px 0 15px 12%}
+  #vyber4 aside>small{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--em-d)}
+  #vyber4 output{display:block;font-size:20px}
+  #vyber4 output strong{display:block;font-size:clamp(62px,7vw,98px);letter-spacing:-.07em;line-height:1.2;margin:10px 0}
+  #vyber4 aside p{font-size:14px;color:#b9b6cb}
+  #vyber4 .roi div{padding:10px 0;border-top:1px solid #302d40;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  #vyber4 .roi div:first-child b{color:var(--em-d)}
+  #vyber4 .roi p{font-size:13px}
+  #vyber4 details{margin-top:24px}
+  #vyber4 .vstupy{margin-top:15px}
+  #vyber4 .vstupy label{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 0;font-size:14px;color:var(--soft)}
+  #vyber4 input[type=number]{background:#14131f;border:1px solid #343141;color:#fff;border-radius:6px;padding:7px;width:78px;font:inherit}
+  #vyber4 input[type=number]:focus{outline:none;border-color:var(--em)}
+  @media(max-width:850px){#vyber4{display:block}#vyber4 aside{border:none;padding:26px 0 0}#vyber4 .radek{gap:15px}#vyber4 .radek label{font-size:14px;gap:8px}}
   #dmod{width:92vw;height:92vh;max-width:none;max-height:none;padding:0;border:1px solid #2b2939;border-radius:22px;background:#08070f;color:var(--ink);overflow:hidden}
   #dmod[open]{display:flex;flex-direction:column;animation:dm-in .25s ease-out}
   #dmod::backdrop{background:rgb(5 4 12 / .55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -528,25 +531,20 @@ img.tl{object-fit:contain}
   @media(prefers-reduced-motion:reduce){#dema .dcard{transition:none}#dmod[open],#dmod .save.on{animation:none}}
   </style>
   <div class="wrap">
-    <div class="dtop">
-      <div class="slead up"><p class="eyebrow">Dost bylo povídání</p><h2>Teď si to zkuste</h2><span class="uline" aria-hidden="true"></span><p class="dsub">Šest automatizací. Fiktivní společnost. Reálné pracovní postupy.</p></div>
-      <p class="dtotal" aria-live="polite">Modelová úspora při prohlídce: <b>0 min</b></p>
-    </div>
-    <div class="dgrid">
-      <button type="button" class="dcard" data-i="0"><span class="dprev"><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="10" y="12" width="66" height="30" rx="7" fill="rgb(255 255 255 / .09)"/><rect x="18" y="20" width="30" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="18" y="30" width="40" height="7" rx="3" fill="#ff1466"/>
-<rect x="87" y="12" width="66" height="30" rx="7" fill="rgb(255 255 255 / .09)"/><rect x="95" y="20" width="26" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="95" y="30" width="34" height="7" rx="3" fill="#22d3ee"/>
-<rect x="164" y="12" width="66" height="30" rx="7" fill="rgb(255 255 255 / .09)"/><rect x="172" y="20" width="34" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="172" y="30" width="44" height="7" rx="3" fill="#a78bfa"/>
-<rect x="10" y="50" width="220" height="68" rx="8" fill="rgb(255 255 255 / .09)"/><path d="M20 104 50 92 78 98 108 76 138 82 168 62 198 66 222 54" fill="none" stroke="#ff1466" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 104 50 92 78 98 108 76 138 82 168 62 198 66 222 54V112H20z" fill="#ff1466" opacity=".12"/></svg></span><span class="dmeta"><i>01</i><b>Marketing Analytics</b><span>Od návštěvníka po platícího zákazníka.</span><em>Vyzkoušet ↗</em></span></button>
-      <button type="button" class="dcard" data-i="1"><span class="dprev"><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="10" y="14" width="88" height="102" rx="8" fill="rgb(255 255 255 / .09)"/><rect x="20" y="26" width="60" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="20" y="38" width="68" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="20" y="50" width="52" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="20" y="62" width="64" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="20" y="74" width="44" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="20" y="86" width="60" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/>
-<path d="M106 65h18" stroke="#ff1466" stroke-width="2" stroke-linecap="round"/><path d="M120 60l5 5-5 5" fill="none" stroke="#ff1466" stroke-width="2" stroke-linecap="round"/>
-<rect x="134" y="14" width="96" height="30" rx="7" fill="rgb(255 255 255 / .09)" stroke="#ff1466" stroke-opacity=".6"/><rect x="144" y="24" width="40" height="5" rx="2.5" fill="#ff1466"/><rect x="144" y="33" width="64" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/>
-<rect x="134" y="50" width="96" height="30" rx="7" fill="rgb(255 255 255 / .09)"/><rect x="144" y="60" width="48" height="5" rx="2.5" fill="#a78bfa"/><rect x="144" y="69" width="58" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/>
-<rect x="134" y="86" width="96" height="30" rx="7" fill="rgb(255 255 255 / .09)"/><rect x="144" y="96" width="36" height="5" rx="2.5" fill="#22d3ee"/><rect x="144" y="105" width="62" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/></svg></span><span class="dmeta"><i>02</i><b>AI Content Studio</b><span>Jeden vstup. Více formátů obsahu.</span><em>Vyzkoušet ↗</em></span></button>
-      <button type="button" class="dcard" data-i="2"><span class="dprev"><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="10" y="14" width="220" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><circle cx="24" cy="24" r="5" fill="rgb(255 20 102)"/><rect x="36" y="21" width="70" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="136" y="21" width="60" height="6" rx="3" fill="rgb(255 255 255 / .08)"/><rect x="136" y="21" width="56" height="6" rx="3" fill="#ff1466" opacity="1"/><text x="222" y="28" text-anchor="end" font-size="9" font-weight="700" fill="rgb(255 255 255 / .7)">92</text><rect x="10" y="40" width="220" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><circle cx="24" cy="50" r="5" fill="rgb(167 139 250)"/><rect x="36" y="47" width="56" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="136" y="47" width="60" height="6" rx="3" fill="rgb(255 255 255 / .08)"/><rect x="136" y="47" width="44" height="6" rx="3" fill="#ff1466" opacity="0.8"/><text x="222" y="54" text-anchor="end" font-size="9" font-weight="700" fill="rgb(255 255 255 / .7)">78</text><rect x="10" y="66" width="220" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><circle cx="24" cy="76" r="5" fill="rgb(34 211 238)"/><rect x="36" y="73" width="80" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="136" y="73" width="60" height="6" rx="3" fill="rgb(255 255 255 / .08)"/><rect x="136" y="73" width="30" height="6" rx="3" fill="#ff1466" opacity="0.6"/><text x="222" y="80" text-anchor="end" font-size="9" font-weight="700" fill="rgb(255 255 255 / .7)">61</text><rect x="10" y="92" width="220" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><circle cx="24" cy="102" r="5" fill="rgb(255 255 255 / .3)"/><rect x="36" y="99" width="60" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="136" y="99" width="60" height="6" rx="3" fill="rgb(255 255 255 / .08)"/><rect x="136" y="99" width="18" height="6" rx="3" fill="#ff1466" opacity="0.4"/><text x="222" y="106" text-anchor="end" font-size="9" font-weight="700" fill="rgb(255 255 255 / .7)">40</text></svg></span><span class="dmeta"><i>03</i><b>Lead Generation</b><span>Od vyhledání firmy po osobní oslovení.</span><em>Vyzkoušet ↗</em></span></button>
-      <button type="button" class="dcard" data-i="3"><span class="dprev"><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="12" y="10" width="78" height="110" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="22" y="22" width="36" height="5" rx="2.5" fill="#ff1466"/><rect x="22" y="36" width="56" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="22" y="46" width="44" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="22" y="64" width="58" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="22" y="74" width="50" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="22" y="84" width="58" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="22" y="102" width="30" height="5" rx="2.5" fill="#22d3ee"/>
-<path d="M98 65h18" stroke="#ff1466" stroke-width="2" stroke-linecap="round"/><path d="M112 60l5 5-5 5" fill="none" stroke="#ff1466" stroke-width="2" stroke-linecap="round"/><rect x="126" y="12" width="104" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="133" y="18" width="30" height="4" rx="2.0" fill="rgb(255 255 255 / .28)"/><rect x="170" y="18" width="44" height="4" rx="2.0" fill="rgb(255 255 255 / .6)"/><circle cx="222" cy="20.5" r="3.5" fill="#22d3ee"/><rect x="126" y="34" width="104" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="133" y="40" width="30" height="4" rx="2.0" fill="rgb(255 255 255 / .28)"/><rect x="170" y="40" width="36" height="4" rx="2.0" fill="rgb(255 255 255 / .6)"/><circle cx="222" cy="42.5" r="3.5" fill="#22d3ee"/><rect x="126" y="56" width="104" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="133" y="62" width="30" height="4" rx="2.0" fill="rgb(255 255 255 / .28)"/><rect x="170" y="62" width="40" height="4" rx="2.0" fill="rgb(255 255 255 / .6)"/><circle cx="222" cy="64.5" r="3.5" fill="#22d3ee"/><rect x="126" y="78" width="104" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="133" y="84" width="30" height="4" rx="2.0" fill="rgb(255 255 255 / .28)"/><rect x="170" y="84" width="28" height="4" rx="2.0" fill="rgb(255 255 255 / .6)"/><circle cx="222" cy="86.5" r="3.5" fill="#22d3ee"/><rect x="126" y="100" width="104" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="133" y="106" width="30" height="4" rx="2.0" fill="rgb(255 255 255 / .28)"/><rect x="170" y="106" width="46" height="4" rx="2.0" fill="rgb(255 255 255 / .6)"/><circle cx="222" cy="108.5" r="3.5" fill="#22d3ee"/></svg></span><span class="dmeta"><i>04</i><b>AI fakturace</b><span>Z dokumentu do strukturovaných dat.</span><em>Vyzkoušet ↗</em></span></button>
-      <button type="button" class="dcard" data-i="4"><span class="dprev"><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="10" y="14" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="18" y="21" width="50" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="146" y="14" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="154" y="21" width="44" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="10" y="40" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="18" y="47" width="40" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="146" y="40" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="154" y="47" width="56" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="10" y="66" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="18" y="73" width="56" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="146" y="66" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="154" y="73" width="38" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="10" y="92" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="18" y="99" width="44" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><rect x="146" y="92" width="84" height="20" rx="6" fill="rgb(255 255 255 / .09)"/><rect x="154" y="99" width="50" height="5" rx="2.5" fill="rgb(255 255 255 / .16)"/><path d="M94 24C120 24 120 50 146 50" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M94 50C120 50 120 24 146 24" fill="none" stroke="#22d3ee" stroke-width="2"/><path d="M94 76H146" stroke="#22d3ee" stroke-width="2"/><path d="M94 102H146" stroke="#ff1466" stroke-width="2" stroke-dasharray="4 4"/></svg></span><span class="dmeta"><i>05</i><b>Párování plateb</b><span>Z výpisu rovnou ke spárované faktuře.</span><em>Vyzkoušet ↗</em></span></button>
-      <button type="button" class="dcard" data-i="5"><span class="dprev"><svg viewBox="0 0 240 130" aria-hidden="true"><rect x="10" y="12" width="220" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="17" y="17" width="8" height="7" rx="1.5" fill="none" stroke="rgb(255 255 255 / .45)"/><rect x="32" y="18" width="64" height="4" rx="2.0" fill="rgb(255 255 255 / .22)"/><rect x="150" y="15" width="46" height="11" rx="5.5" fill="#ff1466" opacity=".85"/><rect x="10" y="34" width="220" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="17" y="39" width="8" height="7" rx="1.5" fill="none" stroke="rgb(255 255 255 / .45)"/><rect x="32" y="40" width="52" height="4" rx="2.0" fill="rgb(255 255 255 / .22)"/><rect x="150" y="37" width="40" height="11" rx="5.5" fill="#22d3ee" opacity=".85"/><rect x="10" y="56" width="220" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="17" y="61" width="8" height="7" rx="1.5" fill="none" stroke="rgb(255 255 255 / .45)"/><rect x="32" y="62" width="70" height="4" rx="2.0" fill="rgb(255 255 255 / .22)"/><rect x="150" y="59" width="52" height="11" rx="5.5" fill="#a78bfa" opacity=".85"/><rect x="10" y="78" width="220" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="17" y="83" width="8" height="7" rx="1.5" fill="none" stroke="rgb(255 255 255 / .45)"/><rect x="32" y="84" width="48" height="4" rx="2.0" fill="rgb(255 255 255 / .22)"/><rect x="150" y="81" width="44" height="11" rx="5.5" fill="#22d3ee" opacity=".85"/><rect x="10" y="100" width="220" height="17" rx="5" fill="rgb(255 255 255 / .09)"/><rect x="17" y="105" width="8" height="7" rx="1.5" fill="none" stroke="rgb(255 255 255 / .45)"/><rect x="32" y="106" width="58" height="4" rx="2.0" fill="rgb(255 255 255 / .22)"/><rect x="150" y="103" width="38" height="11" rx="5.5" fill="#ff1466" opacity=".85"/></svg></span><span class="dmeta"><i>06</i><b>Třídění dokladů</b><span>Schránka se roztřídí sama.</span><em>Vyzkoušet ↗</em></span></button>
+    <div id="vyber4">
+      <div>
+        <div class="slead up"><p class="eyebrow">Dost bylo povídání</p><h2>Co chcete <em>automatizovat</em></h2><span class="uline" aria-hidden="true"></span></div>
+        <label class="rate" for="hodina">Hodnota hodiny práce <b id="sazba"></b></label>
+        <input id="hodina" type="range" min="0" max="2000" step="50" value="600">
+        <div class="ulohy"></div>
+      </div>
+      <aside>
+        <small>MĚSÍČNÍ ÚSPORA</small>
+        <output aria-live="polite"></output>
+        <p>Zaškrtněte úkoly, které chcete předat AI.</p>
+        <div class="roi"></div>
+        <details><summary>Upravit odhady a náklady</summary><div class="vstupy"></div></details>
+      </aside>
     </div>
   </div>
   <dialog id="dmod" aria-labelledby="dmt">
@@ -571,7 +569,7 @@ img.tl{object-fit:contain}
   (()=>{
     const D=[{"t": "Marketing Analytics", "u": "dashboard.html", "man": 90, "auto": 5, "steps": ["Data ze všech marketingových nástrojů se stáhnou každou noc", "Každá metrika má jeden nejrelevantnější zdroj", "Přehled ukáže cestu od návštěvy po platbu", "Report pro vedení se sestaví sám i s doporučeními"], "tech": ["Demo: HTML a JavaScript v prohlížeči, modelová data", "V praxi: GA4, Search Console, PostHog, reklamní systémy, Google Sheets"]}, {"t": "AI Content Studio", "u": "obsah.html", "man": 120, "auto": 15, "steps": ["Vložíte zápis rozhovoru", "AI vybere nejsilnější myšlenky a citace", "Vznikne článek, newsletter, LinkedIn a scénář reels", "Text se zkontroluje podle pravidel značky a tónu"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní data", "V praxi: Claude, vlastní skill s hlasem značky, znalostní báze"]}, {"t": "Lead Generation", "u": "leady.html", "man": 60, "auto": 8, "steps": ["Automatizace sleduje veřejné signály účetních kanceláří", "Každou firmu ohodnotí podle vah, které si nastavíte", "Popíše její potřebu", "Napíše oslovení na míru, které před odesláním zkontrolujete"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní data", "V praxi: Claude, AI agent pro dohledání informací, Notion jako CRM"]}, {"t": "AI fakturace", "u": "faktury.html", "man": 45, "auto": 3, "steps": ["Vyberete vzorovou fakturu nebo vložíte vlastní text", "Automatizace vytáhne údaje", "Ověří IČO, DPH, splatnost a duplicitu", "Navrhne předkontaci a připraví export do CSV"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní faktury", "V praxi: Claude, kontrolní pravidla, export pro účetní software"]}, {"t": "Párování plateb", "u": "platby.html", "man": 60, "auto": 4, "steps": ["Načte se bankovní výpis", "Platby se porovnají s fakturami podle VS, částky a plátce", "Jasné shody se spárují, nejasné čekají na schválení", "Na faktury po splatnosti se připraví upomínka"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní výpis", "V praxi: pravidla párování, Claude pro text upomínek, schválení člověkem"]}, {"t": "Třídění dokladů", "u": "doklady.html", "man": 40, "auto": 3, "steps": ["Do sdílené schránky přijdou doklady od klientů", "U každého e-mailu se pozná typ dokladu", "Doklad se přiřadí klientovi a uloží do složky", "Urgentní věci se posunou nahoru"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní e-maily", "V praxi: e-mailová schránka, Claude pro rozpoznání dokladu, Google Drive"]}];
     const root=document.getElementById('dema'),dlg=document.getElementById('dmod'),fr=dlg.querySelector('iframe');
-    const sw=dlg.querySelector('.sw'),save=dlg.querySelector('.save'),total=root.querySelector('.dtotal b');
+    const sw=dlg.querySelector('.sw'),save=dlg.querySelector('.save');
     const done=new Set();let cur=0;
     D.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.textContent=d.t;b.onclick=()=>open(k);sw.append(b)});
     function addSave(k){
@@ -579,7 +577,7 @@ img.tl{object-fit:contain}
       save.querySelector('strong').textContent='Právě jste ušetřili '+m+' minut.';
       save.querySelector('.s1').textContent=d.man+' min';save.querySelector('.s2').textContent=d.auto+' min';save.querySelector('.s3').textContent=Math.round(m/d.man*100)+' %';
       save.classList.add('on');
-      let t=0;done.forEach(i=>t+=D[i].man-D[i].auto);total.textContent=t+' min';
+      
     }
     fr.addEventListener('load',()=>{
       const k=cur;
@@ -600,7 +598,7 @@ img.tl{object-fit:contain}
       fr.src=d.u;
       if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
     }
-    root.querySelectorAll('.dcard').forEach(c=>c.addEventListener('click',()=>open(+c.dataset.i)));
+    window.ajOpenDemo=u=>open(Math.max(0,D.findIndex(d=>d.u===u)));
     dlg.querySelector('.x').onclick=()=>dlg.close();
     dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';fr.src='about:blank'});
     dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -610,6 +608,33 @@ img.tl{object-fit:contain}
       dlg.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-expanded',x===t&&on));
       dlg.querySelectorAll('.pnl').forEach(p=>p.hidden=!(on&&p.dataset.p===t.dataset.p));
     });
+  })();
+  </script>
+  <script>
+  (()=>{
+    const root=document.getElementById('vyber4'),q=s=>root.querySelector(s);
+    const names=['Tvorba obsahu','Oslovení firem','Marketingový report','Zpracování faktur','Párování plateb','Třídění dokladů'];
+    const files=['obsah','leady','dashboard','faktury','platby','doklady'];
+    const defaults=[11,7,2,4,3,2,45000,2500];
+    const fmt=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:2});
+    names.forEach((n,i)=>q('.ulohy').insertAdjacentHTML('beforeend',`<div class="radek"><label><input type="checkbox"${i<2?' checked':''}>${n}<span></span></label><a href="${files[i]}.html" target="_blank" rel="noopener" aria-label="Spustit demo: ${n}">Demo</a></div>`));
+    [...names.map(n=>n+' (h/měs.)'),'Nasazení (Kč)','Provoz (Kč/měs.)'].forEach((n,i)=>q('.vstupy').insertAdjacentHTML('beforeend',`<label>${n}<input type="number" min="0" step="any" value="${defaults[i]}"></label>`));
+    root.querySelectorAll('.radek a').forEach((a,i)=>a.onclick=e=>{
+      if(window.ajOpenDemo&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();window.ajOpenDemo(files[i]+'.html')}
+    });
+    function update(){
+      const v=Array.from(root.querySelectorAll('input[type=number]'),x=>Math.max(0,Number(x.value)||0));
+      let hours=0,count=0;
+      root.querySelectorAll('.radek').forEach((r,i)=>{r.querySelector('span').textContent=fmt(v[i])+' h';if(r.querySelector('input').checked){hours+=v[i];count++}});
+      const sl=q('#hodina'),rate=Number(sl.value);
+      q('#sazba').textContent=fmt(rate)+' Kč';
+      sl.style.setProperty('--fill',(rate-sl.min)/(sl.max-sl.min)*100+'%');
+      const monthly=hours*rate,impl=v[6],run=v[7],cost=impl+12*run,net=12*monthly-cost,roi=cost>0?net/cost*100:null;
+      q('output').innerHTML=`<strong>${fmt(hours)} h</strong>Hodnota času ${fmt(monthly)} Kč`;
+      q('aside p').textContent=count?'Modelový odhad při sazbě '+fmt(rate)+' Kč/h.':'Zaškrtněte úkoly, které chcete předat AI.';
+      q('.roi').innerHTML=count?`<div>ROI za 12 měsíců <b>${roi!==null?fmt(Math.round(roi))+' %':'—'}</b></div><div>Čistý roční přínos <b>${fmt(net)} Kč</b></div><p>Model počítá s plným využitím ušetřeného času. Nasazení ${fmt(impl)} Kč, provoz ${fmt(run)} Kč měsíčně.</p>`:'';
+    }
+    root.addEventListener('input',update);update();
   })();
   </script>
 </section>
