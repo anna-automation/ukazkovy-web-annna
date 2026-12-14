@@ -477,24 +477,33 @@ img.tl{object-fit:contain}
   </div>
 </section>
 
-<section class="band" id="otazka">
+<section class="band" id="faq-aj">
   <style>
-  #otazka details{border-block:1px solid #252431}
-  #otazka summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 4px;font-size:clamp(1.25rem,2.4vw,1.75rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;transition:color .2s}
-  #otazka summary::-webkit-details-marker{display:none}
-  #otazka summary::after{content:"+";flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255 / .18);color:#ff1466;font-weight:400;font-size:1.6rem;transition:transform .3s,border-color .3s}
-  #otazka summary:hover{color:#ff1466}
-  #otazka details[open] summary::after{content:"−";border-color:#ff1466}
-  #otazka summary:focus-visible{outline:2px solid #ff1466;outline-offset:4px;border-radius:8px}
-  #otazka details p{margin:0;padding:0 4px 30px;max-width:46rem;color:var(--soft);font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.6;animation:otz .35s ease-out}
-  @keyframes otz{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){#otazka details p{animation:none}}
+  #faq-aj .faqg{display:grid;gap:7%;grid-template-columns:34% 1fr}
+  #faq-aj details{border-bottom:1px solid #2b2937}
+  #faq-aj summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;font-size:18px;font-weight:600;line-height:1.35;transition:color .2s ease}
+  #faq-aj summary::-webkit-details-marker{display:none}
+  #faq-aj summary::after{content:"+";flex:none;font-size:26px;line-height:1;font-weight:400;color:var(--em)}
+  #faq-aj details[open] summary::after{content:"−"}
+  #faq-aj summary:hover{color:#ff5993}
+  #faq-aj summary:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
+  #faq-aj details p{color:#c5c2d2;margin:0 6% 20px 0;max-width:none;line-height:1.55}
+  @media(prefers-reduced-motion:no-preference){#faq-aj details[open] p{animation:aj-in .18s ease-out}@keyframes aj-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+  @media(max-width:850px){#faq-aj .faqg{display:block}#faq-aj summary{font-size:17px}#faq-aj .slead{margin-bottom:32px}}
   </style>
-  <div class="wrap">
-    <details name="aj">
-      <summary>A proč bychom vás měli pozvat na pohovor?</summary>
-      <p>Protože zatímco ostatní kandidáti vám možná poslali životopis, já jsem vám k němu rovnou postavila marketingové oddělení na zkoušku.</p>
-    </details>
+  <div class="wrap faqg">
+    <div class="slead up"><p class="eyebrow">FAQ pro Digitoo</p><h2>Předejdeme pár otázkám <span>u&nbsp;pohovoru</span></h2><span class="uline" aria-hidden="true"></span></div>
+    <div>
+      <details name="aj" open><summary>Máte zkušenosti s účetnictvím?</summary><p>Pracovala jsem jako juniorní účetní v P.U.K. a STRUKTUR servis. Když píšu o automatizaci faktur, zajímá mě hlavně to, co už účetní nebude muset přepisovat a co si ještě bude chtít zkontrolovat.</p></details>
+      <details name="aj"><summary>Co máte na starosti v Repilotu?</summary><p>Zastřešuji marketing české aplikace pro správu pronájmů. Podílela jsem se na rebrandingu, připravuji obsah a s PPC agenturou vyhodnocuji kampaně.</p></details>
+      <details name="aj"><summary>Jak zvládáte marketing v malém týmu?</summary><p>Propojuji ho s obchodem a podporou. Když se zákazníci opakovaně ptají na stejnou věc, mám téma pro návod i podnět pro Product Ownera. Pomáhám mu se zadáním a nové funkce také testuji.</p></details>
+      <details name="aj"><summary>Jak váš tým využívá Claude?</summary><p>Pro příspěvky na LinkedIn jsem vytvořila skill, který zachycuje styl zakladatele. Obsahuje příklady, strukturu příspěvku i obraty, kterým se vyhýbáme. Kolegové tak mohou začít rovnou tématem.</p></details>
+      <details name="aj"><summary>Co už jste v B2B marketingu automatizovala?</summary><p>V Silic Media jsem se věnovala B2B marketingové automatizaci. V Repilotu dnes propojuji výběr firem s přípravou osobního oslovení a evidencí v Notionu. Zprávu před odesláním kontroluji.</p></details>
+      <details name="aj"><summary>Jak poznáte, že kampaň funguje?</summary><p>Sleduji, kolik lidí se po návštěvě webu zaregistruje a kolik jich začne platit. Když registrace rostou a platby ne, podívám se, kde lidé po registraci končí.</p></details>
+      <details name="aj"><summary>Co když vám hotové nástroje nestačí?</summary><p>Postavím si prototyp. Třeba na tomhle webu si můžete vyzkoušet práci s fakturami na modelových datech. Ukážu tak svůj postup a klientská data zůstanou v soukromí.</p></details>
+      <details name="aj"><summary>Proč právě Digitoo?</summary><p>Dřív jsem pracovala v účetnictví, dnes se věnuji marketingu a automatizacím. U vás bych mohla všechny tři zkušenosti využít při práci na produktu, který bych sama jako účetní ocenila.</p></details>
+      <details name="aj"><summary>A proč bychom vás měli pozvat na pohovor?</summary><p>Protože zatímco ostatní kandidáti vám možná poslali životopis, já jsem vám k němu rovnou postavila marketingové oddělení na zkoušku.</p></details>
+    </div>
   </div>
 </section>
 
