@@ -158,43 +158,6 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 .aicards h3{margin:22px 0 8px;font-size:1.2rem;line-height:1.25}
 .aicards p{margin:0;color:var(--soft);font-size:.98rem;line-height:1.55}
 @media(prefers-reduced-motion:reduce){.aicards li{transition:none}}
-.procsub{margin:22px 0 0;color:var(--soft);font-size:clamp(1.05rem,1.5vw,1.2rem)}
-#proc .slead,#zidle .slead{max-width:52rem}
-.fit{margin-top:40px;border-radius:22px;border:1px solid rgb(255 255 255 / .09);background:linear-gradient(158deg,rgb(255 255 255 / .06),rgb(255 255 255 / .01)),rgb(10 9 22 / .75);overflow:hidden}
-.fit table{width:100%;border-collapse:collapse;font-size:.97rem}
-.fit thead th{text-align:left;padding:18px 22px;font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ff1466;border-bottom:1px solid rgb(255 255 255 / .1);background:rgb(255 20 102 / .05)}
-.fit tbody th,.fit td{padding:18px 22px;vertical-align:top;text-align:left;border-top:1px solid rgb(255 255 255 / .06)}
-.fit tbody tr:first-child th,.fit tbody tr:first-child td{border-top:0}
-.fit tbody th{width:24%;font-weight:700;color:#fff;line-height:1.35}
-.fit td{color:var(--soft);line-height:1.5}
-.fit td:last-child{width:34%}
-.fit tbody tr{transition:background .3s}
-.fit tbody tr:hover{background:rgb(255 255 255 / .03)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:.78rem;line-height:1.3;color:var(--pink-ink);background:rgb(167 139 250 / .1);border:1px solid rgb(167 139 250 / .22);white-space:nowrap}
-.chip.demo{color:#fff;background:rgb(255 20 102 / .14);border-color:rgb(255 20 102 / .5);text-decoration:none;font-weight:600}
-.chip.demo:hover{background:#ff1466}
-.fitnote{margin:14px 4px 0}
-@media(max-width:760px){.fit thead{display:none}.fit table,.fit tbody,.fit tr,.fit th,.fit td{display:block;width:auto!important}.fit tbody tr{padding:18px 20px;border-top:1px solid rgb(255 255 255 / .08)}.fit tbody tr:first-child{border-top:0}.fit tbody th,.fit td{padding:0;border:0}.fit td{margin-top:8px}.fit td:last-child{margin-top:12px}}
-.xhead{margin-top:88px}
-.xcards{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:20px;grid-template-columns:1fr}
-@media(min-width:900px){.xcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.xcards li{position:relative;padding:34px 30px 32px;border-radius:24px;border:1px solid rgb(255 255 255 / .09);background:linear-gradient(180deg,rgb(255 20 102 / .1),transparent 60%),rgb(10 9 22 / .8)}
-.xcards li::before{content:"";position:absolute;left:30px;right:30px;top:0;height:2px;background:linear-gradient(90deg,#ff1466,#7c3aed,transparent);border-radius:2px}
-.xnum{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(135deg,#ff1466,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
-.xcards h3{margin:22px 0 10px;font-size:1.3rem;line-height:1.25}
-.xcards p{margin:0;color:var(--soft);line-height:1.6}
-.chairs{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
-@media(min-width:640px){.chairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1024px){.chairs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.chairs li{padding:24px 24px 22px;border-radius:20px;border:1px solid rgb(255 255 255 / .09);background:linear-gradient(158deg,rgb(255 255 255 / .06),rgb(255 255 255 / .01)),rgb(10 9 22 / .75)}
-.chairs li.main{border-color:rgb(255 20 102 / .55);background:radial-gradient(120% 100% at 0% 0%,rgb(255 20 102 / .22),transparent 60%),rgb(16 10 28 / .85);box-shadow:0 0 40px -14px rgb(255 20 102 / .7)}
-.chairs h3{margin:0 0 6px;font-size:1.15rem}
-.chairs p{margin:0;color:var(--soft);font-size:.97rem;line-height:1.5}
-.chairtxt{max-width:52rem;margin-top:40px}
-.chairtxt p{color:var(--soft);font-size:1.05rem;line-height:1.65;margin:0 0 14px}
-.chairtxt .punch{margin-top:28px;color:#fff;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:800;letter-spacing:-.025em;line-height:1.2}
-.chairtxt .punch span{color:#ff1466}
 .intg{display:grid;gap:40px;align-items:center}
 @media(min-width:1024px){.intg{grid-template-columns:minmax(0,16rem) 1fr;gap:56px}}
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
@@ -322,32 +285,73 @@ img.tl{object-fit:contain}
 </section>
 
 <section class="band" id="proc">
-  <div class="wrap">
-    <div class="slead up"><p class="eyebrow">Proč spolupracovat se mnou</p><h2>Přečetla jsem si váš inzerát</h2><span class="uline" aria-hidden="true"></span><p class="procsub">A v mnoha bodech jsem poznala svou současnou práci.</p></div>
-    <div class="fit">
-      <table>
-        <thead><tr><th scope="col">Co hledáte</th><th scope="col">Co přináším</th><th scope="col">Zkušenosti a dovednosti</th></tr></thead>
-        <tbody><tr><th scope="row">AI-first přístup</th><td>Stavím pracovní procesy, ve kterých je AI součástí každodenního fungování týmu.</td><td><div class="chips"><span class="chip">Claude Projects</span><span class="chip">vlastní Skills</span><span class="chip">AI agenti</span><span class="chip">MCP</span><a class="chip demo" href="#ai">Ukázka <span aria-hidden="true">↗</span></a></div></td></tr><tr><th scope="row">Marketingový systém v Claude</th><td>Vytvářím opakovaně použitelné postupy, šablony a pravidla, se kterými dokážou pracovat i ostatní členové týmu.</td><td><div class="chips"><span class="chip">Brand voice</span><span class="chip">znalostní báze</span><span class="chip">šablony</span><span class="chip">automatizace</span><a class="chip demo" href="#moduly">Ukázka <span aria-hidden="true">↗</span></a></div></td></tr><tr><th scope="row">Samostatné řízení marketingu</th><td>Mám zkušenosti s marketingem českého SaaS produktu od strategie přes realizaci až po vyhodnocení.</td><td><div class="chips"><span class="chip">Repilot</span><span class="chip">rebranding</span><span class="chip">koordinace externích dodavatelů</span></div></td></tr><tr><th scope="row">Automatizaci marketingových procesů</th><td>Identifikuji opakující se činnosti a navrhuji jejich automatizaci napříč systémy.</td><td><div class="chips"><span class="chip">Silic Media</span><span class="chip">freelance</span><span class="chip">n8n</span><span class="chip">Make</span><span class="chip">API</span><a class="chip demo" href="leady.html">Ukázka <span aria-hidden="true">↗</span></a></div></td></tr><tr><th scope="row">Obsah od nápadu po publikaci</th><td>Z jednoho tématu dokážu vytvořit obsah pro několik komunikačních kanálů při zachování identity značky.</td><td><div class="chips"><span class="chip">LinkedIn</span><span class="chip">blog</span><span class="chip">newslettery</span><span class="chip">landing pages</span><span class="chip">reels</span><a class="chip demo" href="obsah.html">Ukázka <span aria-hidden="true">↗</span></a></div></td></tr><tr><th scope="row">Vizuální cit a kreativitu</th><td>Navrhuji webové stránky, marketingové materiály i uživatelská rozhraní. Hlídám vizuální konzistenci značky.</td><td><div class="chips"><span class="chip">rebranding</span><span class="chip">UX/UI</span><span class="chip">grafika</span><span class="chip">AI vizuály</span><span class="chip">video</span></div></td></tr><tr><th scope="row">Plánování a organizaci</th><td>Převádím obchodní cíle do konkrétních aktivit, priorit, termínů a rozpočtů.</td><td><div class="chips"><span class="chip">projektové řízení</span><span class="chip">marketingová strategie</span><span class="chip">koordinace týmu</span></div></td></tr><tr><th scope="row">Organické a placené kampaně</th><td>Propojuji obsahový marketing, placenou propagaci a získávání obchodních příležitostí.</td><td><div class="chips"><span class="chip">PPC</span><span class="chip">spolupráce s agenturou</span><span class="chip">B2B marketing</span><span class="chip">e-mailing</span></div></td></tr><tr><th scope="row">Rozhodování na základě dat</th><td>Sleduji zákaznickou cestu od první návštěvy webu přes registraci až po platícího zákazníka.</td><td><div class="chips"><span class="chip">GA4</span><span class="chip">GTM</span><span class="chip">PostHog</span><span class="chip">reporting</span><span class="chip">konverzní analýza</span><a class="chip demo" href="dashboard.html">Ukázka <span aria-hidden="true">↗</span></a></div></td></tr><tr><th scope="row">Technickou samostatnost</th><td>Dokážu vytvořit vlastní prototyp, propojit nástroje a připravit technické zadání pro vývojáře.</td><td><div class="chips"><span class="chip">Claude Code</span><span class="chip">API</span><span class="chip">webhooky</span><span class="chip">HTML</span><span class="chip">GitHub</span><a class="chip demo" href="faktury.html">Ukázka <span aria-hidden="true">↗</span></a></div></td></tr><tr><th scope="row">Experimentování s AI</th><td>Průběžně testuji nové nástroje, vytvářím vlastní řešení a ověřuji jejich praktické využití.</td><td><div class="chips"><span class="chip">MakaSamo</span><span class="chip">lokální AI</span><span class="chip">vlastní automatizace</span></div></td></tr><tr><th scope="row">Zkušenosti se SaaS</th><td>Rozumím produktovému vývoji, onboardingu, cenotvorbě i specifikům předplatného.</td><td><div class="chips"><span class="chip">Repilot</span><span class="chip">freemium</span><span class="chip">trial</span><span class="chip">produktový marketing</span></div></td></tr><tr><th scope="row">Srozumitelnou komunikaci složitých témat</th><td>Převádím technické funkce do jazyka zákazníků a vysvětluji jejich praktický přínos.</td><td><div class="chips"><span class="chip">videokurzy</span><span class="chip">návody</span><span class="chip">UX copywriting</span><span class="chip">zákaznická podpora</span></div></td></tr><tr><th scope="row">Samostatnost a odpovědnost</th><td>Umím převzít nejasné zadání, navrhnout řešení, koordinovat realizaci a vyhodnotit výsledek.</td><td><div class="chips"><span class="chip">vedení projektů</span><span class="chip">spolupráce na vývoji</span><span class="chip">testování</span></div></td></tr></tbody>
-      </table>
+  <style>
+  #proc .pj{display:grid;gap:48px;align-items:center}
+  @media(min-width:981px){#proc .pj{grid-template-columns:minmax(0,37%) 1fr;gap:6%}}
+  #proc .slead h2 em{font-style:normal;color:#ff1466}
+  #proc .pjlead{margin:24px 0 0;max-width:24rem;color:var(--soft);font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.6}
+  #proc .pjnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  @media(min-width:601px){#proc .pjnav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  #proc .pjnav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:112px;padding:16px 6px 14px;border-radius:20px;border:1px solid rgb(255 255 255 / .08);background:rgb(10 9 22 / .75);color:rgb(255 255 255 / .9);font-size:.88rem;line-height:1.25;text-align:center;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .4s,background .4s,box-shadow .4s}
+  #proc .pjnav button:hover{transform:translateY(-4px);border-color:rgb(255 255 255 / .18);background:rgb(16 14 32 / .85)}
+  #proc .pjnav button[aria-pressed=true]{border-color:#ff1466;background:rgb(255 20 102 / .1);box-shadow:0 0 28px -10px rgb(255 20 102 / .8)}
+  #proc .pjnav button:focus-visible{outline:2px solid #ff1466;outline-offset:3px}
+  #proc .pjnav svg{width:2.1rem;height:2.1rem}
+  @media(max-width:600px){#proc .pjnav button{min-height:96px;gap:8px;font-size:.82rem}#proc .pjnav svg{width:1.7rem;height:1.7rem}}
+  #proc .pjpanels{display:grid;margin-top:28px}
+  #proc .pjpanel{grid-area:1/1;padding:4px 4px 0;visibility:hidden;opacity:0;transform:translateY(8px)}
+  #proc .pjpanel.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+  #proc .pjpanel h3{margin:0;font-size:clamp(1.35rem,2vw,1.6rem);letter-spacing:-.02em;line-height:1.2}
+  #proc .pjpanel p{margin:12px 0 18px;color:var(--soft);line-height:1.6;max-width:40rem}
+  #proc .pjpanel a{display:inline-flex;align-items:center;gap:6px;color:#ff3d85;font-weight:700;text-decoration:none}
+  #proc .pjpanel a:hover{text-decoration:underline}
+  #proc .pjpanel a svg{width:16px;height:16px}
+  @media(prefers-reduced-motion:reduce){#proc .pjpanel.on,#proc .pjnav button{transition:none}}
+  </style>
+  <div class="wrap pj">
+    <div class="slead up">
+      <p class="eyebrow">Proč právě já</p>
+      <h2>Marketing a<br> <em>5&nbsp;dalších židlí.</em></h2>
+      <span class="uline" aria-hidden="true"></span>
+      <p class="pjlead">Dnes mám na starosti marketing v Repilotu. Dřív jsem pracovala jako juniorní účetní. Znám tak i druhou stranu obrazovky.</p>
     </div>
-    <p class="small fitnote">Požadavky vycházejí z inzerátu Digitoo.</p>
-
-    <div class="slead up xhead"><p class="eyebrow">Navíc</p><h2>A co přináším navíc?</h2><span class="uline" aria-hidden="true"></span></div>
-    <ul class="xcards"><li><span class="xnum">01</span><h3>Znám účetnictví zevnitř</h3><p>Pracovala jsem jako juniorní účetní. Znám každodenní realitu účetní agendy a dokážu se na váš produkt podívat očima jeho uživatelů.</p></li><li><span class="xnum">02</span><h3>Rozumím vývoji produktu</h3><p>Spolupracuji s Product Ownerem na vývoji SaaS aplikace. Dokážu propojit potřeby zákazníků, obchodní cíle, marketing a technické možnosti vývojového týmu.</p></li><li><span class="xnum">03</span><h3>Dokážu si vytvořit vlastní nástroje</h3><p>Když mi na trhu chybí vhodné řešení, dokážu si pomocí AI vytvořit vlastní prototyp, automatizaci nebo funkční aplikaci.</p></li></ul>
+    <div>
+      <div class="pjnav" role="group" aria-label="Oblasti práce"></div>
+      <div class="pjpanels" aria-live="polite"></div>
+    </div>
   </div>
+  <script>
+  (()=>{
+    const root=document.getElementById('proc');
+    const data=[
+      ['Marketing','ff2976','M3 9h5l12-5v16L8 15H3z M8 9v6l2 6H6l-2-6','Jeden rozhovor, tři formáty','V Claude mám vlastní pravidla pro styl zakladatele. Z rozhovoru připravím příspěvek na LinkedIn, krátké video a newsletter.','Ukázka tvorby obsahu','obsah.html'],
+      ['Obchod','4bdac8','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3','Od prvního kontaktu k nabídce','V Notionu mám přes 240 kontaktů. AI mi pomáhá připravit osobní oslovení, které před odesláním kontroluji.','Ukázka práce s leady','leady.html'],
+      ['Podpora','9c90ff','M3 14v-2a9 9 0 0 1 18 0v5q0 4-6 4h-3 M3 12h4v6H3z M21 12h-4v6h4','Z dotazu vznikne návod','Když se zákazníci ptají na stejnou věc, využiju jejich vlastní slova v návodu nebo v textu přímo v aplikaci.','',''],
+      ['Produkt','ffb651','M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5','Co zákazník potřebuje změnit?','Pomáhám Product Ownerovi se zadáním pro vývojáře. Třeba jak v aplikaci odlišit jméno nájemce od názvu smlouvy.','',''],
+      ['Testování','54afff','M20 10v2a9 9 0 1 1-6-8 M8 11l4 4 9-11','Slib z webu ověřím v aplikaci','Testuji nové funkce, popisuji chyby a ověřuji, jestli uživatel najde další krok i bez návodu.','',''],
+      ['Strategie','ff789b','M3 3v18h18 M7 15l5-6 3 3 6-8 M16 4h5v5','Který kanál přivádí zákazníky?','Sleduji cestu od návštěvy webu po placený účet. Výsledky používám jako podklad pro obchodní rozhodování.','Ukázka dashboardu','dashboard.html']
+    ];
+    const nav=root.querySelector('.pjnav'),wrap=root.querySelector('.pjpanels');
+    const btns=[],panels=[];
+    data.forEach(([label,color,path,title,desc,cta,url],i)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>${label}</span>`;
+      const a=document.createElement('article');
+      a.className='pjpanel';
+      a.innerHTML=`<h3>${title}</h3><p>${desc}</p>`+(url?`<a href="${url}">${cta}<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>`:'');
+      b.addEventListener('click',()=>show(i));
+      nav.append(b);wrap.append(a);btns.push(b);panels.push(a);
+    });
+    function show(i){
+      btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+      panels.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;p.setAttribute('aria-hidden',k!==i)});
+    }
+    show(0);
+  })();
+  </script>
 </section>
 
-<section class="band" id="zidle">
-  <div class="wrap">
-    <div class="slead up"><p class="eyebrow">Proč právě já</p><h2>Vy hledáte celý marketingový tým v jednom člověku.</h2><span class="uline" aria-hidden="true"></span><p class="procsub">Já dnes sedím ještě na pěti dalších židlích.</p></div>
-    <ul class="chairs"><li class="main"><h3>Marketing</h3><p>Strategie, kampaně, obsah, analytika a automatizace</p></li><li><h3>Obchod</h3><p>Akvizice, CRM, nabídky a obchodní procesy</p></li><li><h3>Technická podpora</h3><p>Komunikace se zákazníky, řešení problémů a tvorba návodů</p></li><li><h3>Spolupráce na vývoji</h3><p>Spolupráce s Product Ownerem, příprava zadání a návrhy funkcí</p></li><li><h3>Testing & QA</h3><p>Testování funkcí, hledání chyb, kontrola UX</p></li><li><h3>Business development</h3><p>Analýzy, cenotvorba a podíl na obchodních rozhodnutích</p></li></ul>
-    <div class="chairtxt">
-      <p>AI a automatizace se staly přirozenou součástí mé práce. Díky nim dokážu efektivně propojovat jednotlivé oblasti a věnovat více času tomu, co vyžaduje lidský úsudek, kreativitu a strategické přemýšlení.</p>
-      <p>Dnes se na marketing dokážu dívat očima zákazníka, obchodníka i člověka, který se podílí na vzniku samotného produktu.</p>
-      <p class="punch">A teď si představte, že všechnu tuhle energii věnuji <span>vašemu marketingu</span>.</p>
-    </div>
-  </div>
-</section>
 <section class="band" id="dema">
   <div class="wrap">
     <h2>Šest automatizací, které si můžete vyzkoušet</h2>
