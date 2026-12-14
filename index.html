@@ -142,7 +142,9 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 @media(min-width:1024px){.lpin{padding-block:64px}}
 .divider{height:1px;margin-bottom:48px;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .12) 18%,rgb(255 255 255 / .12) 82%,transparent)}
 .eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#ff1466}
-.slead h2{margin:12px 0 0;font-size:clamp(1.75rem,4.2vw,2.5rem)}
+.slead h2{margin:12px 0 0;font-size:clamp(1.75rem,4.2vw,2.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.slead+.lead{margin-top:24px}
+.slead h2 :is(span,em){color:#ff1466;font-style:normal}
 .slead.up h2{text-transform:uppercase}
 .uline{display:block;margin-top:20px;height:4px;width:4.5rem;border-radius:999px;background:linear-gradient(90deg,#ff1466,#d8004f);box-shadow:0 0 18px -2px rgb(255 20 102 / .8)}
 .aihead{max-width:46rem;margin-bottom:40px}
@@ -286,8 +288,8 @@ img.tl{object-fit:contain}
 
 <section class="band" id="shoda">
   <style>
-  #shoda h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.05em;line-height:1.08;margin:12px 0 36px}
-  #shoda h2 span,#shoda a{color:var(--em)}
+  #shoda .slead{margin-bottom:36px}
+  #shoda a{color:var(--em)}
   #shoda table{font:inherit;font-size:16px;line-height:1.45;color:inherit;width:100%;border-collapse:collapse;text-align:left}
   #shoda th,#shoda td{padding:18px 12px;border-bottom:1px solid #252431}
   #shoda thead th{color:#a5a2b7;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
@@ -311,8 +313,7 @@ img.tl{object-fit:contain}
   @media(prefers-reduced-motion:reduce){#shoda tbody tr{transition:none}}
   </style>
   <div class="wrap">
-    <p class="eyebrow">Pro Digitoo</p>
-    <h2>Co hledáte. <span>Co už dělám.</span></h2>
+    <div class="slead up"><p class="eyebrow">Pro Digitoo</p><h2>Co hledáte <span>a co už dělám</span></h2><span class="uline" aria-hidden="true"></span></div>
     <table>
       <thead><tr><th>Co hledáte</th><th>Co už dělám</th><th>Kde</th><th>Ukázka</th></tr></thead>
       <tbody>
@@ -331,8 +332,7 @@ img.tl{object-fit:contain}
   <style>
   #roles .rhead{text-align:center}
   #roles .rhead .eyebrow{max-width:none}
-  #roles h2{font-size:clamp(35px,4vw,54px);letter-spacing:-.05em;line-height:1.05;margin:12px 0 0}
-  #roles h2 em{color:var(--em);font-style:normal}
+  #roles .rhead .uline{margin-inline:auto}
   #roles .rnav{display:grid;grid-template-columns:repeat(5,1fr);margin:44px auto 0}
   #roles .rnav button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;text-align:center;color:#b9b8cb;font:inherit;font-size:16px;font-weight:600;padding:9px 0 24px;min-width:0}
   #roles .rnav button:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:8px}
@@ -371,9 +371,9 @@ img.tl{object-fit:contain}
   @media(prefers-reduced-motion:reduce){#roles *{transition:none!important}}
   </style>
   <div class="wrap">
-    <div class="rhead">
+    <div class="rhead slead up">
       <p class="eyebrow">Moje práce v Repilotu</p>
-      <h2>Pět židlí. <em>Jeden člověk.</em></h2>
+      <h2>Pět židlí, <em>jeden člověk</em></h2><span class="uline" aria-hidden="true"></span>
     </div>
     <div class="rnav" role="group" aria-label="Moje role"></div>
     <div class="rpanel" id="prace" hidden>
@@ -434,7 +434,7 @@ img.tl{object-fit:contain}
 
 <section class="band" id="dema">
   <div class="wrap">
-    <h2>Šest automatizací, které si můžete vyzkoušet</h2>
+    <div class="slead up"><p class="eyebrow">Vyzkoušejte si</p><h2>Šest automatizací, které si můžete vyzkoušet</h2><span class="uline" aria-hidden="true"></span></div>
     <p class="lead">Běží přímo v prohlížeči na fiktivních datech. Nic se nikam neodesílá.</p>
     <div class="demos">
       <a href="faktury.html"><b>Vytěžení faktury</b><span>Vytěží údaje z faktury, ověří IČO, DPH, splatnost a duplicitu, navrhne předkontaci a připraví export do CSV.</span><em>Otevřít demo →</em></a>
@@ -449,7 +449,7 @@ img.tl{object-fit:contain}
 
 <section class="band" id="moduly" style="padding-top:0">
   <div class="wrap">
-    <h2>Každou část si můžete rozkliknout</h2>
+    <div class="slead up"><p class="eyebrow">Jak to funguje</p><h2>Každou část si můžete rozkliknout</h2><span class="uline" aria-hidden="true"></span></div>
     <p class="lead">U skillů a automatizací ukazuji účel, vstup, průběh a výstup. Kompletní funkční skilly ke stažení nezveřejňuji — know-how zůstává u mě.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="panel" id="panel" role="tabpanel"></div>
@@ -461,7 +461,7 @@ img.tl{object-fit:contain}
 <section class="band" id="duvernost">
   <div class="wrap note">
     <div>
-      <h2>Portfolio a důvěrnost klientských projektů</h2>
+      <div class="slead up"><p class="eyebrow">Ochrana dat</p><h2>Portfolio a důvěrnost klientských projektů</h2><span class="uline" aria-hidden="true"></span></div>
       <blockquote>Většina mých automatizací, AI agentů a marketingových systémů vznikla v rámci klientských projektů. S ohledem na důvěrnost dat a ochranu know-how klientů prezentuji veřejné výstupy a vlastní demonstrační projekty vytvořené na modelových datech. Ráda představím také svůj pracovní postup při osobním setkání.</blockquote>
       <p class="small" style="margin-top:14px">U firmy, která zpracovává účetní doklady, je práce s důvěrnými informacemi samozřejmost — i to tady ukazuji.</p>
     </div>
@@ -481,8 +481,8 @@ img.tl{object-fit:contain}
 <footer class="band" id="kontakt">
   <div class="wrap">
     <div>
-      <h2 style="margin-bottom:6px">Projdeme to spolu naživo?</h2>
-      <p style="margin:0;color:var(--soft)">Ukážu pracovní postup krok za krokem při osobním setkání.</p>
+      <div class="slead up"><p class="eyebrow">Kontakt</p><h2>Projdeme to spolu naživo?</h2><span class="uline" aria-hidden="true"></span></div>
+      <p style="margin:20px 0 0;color:var(--soft)">Ukážu pracovní postup krok za krokem při osobním setkání.</p>
       <p class="sig"><span>Anna Jansen · ukázky na fiktivní značce Kvitance a modelových datech</span></p>
     </div>
     <a class="btn" href="#top">Napsat Anně</a>
