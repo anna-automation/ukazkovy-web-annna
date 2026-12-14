@@ -597,7 +597,7 @@ img.tl{object-fit:contain}
       [...sw.children].forEach((b,i)=>b.setAttribute('aria-current',i===k));
       sw.children[k].scrollIntoView({block:'nearest',inline:'nearest'});
       save.classList.remove('on');
-      fr.src=d.u;
+      fr.src=d.u+'?v='+Date.now();
       if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
     }
     window.ajOpenDemo=u=>open(Math.max(0,D.findIndex(d=>d.u===u)));
