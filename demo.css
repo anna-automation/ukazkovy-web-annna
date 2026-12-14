@@ -66,3 +66,7 @@ footer{border-top:1px solid var(--line);background:var(--sunk);color:var(--soft)
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;padding-inline:max(5vw,16px);padding-block:28px}
 footer a{font-weight:600;color:var(--em-d)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+
+/* demo otevřené v modálním okně na úvodní stránce */
+.inmodal nav{display:none!important}
+.inmodal .toc{top:0!important}
