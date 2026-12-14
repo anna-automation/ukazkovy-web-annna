@@ -116,13 +116,14 @@ footer{border-top:1px solid var(--line)}
 .toc{margin-top:18px}
 .grid2{align-items:stretch}
 .grid2>.card{height:100%}
-.funnel{display:grid;gap:4px;margin-top:14px}
-.funnel .fs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
-.funnel .fshape{height:58px;opacity:.9}
-.funnel .ftxt{display:grid;line-height:1.25}
-.funnel .ftxt span{font-size:14px;color:var(--mute)}
-.funnel .ftxt b{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.04em;color:#fff}
-.funnel .ftxt em{font-style:normal;font-size:12px;color:#8c8aa0}
+.funnel{display:grid;gap:3px;margin-top:14px}
+.funnel .fs{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px;align-items:center}
+.funnel .fbox{position:relative;height:62px}
+.funnel .fshape{position:absolute;inset:0;opacity:.92}
+.funnel .flab{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;color:#fff;text-shadow:0 1px 2px rgb(0 0 0 / .25)}
+.funnel .flab span{font-size:12px;opacity:.9}
+.funnel .flab b{font-size:clamp(17px,1.6vw,22px);letter-spacing:-.03em}
+.funnel .fconv{font-style:normal;font-size:12px;color:var(--mute);text-align:right}
 .funnel .ftot{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:none}
 .funnel .ftot b{color:#56e4bd}
 .card:has(#aiC){display:flex;flex-direction:column}
@@ -412,9 +413,9 @@ function render(){
   $('chan').innerHTML=hb(CHN,nf,r=>r.k==='AI asistenti'?'best':'');
   $('dev').innerHTML=hb([{k:'Počítač',v:.64},{k:'Mobil',v:.33},{k:'Tablet',v:.03}],pct);
   {const F=[{k:'Přišli na web',v:vis},{k:'Navštívili ceník',v:vis*.19},{k:'Klikli na registraci',v:reg*1.9},{k:'Registrovali se',v:reg}];
-   const W=F.map(x=>Math.max(.26,Math.sqrt(x.v/F[0].v))*100),C=['#ff3982','#e05aa8','#c47cd6','#a99aff'];
-   $('fun').innerHTML=F.map((x,i)=>{const t=W[i],bt=i<F.length-1?W[i+1]:W[i]*.8,c=(100-t)/2,d=(100-bt)/2;
-     return `<div class="fs"><div class="fshape" style="background:${C[i]};clip-path:polygon(${c}% 0,${100-c}% 0,${100-d}% 100%,${d}% 100%)"></div><div class="ftxt"><span>${x.k}</span><b>${nf(x.v)}</b>${i?`<em>${(x.v/F[i-1].v*100).toLocaleString('cs-CZ',{maximumFractionDigits:1})} % z předchozího kroku</em>`:'<em>100 %</em>'}</div></div>`}).join('')+`<p class="ftot">Celková konverze návštěva → registrace <b>${(reg/vis*100).toLocaleString('cs-CZ',{maximumFractionDigits:1})} %</b></p>`;}
+   const W=[100,80,62,46],C=['#ff3982','#e05aa8','#c47cd6','#a99aff'],pc=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:1})+' %';
+   $('fun').innerHTML=F.map((x,i)=>{const t=W[i],bt=i<F.length-1?W[i+1]:W[i]*.86,c=(100-t)/2,d=(100-bt)/2;
+     return `<div class="fs"><div class="fbox"><div class="fshape" style="background:${C[i]};clip-path:polygon(${c}% 0,${100-c}% 0,${100-d}% 100%,${d}% 100%)"></div><div class="flab"><span>${x.k}</span><b>${nf(x.v)}</b></div></div><em class="fconv">${i?pc(x.v/F[i-1].v*100):''}</em></div>`}).join('')+`<p class="ftot">Celková konverze <b>${pc(reg/vis*100)}</b></p>`;}
   $('behK').innerHTML=[kpi('Stránek na návštěvu','2,7'),kpi('Délka návštěvy','2:14'),kpi('Míra odchodu','47 %')].join('');
   const PG=[['/vytezovani-faktur',.24],['/',.21],['/blog/e-faktury-2027',.14],['/cenik',.09],['/integrace/pohoda',.08],['/blog/jak-zrychlit-uzaverku',.07],['/pro-ucetni-kancelare',.06],['/registrace',.05]];
   $('pages').innerHTML='<thead><tr><th>Stránka</th><th class="n">Návštěvníci</th><th class="n">Zobrazení</th></tr></thead><tbody>'+PG.map(p=>`<tr><td><code>${p[0]}</code></td><td class="n">${nf(vis*.72*p[1])}</td><td class="n">${nf(vis*p[1]*1.4)}</td></tr>`).join('')+'</tbody>';
