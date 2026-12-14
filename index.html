@@ -375,7 +375,7 @@ img.tl{object-fit:contain}
   #roles .rhead{text-align:center}
   #roles .rhead .eyebrow{max-width:none}
   #roles .rhead .uline{margin-inline:auto}
-  #roles .rnav{display:grid;grid-template-columns:repeat(5,1fr);margin:44px auto 0}
+  #roles .rnav{display:grid;grid-template-columns:repeat(6,1fr);margin:44px auto 0}
   #roles .rnav button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;text-align:center;color:#b9b8cb;font:inherit;font-size:16px;font-weight:600;padding:9px 0 24px;min-width:0}
   #roles .rnav button:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:8px}
   #roles .rnav svg{width:74px;display:block;margin:0 auto 15px;color:#8f90a7;transition:transform .28s,color .28s}
@@ -386,12 +386,12 @@ img.tl{object-fit:contain}
   #roles .rnav button::after{content:'+';display:inline-block;color:#9491a9;margin-left:8px;font-size:16px}
   #roles .rnav button[aria-expanded="true"]::after{content:'−';color:var(--em)}
   #roles .rpanel{position:relative;border-top:1px solid #2b2939}
-  #roles .rpanel::before{content:'';position:absolute;left:var(--pos,50%);transform:translate(-50%,-2px);height:3px;width:13%;background:var(--em);border-radius:4px;transition:left .16s;z-index:2}
+  #roles .rpanel::before{content:'';position:absolute;left:var(--pos,50%);transform:translate(-50%,-2px);height:3px;width:11%;background:var(--em);border-radius:4px;transition:left .16s;z-index:2}
   #roles .rpanel[hidden]{display:none}
   #roles .mask{overflow:hidden}
   #roles article{padding:24px 2% 14px;transform-origin:top}
   #roles h3{margin:0 0 24px;font-size:19px;letter-spacing:-.65px}
-  #roles ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
+  #roles ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,3),1fr)}
   #roles li{padding:0 23px;border-left:1px solid #312f40}
   #roles li:first-child{padding-left:0;border:0}
   #roles li:last-child{padding-right:0}
@@ -401,7 +401,7 @@ img.tl{object-fit:contain}
   @media(max-width:720px){
     #roles h2 em{display:block}
     #roles .rnav{margin-top:24px}
-    #roles .rnav button{font-size:clamp(10px,2.9vw,14px);padding-bottom:14px}
+    #roles .rnav button{font-size:clamp(10px,2.9vw,14px);padding-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
     #roles .rnav svg{width:68%;margin-bottom:8px}
     #roles .rnav button::after{display:block;margin:4px 0 0}
     #roles article{padding:22px 5%}
@@ -415,7 +415,7 @@ img.tl{object-fit:contain}
   <div class="wrap">
     <div class="rhead slead up">
       <p class="eyebrow">Moje práce v Repilotu</p>
-      <h2>Pět židlí, <em>jeden člověk</em></h2><span class="uline" aria-hidden="true"></span>
+      <h2>Šest židlí, <em>jeden člověk</em></h2><span class="uline" aria-hidden="true"></span>
     </div>
     <div class="rnav" role="group" aria-label="Moje role"></div>
     <div class="rpanel" id="prace" hidden>
@@ -440,7 +440,8 @@ img.tl{object-fit:contain}
       ['Podpora','Dotazy','Pomáhám zákazníkům s nastavením aplikace.','Návody','Z opakovaných dotazů připravuji návody a videa.','Zpětná vazba','Předávám týmu konkrétní místa, kde se lidé v aplikaci ztrácejí.'],
       ['Marketing','Obsah','Z jednoho rozhovoru připravuji příspěvek na LinkedIn, video a newsletter.','Kampaně','S PPC agenturou vyhodnocuji, které kampaně přivádějí zákazníky.','Automatizace','V Claude tvořím pro tým skilly, které drží jednotný styl značky.','obsah','Ukázka tvorby obsahu'],
       ['Produkt a QA','Zadání','Pomáhám Product Ownerovi se zadáním pro vývojáře.','Testování','Zkouším nové funkce a popisuji, jak chybu zopakovat.','Použitelnost','Navrhuji úpravy rozhraní a textů, když uživatelům není jasný další krok.'],
-      ['Strategie','Analýzy','Sleduji cestu od návštěvy webu po platícího zákazníka.','Cenotvorba','Podílím se na návrzích cen a podmínek pro zákazníky.','Rozhodování','Připravuji podklady pro obchodní rozhodnutí týmu.','dashboard','Ukázka reportu']
+      ['Strategie','Analýzy','Sleduji cestu od návštěvy webu po platícího zákazníka.','Cenotvorba','Podílím se na návrzích cen a podmínek pro zákazníky.','Rozhodování','Připravuji podklady pro obchodní rozhodnutí týmu.','dashboard','Ukázka reportu'],
+      ['Expanze','Zahraniční trhy','Monitoruji zahraniční trhy, kde by mohl Repilot uspět.','Leady','Vyhledávám na nových trzích vhodné firmy a kontakty.','Legislativa','Sleduji pravidla pronájmů a povinnosti v jednotlivých zemích.',null,null,'Zkušební uživatelé','Hledám první uživatele, kteří aplikaci vyzkouší a dají nám zpětnou vazbu.']
     ];
     const root=document.getElementById('roles');
     const nav=root.querySelector('.rnav'),panel=root.querySelector('.rpanel'),out=root.querySelector('article');
@@ -455,10 +456,11 @@ img.tl{object-fit:contain}
         if(s!==seq)return;
       }
       if(active<0){panel.hidden=true;return}
-      const[,a,b,c,d,e,f,url,label]=items[i];
+      const[,a,b,c,d,e,f,url,label,...more]=items[i];
+      const cols=[[a,b],[c,d],[e,f]];for(let k=0;k<more.length;k+=2)cols.push([more[k],more[k+1]]);
       panel.hidden=false;
-      panel.style.setProperty('--pos',(10+i*20)+'%');
-      out.innerHTML=`<h3>Co teď dělám</h3><ul>${[[a,b],[c,d],[e,f]].map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'');
+      panel.style.setProperty('--pos',((i+.5)*100/items.length)+'%');
+      out.innerHTML=`<h3>Co teď dělám</h3><ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'');
       if(old!==-1||s>1)out.animate([{transform:'translateY(-4px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:ms,easing:'ease-out'});
     }
     const tpl=root.querySelector('template');
