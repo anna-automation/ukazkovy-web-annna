@@ -279,7 +279,7 @@ img.tl{object-fit:contain}
   <div class="lpin">
     <div class="divider" aria-hidden="true"></div>
     <div class="intg">
-      <div class="slead up"><p class="eyebrow">Co umím</p><h2>Propojit?</h2><span class="uline" aria-hidden="true"></span></div>
+      <div class="slead up"><p class="eyebrow">Co umím</p><h2>Propojit</h2><span class="uline" aria-hidden="true"></span></div>
       <ul class="tiles" id="tiles"></ul>
     </div>
   </div>
@@ -477,10 +477,31 @@ img.tl{object-fit:contain}
   </div>
 </section>
 
+<section class="band" id="otazka">
+  <style>
+  #otazka details{border-block:1px solid #252431}
+  #otazka summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 4px;font-size:clamp(1.25rem,2.4vw,1.75rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;transition:color .2s}
+  #otazka summary::-webkit-details-marker{display:none}
+  #otazka summary::after{content:"+";flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255 / .18);color:#ff1466;font-weight:400;font-size:1.6rem;transition:transform .3s,border-color .3s}
+  #otazka summary:hover{color:#ff1466}
+  #otazka details[open] summary::after{content:"−";border-color:#ff1466}
+  #otazka summary:focus-visible{outline:2px solid #ff1466;outline-offset:4px;border-radius:8px}
+  #otazka details p{margin:0;padding:0 4px 30px;max-width:46rem;color:var(--soft);font-size:clamp(1.05rem,1.5vw,1.2rem);line-height:1.6;animation:otz .35s ease-out}
+  @keyframes otz{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){#otazka details p{animation:none}}
+  </style>
+  <div class="wrap">
+    <details name="aj">
+      <summary>A proč bychom vás měli pozvat na pohovor?</summary>
+      <p>Protože zatímco ostatní kandidáti vám možná poslali životopis, já jsem vám k němu rovnou postavila marketingové oddělení na zkoušku.</p>
+    </details>
+  </div>
+</section>
+
 <footer class="band" id="kontakt">
   <div class="wrap">
     <div>
-      <div class="slead up"><p class="eyebrow">Kontakt</p><h2>Projdeme to spolu naživo?</h2><span class="uline" aria-hidden="true"></span></div>
+      <div class="slead up"><p class="eyebrow">Kontakt</p><h2>Pojďme to projít naživo</h2><span class="uline" aria-hidden="true"></span></div>
       <p style="margin:20px 0 0;color:var(--soft)">Ukážu pracovní postup krok za krokem při osobním setkání.</p>
       <p class="sig"><span>Anna Jansen · ukázky na fiktivní značce Kvitance a modelových datech</span></p>
     </div>
