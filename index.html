@@ -235,33 +235,67 @@ img.tl{object-fit:contain}
 
 <section id="ai" class="lpsec">
   <style>
-  #ai .aig{display:grid;gap:7%;grid-template-columns:34% 1fr}
-  #ai .aisub{margin:24px 0 0;color:var(--soft);font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.6}
-  #ai details{border-bottom:1px solid #2b2937}
-  #ai summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;font-size:18px;font-weight:600;line-height:1.35;transition:color .2s ease}
-  #ai summary::-webkit-details-marker{display:none}
-  #ai summary::after{content:"+";flex:none;font-size:26px;line-height:1;font-weight:400;color:var(--em)}
-  #ai details[open] summary::after{content:"−"}
-  #ai summary:hover{color:#ff5993}
-  #ai summary:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
-  #ai details p{color:#c5c2d2;margin:0 6% 20px 0;max-width:none;line-height:1.55}
-  @media(prefers-reduced-motion:no-preference){#ai details[open] p{animation:ai-in .18s ease-out}@keyframes ai-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
-  @media(max-width:850px){#ai .aig{display:block}#ai summary{font-size:17px}#ai .slead{margin-bottom:32px}}
+  #ai .studio{display:grid;grid-template-columns:39% 55%;justify-content:space-between;align-items:center;text-align:center}
+  #ai .slead .uline{margin-inline:auto}
+  #ai .prsten{position:relative;display:grid;place-items:center;margin-top:8px}
+  #ai canvas{width:100%;max-width:420px;grid-area:1/1}
+  #ai .prsten b{grid-area:1/1;font-size:42px;font-weight:800;letter-spacing:-2px}
+  #ai .popis h3{margin:0 0 7px;font-size:22px;letter-spacing:-.6px}
+  #ai .popis p{color:#c6c3d4;margin:auto;max-width:365px;min-height:72px;line-height:1.5}
+  #ai .volby{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  #ai .volby button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:15px;position:relative;border:1px solid #252431;background:#0d0c16;border-radius:20px;min-height:140px;overflow-wrap:anywhere;padding:12px 6px;color:#e8e7f2;font-size:16px;font-weight:600;line-height:1.25;text-align:center;cursor:pointer;transition:.2s}
+  #ai .volby button:is(:hover,[aria-pressed=true]){background:#1b0c1a;border-color:var(--em);color:#fff}
+  #ai .volby button:focus-visible{outline:2px solid var(--em);outline-offset:3px}
+  #ai .volby svg{width:34px;height:34px}
+  #ai .volby i{position:absolute;left:15px;top:11px;font:12px ui-monospace,monospace;font-style:normal;color:#89869c}
+  #ai .volby [aria-pressed=true] i{color:#ff4789}
+  @media(max-width:850px){#ai .studio{display:block}#ai canvas{max-width:300px}#ai .prsten b{font-size:32px}#ai .volby{gap:7px;margin-top:12px}#ai .volby button{font-size:clamp(11px,3.2vw,13px);min-height:106px;border-radius:14px;gap:10px;padding:18px 3px 8px}#ai .volby svg{width:25px;height:25px}#ai .volby i{font-size:10px;left:7px;top:5px}}
+  @media(prefers-reduced-motion:reduce){#ai .volby button{transition:none}}
   </style>
-  <div class="lpin aig">
-    <div class="slead up"><p class="eyebrow">Jak pracuji</p><h2>S AI</h2><span class="uline" aria-hidden="true"></span><p class="aisub">AI pro mě není chat na pár otázek. Stavím z ní pracovní systém s jasnými pravidly, napojením na data a kontrolou člověkem.</p></div>
-    <div>
-      <details name="ai" open><summary>Vlastní AI agenti</summary><p>Agenti, kteří samostatně projdou úkol krok za krokem: dohledají data, zpracují je a připraví výstup.</p></details>
-      <details name="ai"><summary>Claude Skills</summary><p>Firemní postupy a know-how balím do skillů, aby AI pracovala pokaždé stejně a podle pravidel.</p></details>
-      <details name="ai"><summary>Prompt engineering</summary><p>Zadání ladím, dokud výstup nesedí. Jasná role, kontext, příklady a formát výsledku.</p></details>
-      <details name="ai"><summary>MCP konektory</summary><p>Napojuji AI přímo na nástroje: Google Drive, Notion, Sheets, CRM nebo e-mail.</p></details>
-      <details name="ai"><summary>Kontext a znalostní báze</summary><p>AI dostane správné podklady: dokumenty, ceníky, tón značky i historii klienta.</p></details>
-      <details name="ai"><summary>Plánované úlohy</summary><p>Automatizace běží samy podle plánu: každé ráno report, každý týden přehled leadů.</p></details>
-      <details name="ai"><summary>Lokální AI modely</summary><p>Citlivá data zpracuji modelem přímo v počítači, bez odeslání do cloudu.</p></details>
-      <details name="ai"><summary>Kontrola a validace výstupů</summary><p>Každý výstup prochází kontrolou: pravidla, porovnání s daty a upozornění na nesrovnalosti.</p></details>
-      <details name="ai"><summary>Human-in-the-loop</summary><p>AI připraví a navrhne, člověk schválí. Nic se neodešle ani nezaúčtuje bez potvrzení.</p></details>
+  <div class="lpin studio">
+    <div class="ukazka">
+      <div class="slead up"><p class="eyebrow">AI v praxi</p><h2>Jak pracuji <em>s AI</em></h2><span class="uline" aria-hidden="true"></span></div>
+      <div class="prsten"><canvas width="840" height="540" aria-hidden="true"></canvas><b>01</b></div>
+      <div class="popis" aria-live="polite"><h3></h3><p></p></div>
     </div>
+    <div class="volby" role="group" aria-label="Vyberte dovednost"></div>
   </div>
+  <script>
+  (()=>{
+    const data=[
+      ['AI agenti','ff2976','M12 3v4M9 3h6M3 9h18v12H3zM8 13v2m8-2v2M9 18h6M1 13v4m22-4v4','Agent dohledá informace o firmě a připraví osobní oslovení. Před odesláním ho zkontroluji.'],
+      ['Claude Skills','ff9868','M12 2v20M2 12h20M5 5l14 14M5 19L19 5M8 3l8 18M3 16l18-8M3 8l18 8M8 21l8-18','Do skillu ukládám styl zakladatele, příklady i zakázané fráze. Kolegové pak zadávají jen téma.'],
+      ['Prompt engineering','a695ff','M3 4h18v16H3zM7 9l3 3-3 3m6 0h4','Určím publikum, doplním příklady a popíšu výsledek. Zadání testuji na různých tématech.'],
+      ['MCP konektory','4fceff','M10 14l4-4M7 13l-2 2a3 3 0 0 0 4 4l4-4M11 9l4-4a3 3 0 0 1 4 4l-2 2','Přes MCP propojuji Claude s nástroji, ve kterých tým pracuje. Třeba s Notionem.'],
+      ['Znalostní báze','4ae0bd','M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15','K projektu přidávám produktové návody, ceník i pravidla značky. AI tak má při psaní potřebný kontext.'],
+      ['Plánované úlohy','ffbd55','M21 12a9 9 0 1 1-9-9M12 7v5l4 2M17 3h4v4M21 3l-5 5','Nastavím, kdy se má úloha spustit a kam má výsledek dorazit. Třeba týdenní přehled nových kontaktů.'],
+      ['Lokální modely','92aaff','M2 4h20v13H2zM12 17v4M7 21h10M7 11h2l2-4 3 7 2-3h2','V lokálním prostředí zkouším, které úlohy zvládne model přímo v počítači bez odesílání dat do cloudu.'],
+      ['Kontrola výstupů','e88afe','M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6M6 10l3 3 5-6','Porovnávám čísla, citace a produktová tvrzení s původními podklady. Co nesedí, vracím k úpravě.'],
+      ['Schválení člověkem','ff7295','M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21q0-7 8-7l2 .2M14 18l3 3 5-7','U zpráv zákazníkům nechávám poslední krok na člověku. Návrh můžu upravit, schválit nebo zamítnout.']
+    ];
+    const root=document.getElementById('ai'),ctx=root.querySelector('canvas').getContext('2d'),nav=root.querySelector('.volby');
+    const num=root.querySelector('.prsten b'),h3=root.querySelector('.popis h3'),p=root.querySelector('.popis p');
+    function draw(k){
+      ctx.clearRect(0,0,840,540);
+      for(let j=0;j<42;j++)for(let n=0;n<340;n++){
+        const a=n*Math.PI/170,t=j/41,r=141+t*98+(12+24*t)*Math.sin(3*a+5*t+k)+15*Math.sin(5*a-3*t);
+        ctx.fillStyle='hsla('+(325+25*t+10*Math.sin(a+k))+',100%,60%,'+(.24+.62*Math.pow(Math.cos(a*2+t*3),2))+')';
+        ctx.fillRect(420+1.22*r*Math.cos(a),270+.85*r*Math.sin(a),2.3,2.3);
+      }
+    }
+    data.forEach(([label,color,path,text],i)=>{
+      const b=document.createElement('button'),n='0'+(i+1);
+      b.type='button';
+      b.innerHTML='<i>'+n+'</i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#'+color+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'+label;
+      nav.append(b);
+      b.onclick=()=>{
+        for(const x of nav.children)x.setAttribute('aria-pressed',x===b);
+        num.textContent=n;h3.textContent=label;p.textContent=text;draw(i);
+      };
+    });
+    nav.firstChild.click();
+  })();
+  </script>
 </section>
 
 <section id="automatizace" class="lpsec">
