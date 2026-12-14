@@ -493,10 +493,10 @@ img.tl{object-fit:contain}
   #vyber4 aside{border-left:1px solid #302d40;padding:15px 0 15px 12%}
   #vyber4 aside>small{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--em-d)}
   #vyber4 output{display:block;font-size:20px}
-  #vyber4 output strong{display:block;font-size:clamp(62px,7vw,98px);letter-spacing:-.07em;line-height:1.2;margin:10px 0}
+  #vyber4 output strong{display:block;font-size:clamp(62px,7vw,98px);letter-spacing:-.07em;line-height:1;margin:14px 0 22px -.05em}
   #vyber4 aside p{font-size:14px;color:#b9b6cb}
   #vyber4 .roi div{padding:10px 0;border-top:1px solid #302d40;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  #vyber4 .roi div:first-child b{color:var(--em-d)}
+  #vyber4 .roi div:nth-child(2) b{color:var(--em-d)}
   #vyber4 .roi p{font-size:13px}
   #vyber4 details{margin-top:24px}
   #vyber4 .vstupy{margin-top:15px}
@@ -637,9 +637,9 @@ img.tl{object-fit:contain}
       q('#sazba').textContent=fmt(rate)+' Kč';
       sl.style.setProperty('--fill',(rate-sl.min)/(sl.max-sl.min)*100+'%');
       const monthly=hours*rate,impl=v[6],run=v[7],cost=impl+12*run,net=12*monthly-cost,roi=cost>0?net/cost*100:null;
-      q('output').innerHTML=`<strong>${fmt(hours)} h</strong>${fmt(monthly)} Kč`;
+      q('output').innerHTML=`<strong>${fmt(hours)} h</strong>`;
       q('aside p').hidden=!!count;
-      q('.roi').innerHTML=count?`<div>ROI za 12 měsíců <b>${roi!==null?fmt(Math.round(roi))+' %':'—'}</b></div><div>Roční přínos <b>${fmt(net)} Kč</b></div>`:'';
+      q('.roi').innerHTML=count?`<div>Hodnota za měsíc <b>${fmt(monthly)} Kč</b></div><div>ROI za 12 měsíců <b>${roi!==null?fmt(Math.round(roi))+' %':'—'}</b></div><div>Roční přínos <b>${fmt(net)} Kč</b></div>`:'';
     }
     root.addEventListener('input',update);update();
   })();
