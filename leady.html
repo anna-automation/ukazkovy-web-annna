@@ -108,13 +108,12 @@ ${voc(l.p)},
 
 ${s.hook[0].toUpperCase()+s.hook.slice(1)}. Kanceláře velikosti té vaší (kolem ${l.kl} klientů) obvykle zpracují zhruba ${kus.toLocaleString('cs-CZ')} dokladů měsíčně – a ruční přepis z nich je odhadem ${hod} hodin práce.
 
-Proto vás oslovuji. Kvitance doklady sama vytěží, zkontroluje IČO, DPH i duplicity a pošle je rovnou do ${l.sw==='Excel'?'účetního programu':l.sw}. Účetní pak jen schvaluje, místo aby přepisovala. Hodí se to hlavně, když řešíte ${s.pain}.
+Proto vás oslovuji. Tato automatizace doklady sama vytěží, zkontroluje IČO, DPH i duplicity a pošle je rovnou do ${l.sw==='Excel'?'účetního programu':l.sw}. Účetní pak jen schvaluje, místo aby přepisovala. Hodí se to hlavně, když řešíte ${s.pain}.
 
 Můžu vám to ukázat na 20 vašich skutečných dokladech – zdarma a bez závazku, celé zabere 15 minut. Hodil by se vám čtvrtek nebo pátek?
 
 S pozdravem
-Anna
-Kvitance`;
+Anna`;
 }
 function renderW(){
   $('weights').innerHTML=W.map(x=>`<div><label for="w-${x[0]}">${x[1]} <output id="o-${x[0]}">${w[x[0]]}</output></label><input type="range" id="w-${x[0]}" min="0" max="60" value="${w[x[0]]}" data-k="${x[0]}"></div>`).join('');

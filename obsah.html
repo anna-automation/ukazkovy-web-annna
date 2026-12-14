@@ -80,7 +80,7 @@ main.band .outtxt{background:#11111e;border-color:#2a2939}
 <main class="band">
   <div class="wrap studio">
     <div>
-      <h1>Jeden rozhovor.<span>Čtyři formáty.</span></h1>
+      <h1>Jeden rozhovor<span>Čtyři formáty</span></h1>
       <p class="description">Z přepisu rozhovoru připraví AI čtyři návrhy. Já ověřím citace a upravím texty před publikací.</p>
       <div class="author">Hana Pokorná / účetní</div>
       <blockquote>„Mám čas na poradenství. To je práce, za kterou mi klienti rádi zaplatí. Za přepisování mi nikdy nikdo neděkoval.“</blockquote>
@@ -113,7 +113,7 @@ main.band .outtxt{background:#11111e;border-color:#2a2939}
 
   <div class="wrap" style="margin-top:48px">
     <h2 class="sh">Brand Voice: stejné sdělení ve třech tónech</h2>
-    <p class="lead">Sdělení: Kvitance zpracuje doklady za vás, účetní je jen schválí.</p>
+    <p class="lead">Sdělení: Tato automatizace zpracuje doklady za vás, účetní je jen schválí.</p>
     <div class="seg" id="tone" style="margin:14px 0"></div>
     <div class="outtxt" id="tt"></div>
   </div>
@@ -121,7 +121,7 @@ main.band .outtxt{background:#11111e;border-color:#2a2939}
   <div class="wrap grid2" style="margin-top:48px">
     <section>
       <h2 class="sh">Kontrola textu podle pravidel značky</h2>
-      <p>Takhle funguje kontrolní krok mého brand voice skillu. Napište nebo vložte libovolný text a uvidíte, v čem odpovídá pravidlům Kvitance.</p>
+      <p>Takhle funguje kontrolní krok mého brand voice skillu. Napište nebo vložte libovolný text a uvidíte, v čem odpovídá pravidlům značky.</p>
       <label for="chk">Text ke kontrole</label>
       <textarea class="plain" id="chk">Ahoj! Máš doma chaos v dokladech? Naše revoluční a nejlepší AI řešení ti 100% vyřeší všechno!!!</textarea>
       <div class="row" style="margin-top:10px"><button class="ghost" id="ex1">Vložit text v pořádku</button><button class="ghost" id="ex2">Vložit text s chybami</button></div>
@@ -201,7 +201,7 @@ Hana při konzultaci s klientem.
 „Teď mám čas na poradenství.“
 
 27–30 s
-Logo Kvitance.
+Logo značky.
 Výzva: Vyzkoušejte automatizaci dokladů.`
 };
 const generate=$('generate'),empty=$('empty'),processing=$('processing'),output=$('output'),copy=$('copy'),progressBar=$('progressBar');
@@ -233,9 +233,9 @@ copy.addEventListener('click',async()=>{
 });
 
 const TONE={
- 'Odborný':`Kvitance automaticky vytěží údaje z přijatých dokladů, ověří IČO, výpočet DPH a duplicity a připraví záznamy k zaúčtování ve vašem účetním programu. Role účetní se mění z pořizování dat na jejich kontrolu a schválení. U kanceláře se čtyřmi tisíci doklady měsíčně to představuje úsporu desítek hodin práce.`,
- 'Přátelský':`Přepisování účtenek vás nebaví? Nás taky ne. Kvitance si doklady přečte sama, zkontroluje, co se dá, a vy jen kliknete na Schválit. Ušetřený čas můžete věnovat klientům – nebo konečně odejít z kanceláře před šestou.`,
- 'Prodejný':`Vaše účetní stojí příliš mnoho na to, aby přepisovaly účtenky. Kvitance zpracuje doklady za ně a ony je jen schválí. Vyzkoušejte to na 20 svých dokladech zdarma, za 15 minut uvidíte rozdíl.`
+ 'Odborný':`Tato automatizace sama vytěží údaje z přijatých dokladů, ověří IČO, výpočet DPH a duplicity a připraví záznamy k zaúčtování ve vašem účetním programu. Role účetní se mění z pořizování dat na jejich kontrolu a schválení. U kanceláře se čtyřmi tisíci doklady měsíčně to představuje úsporu desítek hodin práce.`,
+ 'Přátelský':`Přepisování účtenek vás nebaví? Nás taky ne. Tato automatizace si doklady přečte sama, zkontroluje, co se dá, a vy jen kliknete na Schválit. Ušetřený čas můžete věnovat klientům – nebo konečně odejít z kanceláře před šestou.`,
+ 'Prodejný':`Vaše účetní stojí příliš mnoho na to, aby přepisovaly účtenky. Tato automatizace zpracuje doklady za ně a ony je jen schválí. Vyzkoušejte to na 20 svých dokladech zdarma, za 15 minut uvidíte rozdíl.`
 };
 $('tone').innerHTML=Object.keys(TONE).map((k,i)=>`<button aria-pressed="${i===0}" data-k="${k}">${k}</button>`).join('');
 const showT=k=>{[...$('tone').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('tt').textContent=TONE[k]};

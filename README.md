@@ -4,7 +4,7 @@
 
 Živá ukázka: https://anna-automation.github.io/ukazkovy-web-annna/
 
-Demonstrační portfolio postavené na fiktivní účetní platformě **Kvitance**. Stránka ukazuje celý marketingový systém v sedmi modulech, které si lze rozkliknout:
+Demonstrační portfolio postavené na fiktivní účetní platformě. Stránka ukazuje celý marketingový systém v sedmi modulech, které si lze rozkliknout:
 
 - **Strategie:** cílové skupiny, konkurence, rozpočet, kanály a KPI
 - **Brand Voice:** komunikační pravidla značky a ukázka vlastního skillu
@@ -31,7 +31,7 @@ U skillů a automatizací je popsán jejich účel, vstup, průběh a výstup. K
 
 ## Fiktivní data
 
-Značka Kvitance, firmy, leady, čísla i grafy jsou **vymyšlené a slouží pouze k demonstraci**. Projekt neobsahuje žádná klientská data, interní automatizace, zdrojové kódy klientů ani neveřejné statistiky.
+Firmy, leady, čísla i grafy jsou **vymyšlené a slouží pouze k demonstraci**. Projekt neobsahuje žádná klientská data, interní automatizace, zdrojové kódy klientů ani neveřejné statistiky.
 
 ## Spuštění
 
