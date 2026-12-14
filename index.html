@@ -481,8 +481,11 @@ img.tl{object-fit:contain}
   #vyber4 input[type=checkbox]{width:19px;height:19px;margin:0;cursor:pointer;flex:none}
   #vyber4 .radek span{margin-left:auto;color:var(--mute);white-space:nowrap;transition:color .2s}
   #vyber4 :checked~span{color:var(--em-d)}
-  #vyber4 .radek a,#vyber4 summary{font-size:14px;color:#e3e1ef;cursor:pointer;text-underline-offset:4px;transition:color .2s}
-  #vyber4 .radek a:hover,#vyber4 summary:hover{color:var(--em-d)}
+  #vyber4 summary{font-size:14px;color:#e3e1ef;cursor:pointer;transition:color .2s}
+  #vyber4 summary:hover{color:var(--em-d)}
+  #vyber4 .radek a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border-radius:999px;background:#fff;color:#07060f;font-weight:800;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
+  #vyber4 .radek a:hover{background:var(--em);color:#fff}
+  #vyber4 .radek a:focus-visible{outline:2px solid var(--em);outline-offset:3px}
   #vyber4 aside{border-left:1px solid #302d40;padding:15px 0 15px 12%}
   #vyber4 aside>small{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--em-d)}
   #vyber4 output{display:block;font-size:20px}
@@ -496,7 +499,7 @@ img.tl{object-fit:contain}
   #vyber4 .vstupy label{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 0;font-size:14px;color:var(--soft)}
   #vyber4 input[type=number]{background:#14131f;border:1px solid #343141;color:#fff;border-radius:6px;padding:7px;width:78px;font:inherit}
   #vyber4 input[type=number]:focus{outline:none;border-color:var(--em)}
-  @media(max-width:850px){#vyber4{display:block}#vyber4 aside{border:none;padding:26px 0 0}#vyber4 .radek{gap:15px}#vyber4 .radek label{font-size:14px;gap:8px}}
+  @media(max-width:850px){#vyber4{display:block}#vyber4 aside{border:none;padding:26px 0 0}#vyber4 .radek{gap:15px}#vyber4 .radek label{font-size:14px;gap:8px}#vyber4 .radek a{min-height:40px;padding:0 18px;font-size:14px}}
   #dmod{width:92vw;height:92vh;max-width:none;max-height:none;padding:0;border:1px solid #2b2939;border-radius:22px;background:#08070f;color:var(--ink);overflow:hidden}
   #dmod[open]{display:flex;flex-direction:column;animation:dm-in .25s ease-out}
   #dmod::backdrop{background:rgb(5 4 12 / .55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
