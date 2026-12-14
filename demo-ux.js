@@ -25,7 +25,7 @@ function apply(frame){
  .band .aj-toggle[hidden],.band .aj-hidden{display:none!important}
  .band .aj-limit:not(.aj-full){max-height:230px;overflow:auto;scrollbar-width:thin}
  header.band .wrap h1{font-size:21px;line-height:1.25;margin:12px 0}
- .band p.lead,.band p.note{font-size:15px;line-height:1.55}
+ .band p.lead{font-size:15px;line-height:1.55}
  main.band h2{font-size:19px;line-height:1.3;margin:0 0 12px}
  main.band .card{padding:18px;border:1px solid #2d2b3c;background:#11101b;box-shadow:none;border-radius:16px;min-width:0}
  main.band .grid2{gap:16px}
@@ -70,7 +70,6 @@ function apply(frame){
   btn.onclick=()=>set(btn.getAttribute('aria-expanded')!=='true');
  }
  toggle('Podrobnosti k ukázce',head.querySelectorAll(':scope > .tag,:scope > h1:not(#headline),:scope > .lead,:scope > .conn'));
- main.querySelectorAll('p.note').forEach(el=>toggle('Jak to funguje v praxi',[el]));
  if(key==='obsah'){
   toggle('Celý rozhovor',main.querySelectorAll('#tr'),true);
   toggle('Celý výstup',main.querySelectorAll('#ot'),true);
