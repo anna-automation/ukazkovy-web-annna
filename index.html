@@ -286,68 +286,146 @@ img.tl{object-fit:contain}
 
 <section class="band" id="proc">
   <style>
-  #proc .pj{display:grid;gap:48px;align-items:center}
-  @media(min-width:981px){#proc .pj{grid-template-columns:minmax(0,37%) 1fr;gap:6%}}
+  #proc .zhead{display:grid;gap:24px;align-items:end}
+  @media(min-width:981px){#proc .zhead{grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:6%}}
   #proc .slead h2 em{font-style:normal;color:#ff1466}
-  #proc .pjlead{margin:24px 0 0;max-width:24rem;color:var(--soft);font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.6}
-  #proc .pjnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  @media(min-width:601px){#proc .pjnav{grid-template-columns:repeat(6,minmax(0,1fr))}}
-  #proc .pjnav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:112px;padding:16px 6px 14px;border-radius:20px;border:1px solid rgb(255 255 255 / .08);background:rgb(10 9 22 / .75);color:rgb(255 255 255 / .9);font-size:.88rem;line-height:1.25;text-align:center;transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .4s,background .4s,box-shadow .4s}
-  #proc .pjnav button:hover{transform:translateY(-4px);border-color:rgb(255 255 255 / .18);background:rgb(16 14 32 / .85)}
-  #proc .pjnav button[aria-pressed=true]{border-color:#ff1466;background:rgb(255 20 102 / .1);box-shadow:0 0 28px -10px rgb(255 20 102 / .8)}
-  #proc .pjnav button:focus-visible{outline:2px solid #ff1466;outline-offset:3px}
-  #proc .pjnav svg{width:2.1rem;height:2.1rem}
-  @media(max-width:600px){#proc .pjnav button{min-height:96px;gap:8px;font-size:.82rem}#proc .pjnav svg{width:1.7rem;height:1.7rem}}
-  #proc .pjpanels{display:grid;margin-top:28px}
-  #proc .pjpanel{grid-area:1/1;padding:4px 4px 0;visibility:hidden;opacity:0;transform:translateY(8px)}
-  #proc .pjpanel.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
-  #proc .pjpanel h3{margin:0;font-size:clamp(1.35rem,2vw,1.6rem);letter-spacing:-.02em;line-height:1.2}
-  #proc .pjpanel p{margin:12px 0 18px;color:var(--soft);line-height:1.6;max-width:40rem}
-  #proc .pjpanel a{display:inline-flex;align-items:center;gap:6px;color:#ff3d85;font-weight:700;text-decoration:none}
-  #proc .pjpanel a:hover{text-decoration:underline}
-  #proc .pjpanel a svg{width:16px;height:16px}
-  @media(prefers-reduced-motion:reduce){#proc .pjpanel.on,#proc .pjnav button{transition:none}}
+  #proc .zlead{margin:0;color:var(--soft);font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.6}
+  #proc .zhint{margin:44px 0 0;text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:opacity .4s}
+  #proc .zstage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,2.5vw,40px);margin-top:8px;padding:44px 0 10px;overflow:hidden}
+  #proc .zstage::after{content:"";position:absolute;left:8%;right:8%;bottom:14px;height:1px;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .14),transparent)}
+  #proc .chair{all:unset;box-sizing:border-box;cursor:pointer;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;width:clamp(58px,15vw,150px);padding:8px 0 22px;border-radius:20px;color:rgb(255 255 255 / .75);font-size:clamp(.72rem,1.6vw,.9rem);font-weight:600;text-align:center;transition:color .3s}
+  #proc .chair svg{width:100%;height:auto;overflow:visible;transform-origin:50% 92%;transition:transform .5s cubic-bezier(.34,1.56,.64,1),filter .4s}
+  #proc .chair:hover svg{transform:rotate(-7deg) translateY(-4px)}
+  #proc .chair[aria-pressed=true]{color:#fff}
+  #proc .chair[aria-pressed=true] svg{transform:translateY(-10px);filter:drop-shadow(0 14px 22px rgb(var(--g) / .55))}
+  #proc .chair[aria-pressed=true]:hover svg{transform:translateY(-10px) rotate(-7deg)}
+  #proc .chair .sh{transition:opacity .4s;opacity:.35}
+  #proc .chair[aria-pressed=true] .sh{opacity:.9}
+  #proc .chair:focus-visible{outline:2px solid #ff1466;outline-offset:4px}
+  #proc .chair::after{content:"";position:absolute;left:50%;bottom:6px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#ff1466;opacity:0;transform:scale(0);transition:.3s}
+  #proc .chair[aria-pressed=true]::after{opacity:1;transform:none;box-shadow:0 0 10px #ff1466}
+  #proc .zstage.go .chair:not(.keep){pointer-events:none;animation:zrollR 1.1s cubic-bezier(.55,0,.75,.2) forwards}
+  #proc .zstage.go .chair.l{animation-name:zrollL}
+  #proc .zstage.go .chair:nth-child(1),#proc .zstage.go .chair:nth-child(5){animation-delay:.05s}
+  #proc .zstage.go .chair:nth-child(2),#proc .zstage.go .chair:nth-child(4){animation-delay:.32s}
+  @keyframes zrollR{0%{transform:none}15%{transform:translateX(-10px) rotate(-4deg)}100%{transform:translateX(70vw) rotate(14deg);opacity:0}}
+  @keyframes zrollL{0%{transform:none}15%{transform:translateX(10px) rotate(4deg)}100%{transform:translateX(-70vw) rotate(-14deg);opacity:0}}
+  #proc .zstage.done .chair:not(.keep){visibility:hidden}
+  #proc .zstage.done .chair.keep svg{animation:zspin 1s cubic-bezier(.34,1.56,.64,1) both;filter:drop-shadow(0 16px 30px rgb(255 20 102 / .6))}
+  #proc .zstage.done .chair.keep::after{opacity:0}
+  @keyframes zspin{0%{transform:translateY(-10px) scale(1)}40%{transform:translateY(-26px) scale(1.12) rotate(-10deg)}100%{transform:translateY(-10px) scale(1.12)}}
+  #proc .zstage.done .chair.keep span{white-space:nowrap}
+  #proc .zstage.done .chair.keep span::after{content:" · volná pro vás";color:#ff1466}
+  #proc .zbox{display:grid;margin-top:26px}
+  #proc .zcard{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(10px)}
+  #proc .zcard.on{visibility:visible;opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+  #proc .zlog{max-width:46rem;margin:0 auto;border-radius:22px;border:1px solid rgb(255 255 255 / .09);background:linear-gradient(158deg,rgb(255 255 255 / .06),rgb(255 255 255 / .01)),rgb(10 9 22 / .8);overflow:hidden}
+  #proc .zlog header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px dashed rgb(255 255 255 / .14);background:rgb(255 20 102 / .05);font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ff1466}
+  #proc .zlog header span:last-child{color:var(--mute)}
+  #proc .zlog h3{margin:0;padding:20px 22px 4px;font-size:clamp(1.25rem,2vw,1.5rem);letter-spacing:-.02em}
+  #proc .zlog ul{list-style:none;margin:0;padding:8px 22px 6px}
+  #proc .zlog li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;border-top:1px solid rgb(255 255 255 / .06);color:var(--soft);line-height:1.5}
+  #proc .zlog li:first-child{border-top:0}
+  #proc .zlog li svg{width:18px;height:18px;margin-top:3px;color:#22d3ee}
+  #proc .zlog footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px 18px;border-top:1px dashed rgb(255 255 255 / .14);font-size:.88rem;color:var(--mute)}
+  #proc .zlog a{display:inline-flex;align-items:center;gap:6px;color:#ff3d85;font-weight:700;text-decoration:none}
+  #proc .zlog a:hover{text-decoration:underline}
+  #proc .zlog a svg{width:15px;height:15px}
+  #proc .zfin{text-align:center;align-self:center;padding:10px 0}
+  #proc .zfin p{margin:0;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+  #proc .zfin p+p{margin-top:6px;color:#ff1466}
+  #proc .zfin .btn{margin-top:28px}
+  #proc .zact{display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap;margin-top:30px}
+  #proc .zgo{gap:10px}
+  #proc .zgo svg{width:18px;height:18px}
+  #proc .zback{all:unset;cursor:pointer;font-size:.9rem;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+  #proc .zback:hover{color:#fff}
+  #proc .zback:focus-visible{outline:2px solid #ff1466;outline-offset:3px}
+  #proc [hidden]{display:none!important}
+  @media(prefers-reduced-motion:reduce){#proc .chair svg,#proc .zcard.on{transition:none}#proc .zstage.go .chair:not(.keep),#proc .zstage.done .chair.keep svg{animation-duration:.01s;animation-delay:0s}}
   </style>
-  <div class="wrap pj">
-    <div class="slead up">
-      <p class="eyebrow">Proč právě já</p>
-      <h2>Marketing a<br> <em>5&nbsp;dalších židlí.</em></h2>
-      <span class="uline" aria-hidden="true"></span>
-      <p class="pjlead">Dnes mám na starosti marketing v Repilotu. Dřív jsem pracovala jako juniorní účetní. Znám tak i druhou stranu obrazovky.</p>
+  <div class="wrap">
+    <div class="zhead">
+      <div class="slead up">
+        <p class="eyebrow">Proč právě já</p>
+        <h2>Pět židlí.<br> <em>Jeden člověk.</em></h2>
+        <span class="uline" aria-hidden="true"></span>
+      </div>
+      <p class="zlead">Dnes mám na starosti marketing v Repilotu. A k tomu ještě pár dalších věcí. Dřív jsem pracovala jako juniorní účetní, takže znám i druhou stranu obrazovky.</p>
     </div>
-    <div>
-      <div class="pjnav" role="group" aria-label="Oblasti práce"></div>
-      <div class="pjpanels" aria-live="polite"></div>
+    <p class="zhint">Klikněte na židli a podívejte se, co na ní dnes dělám</p>
+    <div class="zstage" role="group" aria-label="Pět oblastí, kterým se dnes věnuji"></div>
+    <div class="zbox" aria-live="polite"></div>
+    <div class="zact">
+      <button type="button" class="btn zgo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Nechat čtyři židle odjet</button>
+      <button type="button" class="zback" hidden>↺ Vrátit židle zpátky</button>
     </div>
   </div>
   <script>
   (()=>{
     const root=document.getElementById('proc');
+    const chk='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const arr='<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12L12 4M5 4h7v7"/></svg>';
+    // [label, barva RGB, titulek, činnosti, odkaz, popisek odkazu]
     const data=[
-      ['Marketing','ff2976','M3 9h5l12-5v16L8 15H3z M8 9v6l2 6H6l-2-6','Jeden rozhovor, tři formáty','V Claude mám vlastní pravidla pro styl zakladatele. Z rozhovoru připravím příspěvek na LinkedIn, krátké video a newsletter.','Ukázka tvorby obsahu','obsah.html'],
-      ['Obchod','4bdac8','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3','Od prvního kontaktu k nabídce','V Notionu mám přes 240 kontaktů. AI mi pomáhá připravit osobní oslovení, které před odesláním kontroluji.','Ukázka práce s leady','leady.html'],
-      ['Podpora','9c90ff','M3 14v-2a9 9 0 0 1 18 0v5q0 4-6 4h-3 M3 12h4v6H3z M21 12h-4v6h4','Z dotazu vznikne návod','Když se zákazníci ptají na stejnou věc, využiju jejich vlastní slova v návodu nebo v textu přímo v aplikaci.','',''],
-      ['Produkt','ffb651','M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5','Co zákazník potřebuje změnit?','Pomáhám Product Ownerovi se zadáním pro vývojáře. Třeba jak v aplikaci odlišit jméno nájemce od názvu smlouvy.','',''],
-      ['Testování','54afff','M20 10v2a9 9 0 1 1-6-8 M8 11l4 4 9-11','Slib z webu ověřím v aplikaci','Testuji nové funkce, popisuji chyby a ověřuji, jestli uživatel najde další krok i bez návodu.','',''],
-      ['Strategie','ff789b','M3 3v18h18 M7 15l5-6 3 3 6-8 M16 4h5v5','Který kanál přivádí zákazníky?','Sleduji cestu od návštěvy webu po placený účet. Výsledky používám jako podklad pro obchodní rozhodování.','Ukázka dashboardu','dashboard.html']
+      ['Obchod','75 218 200','Od prvního kontaktu k nabídce',['V Notionu spravuji přes 240 kontaktů','S AI připravuji osobní oslovení, každé před odesláním kontroluji','Připravuji nabídky a hlídám obchodní proces'],'leady.html','Ukázka práce s leady'],
+      ['Podpora','156 144 255','Z dotazu vznikne návod',['Odpovídám zákazníkům a řeším jejich problémy','Z opakovaných dotazů píšu návody jejich vlastními slovy','Upravuji texty přímo v aplikaci, aby dotazů ubývalo'],'',''],
+      ['Marketing','255 20 102','Strategie, obsah, kampaně, data',['V Claude mám vlastní pravidla pro styl zakladatele','Z jednoho rozhovoru připravím příspěvek na LinkedIn, krátké video a newsletter','Řídím kampaně a vyhodnocuji, co přivádí zákazníky','Opakující se práci automatizuji'],'obsah.html','Ukázka tvorby obsahu'],
+      ['Produkt a testování','255 182 81','Pomáhám, aby aplikace dělala, co web slibuje',['Pomáhám Product Ownerovi se zadáním pro vývojáře','Navrhuji úpravy, třeba jak odlišit jméno nájemce od názvu smlouvy','Testuji nové funkce, popisuji chyby a hlídám UX'],'',''],
+      ['Strategie','255 120 155','Který kanál přivádí zákazníky?',['Sleduji cestu od návštěvy webu po placený účet','Připravuji analýzy a podklady k cenotvorbě','Výsledky dávám jako podklad pro obchodní rozhodnutí'],'dashboard.html','Ukázka dashboardu']
     ];
-    const nav=root.querySelector('.pjnav'),wrap=root.querySelector('.pjpanels');
-    const btns=[],panels=[];
-    data.forEach(([label,color,path,title,desc,cta,url],i)=>{
+    const KEEP=2;
+    const chairSvg=c=>`<svg viewBox="0 0 120 170" aria-hidden="true" style="--g:${c}">
+      <ellipse class="sh" cx="60" cy="160" rx="44" ry="6" fill="rgb(${c})" opacity=".35"/>
+      <path d="M60 118 22 142M60 118 98 142M60 118 60 148M60 118 36 132M60 118 84 132" stroke="#4a4466" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#1c1930" stroke="#5a5378" stroke-width="2"><circle cx="22" cy="145" r="6"/><circle cx="98" cy="145" r="6"/><circle cx="60" cy="151" r="6"/></g>
+      <rect x="55" y="92" width="10" height="28" rx="3" fill="#3d3758"/>
+      <rect x="24" y="80" width="72" height="18" rx="9" fill="rgb(${c})" opacity=".55"/>
+      <rect x="24" y="76" width="72" height="15" rx="7.5" fill="rgb(${c})"/>
+      <path d="M18 62v16a6 6 0 0 0 6 6M102 62v16a6 6 0 0 1-6 6" fill="none" stroke="#6b6490" stroke-width="5" stroke-linecap="round"/>
+      <rect x="56" y="62" width="8" height="18" rx="3" fill="#3d3758"/>
+      <rect x="30" y="6" width="60" height="62" rx="20" fill="rgb(${c})" opacity=".6"/>
+      <rect x="33" y="4" width="54" height="58" rx="18" fill="rgb(${c})"/>
+      <rect x="40" y="10" width="14" height="40" rx="7" fill="#fff" opacity=".22"/>
+    </svg>`;
+    const stage=root.querySelector('.zstage'),box=root.querySelector('.zbox'),go=root.querySelector('.zgo'),back=root.querySelector('.zback'),hint=root.querySelector('.zhint');
+    const chairs=[],cards=[];
+    data.forEach(([label,c,title,items,url,cta],i)=>{
       const b=document.createElement('button');
-      b.type='button';
-      b.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg><span>${label}</span>`;
+      b.type='button';b.className='chair'+(i===KEEP?' keep':'')+(i<KEEP?' l':'');
+      b.innerHTML=chairSvg(c)+`<span>${label}</span>`;
+      b.addEventListener('click',()=>{if(!stage.classList.contains('done'))show(i)});
+      stage.append(b);chairs.push(b);
       const a=document.createElement('article');
-      a.className='pjpanel';
-      a.innerHTML=`<h3>${title}</h3><p>${desc}</p>`+(url?`<a href="${url}">${cta}<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12L12 4M5 4h7v7"/></svg></a>`:'');
-      b.addEventListener('click',()=>show(i));
-      nav.append(b);wrap.append(a);btns.push(b);panels.push(a);
+      a.className='zcard';
+      a.innerHTML=`<div class="zlog"><header><span>Výkaz činností · ${label}</span><span>Aktuálně</span></header><h3>${title}</h3><ul>${items.map(t=>`<li>${chk}<span>${t}</span></li>`).join('')}</ul><footer><span>Židle ${i+1} z 5</span>${url?`<a href="${url}">${cta}${arr}</a>`:''}</footer></div>`;
+      box.append(a);cards.push(a);
     });
+    const fin=document.createElement('div');
+    fin.className='zcard zfin';
+    fin.innerHTML='<p>Pět židlí už jsem si vyzkoušela.</p><p>Teď mě zajímá ta vaše.</p><a class="btn" href="#kontakt">Pojďme si sednout ↗</a>';
+    box.append(fin);cards.push(fin);
     function show(i){
-      btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
-      panels.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i;p.setAttribute('aria-hidden',k!==i)});
+      chairs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+      cards.forEach((c,k)=>{const on=k===i;c.classList.toggle('on',on);c.inert=!on;c.setAttribute('aria-hidden',!on)});
     }
-    show(0);
+    go.addEventListener('click',()=>{
+      show(KEEP);
+      stage.classList.add('go');go.hidden=true;hint.style.opacity=0;
+      const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?50:1500;
+      setTimeout(()=>{
+        stage.classList.add('done');
+        chairs.forEach(b=>{b.setAttribute('aria-pressed',false);if(!b.classList.contains('keep'))b.setAttribute('aria-hidden','true')});
+        cards.forEach((c,k)=>{const on=c===fin;c.classList.toggle('on',on);c.inert=!on;c.setAttribute('aria-hidden',!on)});
+        back.hidden=false;
+      },ms);
+    });
+    back.addEventListener('click',()=>{
+      stage.classList.remove('go','done');
+      chairs.forEach(b=>b.removeAttribute('aria-hidden'));
+      go.hidden=false;back.hidden=true;hint.style.opacity=1;show(KEEP);
+    });
+    show(KEEP);
   })();
   </script>
 </section>
