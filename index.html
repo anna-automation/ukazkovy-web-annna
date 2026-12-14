@@ -284,6 +284,49 @@ img.tl{object-fit:contain}
   </div>
 </section>
 
+<section class="band" id="shoda">
+  <style>
+  #shoda h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.05em;line-height:1.08;margin:12px 0 36px}
+  #shoda h2 span,#shoda a{color:var(--em)}
+  #shoda table{font:inherit;font-size:16px;line-height:1.45;color:inherit;width:100%;border-collapse:collapse;text-align:left}
+  #shoda th,#shoda td{padding:18px 12px;border-bottom:1px solid #252431}
+  #shoda thead th{color:#a5a2b7;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
+  #shoda th:first-child{width:24%;padding-left:16px}
+  #shoda td{color:#cccbd7}
+  #shoda td:nth-child(3){width:15%;color:#aaa8bc}
+  #shoda tr>:last-child{width:12%;text-align:right}
+  #shoda a{font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+  #shoda a::after{content:"→";margin-left:6px}
+  #shoda a:hover{text-decoration:underline}
+  #shoda tbody tr{transition:background .2s ease,box-shadow .2s ease}
+  #shoda tbody tr:is(:hover,:focus-within){box-shadow:inset 3px 0 var(--em);background:#110d19}
+  @media(max-width:800px){
+    #shoda table,#shoda tbody{display:block}
+    #shoda thead{position:absolute;clip-path:inset(100%)}
+    #shoda tbody tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #252431;padding:15px 10px;gap:7px}
+    #shoda tbody tr>*:nth-child(n){width:auto;border:none;padding:0}
+    #shoda tbody tr>:nth-child(-n+2){grid-column:1/-1}
+    #shoda td:nth-child(3){font-size:14px}
+  }
+  @media(prefers-reduced-motion:reduce){#shoda tbody tr{transition:none}}
+  </style>
+  <div class="wrap">
+    <p class="eyebrow">Pro Digitoo</p>
+    <h2>Co hledáte. <span>Co už dělám.</span></h2>
+    <table>
+      <thead><tr><th>Co hledáte</th><th>Co už dělám</th><th>Kde</th><th>Ukázka</th></tr></thead>
+      <tbody>
+        <tr><th>Marketing v Claude</th><td>Tvořím pro tým skilly, které drží styl značky.</td><td>Repilot</td><td><a href="obsah.html">Obsah</a></td></tr>
+        <tr><th>B2B automatizace</th><td>Propojuji výběr firem, osobní oslovení a CRM.</td><td>Repilot</td><td><a href="leady.html">Leady</a></td></tr>
+        <tr><th>Obsah a video</th><td>Z rozhovoru připravím příspěvek, video i newsletter.</td><td>Repilot</td><td></td></tr>
+        <tr><th>Práce s daty</th><td>Sleduji cestu od návštěvy webu po placený účet.</td><td>Repilot</td><td><a href="dashboard.html">Report</a></td></tr>
+        <tr><th>Technická samostatnost</th><td>V Claude Code stavím interaktivní prototypy.</td><td>MakaSamo</td><td><a href="faktury.html">Faktury</a></td></tr>
+        <tr><th>Zkušenost se SaaS</th><td>Pomáhám Product Ownerovi se zadáním a testuji nové funkce.</td><td>Repilot</td><td><a href="https://www.repilot.cz/" target="_blank" rel="noopener">Produkt</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section class="band" id="roles">
   <style>
   #roles .rhead{text-align:center}
