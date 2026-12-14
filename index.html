@@ -531,13 +531,8 @@ img.tl{object-fit:contain}
   #dmod .save span b{display:block;color:#fff;font-size:1rem}
   #dmod .ft{border-top:1px solid #1d1b29;padding:10px 22px}
   #dmod .ftb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  #dmod .ft .tab{font-size:.88rem;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent}
-  #dmod .ft .tab:hover,#dmod .ft .tab[aria-expanded=true]{color:#fff;border-color:var(--em)}
   #dmod .ft .next{margin-left:auto;font-weight:700;color:#ff3d85;font-size:.92rem}
   #dmod .ft .next:hover{text-decoration:underline}
-  #dmod .pnl{padding:12px 0 6px;color:var(--soft);font-size:.92rem}
-  #dmod .pnl ol,#dmod .pnl ul{margin:0;padding-left:20px;display:flex;flex-wrap:wrap;gap:6px 28px}
-  #dmod .pnl[hidden]{display:none}
   @media(max-width:700px){#dmod{width:100vw;height:100dvh;border-radius:0}#dmod .sw{order:3;margin-left:0;width:100%}#dmod .x{margin-left:auto}}
   @media(prefers-reduced-motion:reduce){#dema .dcard{transition:none}#dmod[open],#dmod .save.on{animation:none}}
   </style>
@@ -568,12 +563,8 @@ img.tl{object-fit:contain}
     <div class="save" aria-live="polite"><strong></strong><span>Ruční zpracování<b class="s1"></b></span><span>S automatizací<b class="s2"></b></span><span>Modelová úspora<b class="s3"></b></span></div>
     <div class="ft">
       <div class="ftb">
-        <button type="button" class="tab" data-p="how" aria-expanded="false">Jak to funguje</button>
-        <button type="button" class="tab" data-p="tech" aria-expanded="false">Co je pod kapotou</button>
         <button type="button" class="next">Vyzkoušet další automatizaci →</button>
       </div>
-      <div class="pnl" data-p="how" hidden><ol></ol></div>
-      <div class="pnl" data-p="tech" hidden><ul></ul></div>
     </div>
   </dialog>
   <script>
@@ -603,8 +594,6 @@ img.tl{object-fit:contain}
       dlg.querySelector('#dmt').textContent=d.t;
       [...sw.children].forEach((b,i)=>b.setAttribute('aria-current',i===k));
       sw.children[k].scrollIntoView({block:'nearest',inline:'nearest'});
-      dlg.querySelector('ol').innerHTML=d.steps.map(x=>'<li>'+x+'</li>').join('');
-      dlg.querySelector('ul').innerHTML=d.tech.map(x=>'<li>'+x+'</li>').join('');
       save.classList.remove('on');
       fr.src=d.u;
       if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
@@ -614,11 +603,6 @@ img.tl{object-fit:contain}
     dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';fr.src='about:blank'});
     dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
     dlg.querySelector('.next').onclick=()=>open((cur+1)%D.length);
-    dlg.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-      const on=t.getAttribute('aria-expanded')!=='true';
-      dlg.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-expanded',x===t&&on));
-      dlg.querySelectorAll('.pnl').forEach(p=>p.hidden=!(on&&p.dataset.p===t.dataset.p));
-    });
   })();
   </script>
   <script>
