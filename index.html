@@ -154,6 +154,19 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 .slead h2{margin:12px 0 0;font-size:clamp(1.75rem,4.2vw,2.5rem)}
 .slead.up h2{text-transform:uppercase}
 .uline{display:block;margin-top:20px;height:4px;width:4.5rem;border-radius:999px;background:linear-gradient(90deg,#ff1466,#d8004f);box-shadow:0 0 18px -2px rgb(255 20 102 / .8)}
+.aihead{max-width:46rem;margin-bottom:40px}
+.aisub{margin:24px 0 0;color:var(--soft);font-size:clamp(1rem,1.4vw,1.12rem)}
+.aicards{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.aicards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.aicards{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.aicards li{position:relative;overflow:hidden;padding:28px 26px 26px;border-radius:22px;border:1px solid rgb(255 255 255 / .09);background:radial-gradient(120% 90% at 100% 0%,rgb(255 20 102 / .1),transparent 55%),linear-gradient(158deg,rgb(255 255 255 / .07),rgb(255 255 255 / .012)),rgb(10 9 22 / .75);transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .5s}
+.aicards li:hover{transform:translateY(-4px);border-color:rgb(255 20 102 / .45)}
+.aiic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#ff1466,#7c3aed);box-shadow:0 10px 30px -10px rgb(255 20 102 / .8)}
+.aiic svg{width:26px;height:26px}
+.ainum{position:absolute;top:22px;right:24px;font-size:.8rem;font-weight:700;letter-spacing:.18em;color:rgb(255 255 255 / .3)}
+.aicards h3{margin:22px 0 8px;font-size:1.2rem;line-height:1.25}
+.aicards p{margin:0;color:var(--soft);font-size:.98rem;line-height:1.55}
+@media(prefers-reduced-motion:reduce){.aicards li{transition:none}}
 .intg{display:grid;gap:40px;align-items:center}
 @media(min-width:1024px){.intg{grid-template-columns:minmax(0,16rem) 1fr;gap:56px}}
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
@@ -240,6 +253,13 @@ img.tl{object-fit:contain}
   </div></div>
 </header>
 
+
+<section id="ai" class="lpsec">
+  <div class="lpin">
+    <div class="slead up aihead"><p class="eyebrow">Jak pracuji</p><h2>S AI</h2><span class="uline" aria-hidden="true"></span><p class="aisub">AI pro mě není chat na pár otázek. Stavím z ní pracovní systém s jasnými pravidly, napojením na data a kontrolou člověkem.</p></div>
+    <ul class="aicards"><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M12 3v3M5 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM9.5 12.5h.01M14.5 12.5h.01M9.5 16h5M2 12v3M22 12v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">01</span><h3>Vlastní AI agenti</h3><p>Agenti, kteří samostatně projdou úkol krok za krokem: dohledají data, zpracují je a připraví výstup.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.6L20 8.4l-4 4 1 5.6L12 15.4 7 18l1-5.6-4-4 5.4-.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">02</span><h3>Claude Skills</h3><p>Firemní postupy a know-how balím do skillů, aby AI pracovala pokaždé stejně a podle pravidel.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">03</span><h3>Prompt engineering</h3><p>Zadání ladím, dokud výstup nesedí. Jasná role, kontext, příklady a formát výsledku.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">04</span><h3>MCP konektory</h3><p>Napojuji AI přímo na nástroje: Google Drive, Notion, Sheets, CRM nebo e-mail.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h6M8 11h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">05</span><h3>Kontext a znalostní báze</h3><p>AI dostane správné podklady: dokumenty, ceníky, tón značky i historii klienta.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">06</span><h3>Plánované úlohy</h3><p>Automatizace běží samy podle plánu: každé ráno report, každý týden přehled leadů.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">07</span><h3>Lokální AI modely</h3><p>Citlivá data zpracuji modelem přímo v počítači, bez odeslání do cloudu.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">08</span><h3>Kontrola a validace výstupů</h3><p>Každý výstup prochází kontrolou: pravidla, porovnání s daty a upozornění na nesrovnalosti.</p></li><li><span class="aiic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ainum">09</span><h3>Human-in-the-loop</h3><p>AI připraví a navrhne, člověk schválí. Nic se neodešle ani nezaúčtuje bez potvrzení.</p></li></ul>
+  </div>
+</section>
 
 <section id="automatizace" class="lpsec">
   <div class="lpin">
