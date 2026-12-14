@@ -69,4 +69,5 @@ footer a{font-weight:600;color:var(--em-d)}
 
 /* demo otevřené v modálním okně na úvodní stránce */
 .inmodal nav{display:none!important}
+.inmodal body>footer{display:none!important}
 .inmodal .toc{top:0!important}

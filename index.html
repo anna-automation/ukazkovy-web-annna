@@ -533,6 +533,8 @@ img.tl{object-fit:contain}
   #dmod .ftb{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
   #dmod .ft .next{margin-left:auto;font-weight:700;color:#ff3d85;font-size:.92rem}
   #dmod .ft .next:hover{text-decoration:underline}
+  #dmod .ft .back{color:var(--mute);font-size:.92rem}
+  #dmod .ft .back:hover{color:#fff}
   @media(max-width:700px){#dmod{width:100vw;height:100dvh;border-radius:0}#dmod .sw{order:3;margin-left:0;width:100%}#dmod .x{margin-left:auto}}
   @media(prefers-reduced-motion:reduce){#dema .dcard{transition:none}#dmod[open],#dmod .save.on{animation:none}}
   </style>
@@ -563,7 +565,7 @@ img.tl{object-fit:contain}
     <div class="save" aria-live="polite"><strong></strong><span>Ruční zpracování<b class="s1"></b></span><span>S automatizací<b class="s2"></b></span><span>Modelová úspora<b class="s3"></b></span></div>
     <div class="ft">
       <div class="ftb">
-        <button type="button" class="next">Vyzkoušet další automatizaci →</button>
+        <button type="button" class="back">← Zpět na přehled</button><button type="button" class="next">Vyzkoušet další automatizaci →</button>
       </div>
     </div>
   </dialog>
@@ -602,6 +604,7 @@ img.tl{object-fit:contain}
     dlg.querySelector('.x').onclick=()=>dlg.close();
     dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';fr.src='about:blank'});
     dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+    dlg.querySelector('.back').onclick=()=>dlg.close();
     dlg.querySelector('.next').onclick=()=>open((cur+1)%D.length);
   })();
   </script>
