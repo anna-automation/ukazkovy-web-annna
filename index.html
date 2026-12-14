@@ -22,7 +22,8 @@ h1,h2,h3{line-height:1.06;margin:0 0 .4em;font-weight:600;letter-spacing:-.03em;
 h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;line-height:1.2}
 p{margin:0 0 1em;max-width:66ch}
 a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:0}
+.band>.wrap{max-width:1312px;margin-inline:auto;padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
 .small{font-size:14px;color:var(--mute)}
@@ -138,8 +139,7 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 
 .lpsec{position:relative;z-index:10}
 .lpsec h2{font-weight:800;letter-spacing:-.035em;line-height:1.02}
-.lpin{max-width:1312px;margin:0 auto;padding:48px max(5vw,16px)}
-@media(min-width:1024px){.lpin{padding-block:64px}}
+.lpin{max-width:1312px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,16px)}
 .divider{height:1px;margin-bottom:48px;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .12) 18%,rgb(255 255 255 / .12) 82%,transparent)}
 .eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#ff1466}
 .slead h2{margin:12px 0 0;font-size:clamp(1.75rem,4.2vw,2.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
@@ -212,7 +212,6 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 @media(prefers-reduced-motion:reduce){.tiles.open .extra{animation:none}}
 img.tl{object-fit:contain}
 .tl{width:3rem!important;height:2.4rem!important}
-#automatizace h2{font-size:clamp(1.7rem,2.3vw,2.1rem)}
 @media(min-width:1024px){#atiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .cc{position:relative;display:inline-block;line-height:0}.cc b{position:absolute;right:-.55rem;bottom:-.2rem;font:800 .7rem/1 "JetBrains Mono",ui-monospace,monospace;color:#fff;background:#07060f;border:1px solid rgb(255 255 255 / .25);border-radius:5px;padding:2px 3px}
 </style>
@@ -273,7 +272,7 @@ img.tl{object-fit:contain}
       <div class="bain"><ul><li><i class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Automaticky</li><li><i class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Okamžitě</li><li><i class="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Bez námahy</li></ul>
       <svg class="clock" viewBox="0 0 86 64" fill="none" aria-hidden="true"><defs><linearGradient id="ck" x1="0" y1="56" x2="80" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff1466"/><stop offset=".55" stop-color="#c026d3"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g stroke="url(#ck)" stroke-width="3.4" stroke-linecap="round"><path d="M2 20h18"/><path d="M0 32h22"/><path d="M4 44h16"/></g><circle cx="56" cy="32" r="22" stroke="url(#ck)" stroke-width="3.4" stroke-dasharray="112 26" stroke-linecap="round"/><path d="M56 18v14l10 7" stroke="url(#ck)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
-    <div class="slead balead"><p class="eyebrow">Výsledek</p><h2>Více času<br>na to, <span>co má smysl</span></h2><span class="uline" aria-hidden="true"></span></div>
+    <div class="slead up balead"><p class="eyebrow">Výsledek</p><h2>Více času<br>na to, <span>co má smysl</span></h2><span class="uline" aria-hidden="true"></span></div>
   </div>
 </section>
 <section id="nastroje" class="lpsec">
@@ -447,7 +446,7 @@ img.tl{object-fit:contain}
   </div>
 </section>
 
-<section class="band" id="moduly" style="padding-top:0">
+<section class="band" id="moduly">
   <div class="wrap">
     <div class="slead up"><p class="eyebrow">Jak to funguje</p><h2>Každou část si můžete rozkliknout</h2><span class="uline" aria-hidden="true"></span></div>
     <p class="lead">U skillů a automatizací ukazuji účel, vstup, průběh a výstup. Kompletní funkční skilly ke stažení nezveřejňuji — know-how zůstává u mě.</p>
