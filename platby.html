@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Párování plateb · demo</title>
+<meta name="description" content="Funkční demo automatizace: párování bankovních plateb s vydanými fakturami podle VS, částky a názvu plátce, částečné úhrady, návrhy ke schválení a upomínky po splatnosti. Fiktivní data.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{display:block;font-size:14px;color:var(--mute)}
+.kpi strong{display:block;font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin-top:2px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.s-ok{background:var(--ok);color:#07060f}.s-part{background:var(--warn);color:#07060f}.s-sug{background:var(--pink);color:var(--pink-ink);border:1px solid var(--violet)}.s-no{background:rgb(255 122 92 / .18);color:var(--bad)}.s-out{background:var(--card2);color:var(--mute)}
+.why{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.act{display:flex;gap:6px;margin-top:6px}
+.act button{min-height:36px;padding:0 12px;font-size:14px}
+.rem{display:grid;gap:14px;margin-top:14px}
+.rem .card h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+textarea.mail{font-family:inherit;font-size:15px;min-height:210px;margin-top:8px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="in">
+  <a class="logo" href="index.html" aria-label="Ukázkový web – úvod">Ukázkový <b>web</b></a>
+  <div class="links">
+      <a href="index.html">Domů</a>
+      <a href="index.html#dema" aria-current="true">Vyzkoušet demo</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </div>
+</div></nav>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="tag">Funkční demo · fiktivní výpis a faktury</span>
+    <h1>Platby z výpisu se samy spárují s fakturami a na neuhrazené odejdou upomínky</h1>
+    <p class="lead">Automatizace porovná bankovní výpis s vydanými fakturami podle variabilního symbolu, částky a názvu plátce. Jasné shody zaúčtuje, nejasné nabídne ke schválení a na faktury po splatnosti připraví upomínku ve správném tónu.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="row">
+      <button class="em" id="run">Spárovat platby</button>
+      <button class="ghost" id="reset">Začít znovu</button>
+      <span class="small">Stav k 14. 12. 2026 · firma Zelený Dvůr s.r.o.</span>
+    </div>
+    <div class="steps" id="steps"><span>Načtení výpisu</span><span>Shoda VS a částky</span><span>Shoda podle plátce</span><span>Kontrola splatnosti</span><span>Upomínky</span></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <section>
+        <h2>Bankovní výpis</h2>
+        <div class="scroll"><table class="stack" id="pay"></table></div>
+      </section>
+      <section>
+        <h2>Vydané faktury</h2>
+        <div class="scroll"><table class="stack" id="inv"></table></div>
+      </section>
+    </div>
+
+    <section style="margin-top:36px" aria-live="polite">
+      <h2>Upomínky k odeslání</h2>
+      <p class="small" style="margin:0">Tón se řídí počtem dní po splatnosti: do 14 dní přátelská, do 30 dní důrazná, potom poslední výzva. Nic se neodesílá samo, upomínku vždy schvaluje člověk.</p>
+      <div class="rem" id="rem"><p class="small">Upomínky se připraví po spárování plateb.</p></div>
+    </section>
+
+    <div class="row" style="margin-top:24px">
+      <button class="ghost" id="csv" disabled>Stáhnout výsledek párování (CSV)</button>
+      <span class="small" id="msg"></span>
+    </div>
+    <p class="note">V reálném nasazení se výpis stahuje z banky přes API nebo z importu ABO/CSV a faktury z účetního programu. Párování tady běží přímo v prohlížeči podle stejných pravidel. Všechny firmy, platby a částky jsou fiktivní.</p>
+  </div>
+</main>
+
+<footer><div class="in"><span>Anna Jansen · ukázky na fiktivní značce Kvitance a modelových datech</span><a href="index.html">Zpět na přehled</a></div></footer>
+
+<script>
+{
+const DNES=new Date(2026,11,14);
+const INV=[
+  {c:'FV2026-101',o:'Pekárna U Mostu s.r.o.',vs:'2026101',a:12100,d:'2026-11-30',email:'ucetni@pekarna-umostu.cz'},
+  {c:'FV2026-102',o:'Autoservis Hora s.r.o.',vs:'2026102',a:8470,d:'2026-12-05',email:'hora@autoservis-hora.cz'},
+  {c:'FV2026-103',o:'Kavárna Modrý Hrnek',vs:'2026103',a:3630,d:'2026-12-10',email:'kavarna@modryhrnek.cz'},
+  {c:'FV2026-104',o:'Truhlářství Dub s.r.o.',vs:'2026104',a:24200,d:'2026-11-20',email:'dub@truhlarstvi-dub.cz'},
+  {c:'FV2026-105',o:'Zahradnictví Květ s.r.o.',vs:'2026105',a:6050,d:'2026-12-12',email:'info@zahradnictvi-kvet.cz'},
+  {c:'FV2026-106',o:'Studio Pixel s.r.o.',vs:'2026106',a:15730,d:'2026-12-28',email:'fakturace@studiopixel.cz'},
+  {c:'FV2026-107',o:'Fitness Forma s.r.o.',vs:'2026107',a:4840,d:'2026-11-25',email:'recepce@fitnessforma.cz'},
+  {c:'FV2026-108',o:'Optika Bystrá s.r.o.',vs:'2026108',a:9680,d:'2026-11-01',email:'optika@bystra-optika.cz'}
+];
+const PAY=[
+  {id:1,dt:'2. 12.',p:'PEKARNA U MOSTU SRO',vs:'2026101',a:12100,z:''},
+  {id:2,dt:'3. 12.',p:'Platba kartou – Papírnictví Hrot',vs:'',a:-2480,z:'kancelářské potřeby'},
+  {id:3,dt:'4. 12.',p:'AUTOSERVIS HORA',vs:'2026102',a:5000,z:'záloha'},
+  {id:4,dt:'8. 12.',p:'Kavarna Modry Hrnek',vs:'',a:3630,z:'faktura 103'},
+  {id:5,dt:'9. 12.',p:'Truhlarstvi Dub s.r.o.',vs:'2026140',a:24200,z:''},
+  {id:6,dt:'10. 12.',p:'Jan Novák',vs:'',a:1500,z:'děkuji'},
+  {id:7,dt:'11. 12.',p:'ZAHRADNICTVI KVET',vs:'2026105',a:6050,z:''}
+];
+const $=id=>document.getElementById(id);
+const kc=n=>n.toLocaleString('cs-CZ',{minimumFractionDigits:0})+' Kč';
+const dd=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
+const fd=s=>dd(s).toLocaleDateString('cs-CZ');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/s\.?\s?r\.?\s?o\.?|a\.s\.|[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+const nameHit=(p,o)=>{const a=norm(p),b=norm(o);return b.filter(w=>a.includes(w)).length>=Math.min(2,b.length)};
+let M={},done=false;
+function pair(){
+  M={};
+  for(const p of PAY){
+    if(p.a<0){M[p.id]={s:'out',why:'Odchozí platba, do párování nevstupuje'};continue}
+    const byVs=INV.find(i=>i.vs===p.vs);
+    if(byVs&&byVs.a===p.a){M[p.id]={s:'ok',inv:byVs.c,why:'Sedí variabilní symbol i částka'};continue}
+    if(byVs&&p.a<byVs.a){M[p.id]={s:'part',inv:byVs.c,why:`Sedí VS, uhrazeno ${kc(p.a)} z ${kc(byVs.a)}, zbývá ${kc(byVs.a-p.a)}`};continue}
+    const cand=INV.find(i=>i.a===p.a&&nameHit(p.p,i.o));
+    if(cand){M[p.id]={s:'sug',inv:cand.c,why:`Sedí částka a plátce${p.vs?`, ale VS ${p.vs} neodpovídá (${cand.vs})`:', platba nemá VS'}${p.z?` · zpráva: „${p.z}“`:''}`};continue}
+    M[p.id]={s:'no',why:'Žádná faktura neodpovídá částce ani plátci'};
+  }
+}
+const ST={ok:['s-ok','Spárováno'],part:['s-part','Částečná úhrada'],sug:['s-sug','Návrh ke schválení'],no:['s-no','Nespárováno'],out:['s-out','Výdaj'],pend:['s-out','Čeká']};
+const paid=c=>Object.values(M).filter(m=>m.inv===c&&(m.s==='ok'||m.s==='part')).reduce((a,m)=>a+PAY.find(p=>M[p.id]===m).a,0);
+function invState(i){
+  const pd=done?paid(i.c):0,rest=i.a-pd,over=Math.round((DNES-dd(i.d))/864e5);
+  if(done&&rest<=0)return{s:'ok',t:'Uhrazeno',rest:0,over};
+  if(done&&Object.values(M).some(m=>m.s==='sug'&&m.inv===i.c))return{s:'sug',t:'Platba čeká na schválení',rest:0,over};
+  if(done&&pd>0)return{s:'part',t:`Zbývá ${kc(rest)}`,rest,over};
+  if(over>0)return{s:'no',t:`${over} dní po splatnosti`,rest,over};
+  return{s:'pend',t:`Splatnost za ${-over} dní`,rest,over};
+}
+function render(){
+  $('pay').innerHTML='<thead><tr><th>Datum</th><th>Plátce</th><th>VS</th><th class="n">Částka</th><th>Stav</th></tr></thead><tbody>'+PAY.map(p=>{
+    const m=M[p.id];
+    return `<tr><td>${p.dt}</td><td>${p.p}${p.z?`<span class="why">Zpráva: ${p.z}</span>`:''}</td><td>${p.vs||'—'}</td><td class="n">${kc(p.a)}</td><td>${m?`<span class="st ${ST[m.s][0]}">${ST[m.s][1]}</span>${m.inv?` <b>${m.inv}</b>`:''}<span class="why">${m.why}</span>${m.s==='sug'?`<div class="act"><button data-ok="${p.id}">Potvrdit</button><button class="ghost" data-no="${p.id}">Zamítnout</button></div>`:''}`:'<span class="st s-out">Čeká</span>'}</td></tr>`}).join('')+'</tbody>';
+  $('inv').innerHTML='<thead><tr><th>Faktura</th><th>Odběratel</th><th class="n">Částka</th><th>Splatnost</th><th>Stav</th></tr></thead><tbody>'+INV.map(i=>{const s=invState(i);return `<tr><td>${i.c}</td><td>${i.o}</td><td class="n">${kc(i.a)}</td><td>${fd(i.d)}</td><td><span class="st ${ST[s.s][0]}">${s.t}</span></td></tr>`}).join('')+'</tbody>';
+  const ms=Object.values(M),inc=PAY.filter(p=>p.a>0);
+  const okN=ms.filter(m=>m.s==='ok').length,partN=ms.filter(m=>m.s==='part').length,sugN=ms.filter(m=>m.s==='sug').length,noN=ms.filter(m=>m.s==='no').length;
+  const overdue=INV.map(i=>({i,s:invState(i)})).filter(x=>x.s.rest>0&&x.s.over>0);
+  $('kpis').innerHTML=[
+    ['Příchozí platby',inc.length],
+    ['Spárováno automaticky',done?`${okN+partN} z ${inc.length}`:'—'],
+    ['Ke schválení',done?sugN:'—'],
+    ['Nespárováno',done?noN:'—'],
+    ['Po splatnosti',done?kc(overdue.reduce((a,x)=>a+x.s.rest,0)):'—']
+  ].map(k=>`<div class="kpi"><span>${k[0]}</span><strong>${k[1]}</strong></div>`).join('');
+  $('rem').innerHTML=!done?'<p class="small">Upomínky se připraví po spárování plateb.</p>':overdue.length?overdue.map(x=>{const t=tone(x.s.over);return `<div class="card"><h3><span>${x.i.o} · ${x.i.c}</span><span class="st ${t.c}">${t.n} · ${x.s.over} dní</span></h3><p class="small" style="margin:0">Komu: ${x.i.email}</p><label class="small" for="m-${x.i.c}" style="font-weight:400">Text upomínky</label><textarea class="mail" id="m-${x.i.c}">${mail(x.i,x.s,t)}</textarea><div class="row" style="margin-top:8px"><button class="ghost" data-cp="${x.i.c}">Kopírovat</button></div></div>`}).join(''):'<p class="small">Žádná faktura není po splatnosti.</p>';
+  $('csv').disabled=!done;
+}
+const tone=o=>o<=14?{n:'Přátelská',c:'s-ok',k:1}:o<=30?{n:'Důrazná',c:'s-part',k:2}:{n:'Poslední výzva',c:'s-no',k:3};
+function mail(i,s,t){
+  const part=s.rest<i.a?` Děkujeme za částečnou úhradu, zbývá doplatit ${kc(s.rest)}.`:'';
+  const head=`Předmět: ${t.k===3?'Poslední výzva k úhradě':t.k===2?'Upomínka':'Připomenutí splatnosti'} faktury ${i.c}\n\nDobrý den,\n\n`;
+  const body=t.k===1?`dovolujeme si připomenout fakturu ${i.c} na ${kc(i.a)}, která byla splatná ${fd(i.d)}.${part} Pokud už je platba na cestě, považujte prosím tuto zprávu za bezpředmětnou.`
+    :t.k===2?`evidujeme neuhrazenou fakturu ${i.c} na ${kc(i.a)} se splatností ${fd(i.d)}, tedy ${s.over} dní po splatnosti.${part} Prosíme o úhradu do 7 dnů na účet uvedený na faktuře, VS ${i.vs}.`
+    :`ani přes předchozí upomínky nemáme uhrazenou fakturu ${i.c} na ${kc(i.a)}, splatnou ${fd(i.d)} (${s.over} dní po splatnosti).${part} Prosíme o úhradu nejpozději do 5 pracovních dnů, VS ${i.vs}. Jinak budeme nuceni pohledávku předat k dalšímu řešení.`;
+  return head+body+'\n\nS pozdravem\nZelený Dvůr s.r.o.';
+}
+const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms));
+$('run').addEventListener('click',async()=>{
+  $('run').disabled=true;const st=[...$('steps').children];st.forEach(s=>s.classList.remove('on'));
+  for(const s of st){s.classList.add('on');await wait(280)}
+  pair();done=true;render();$('run').disabled=false;
+});
+$('reset').addEventListener('click',()=>{M={};done=false;[...$('steps').children].forEach(s=>s.classList.remove('on'));$('msg').textContent='';render()});
+$('pay').addEventListener('click',e=>{
+  const ok=e.target.dataset.ok,no=e.target.dataset.no;
+  if(ok){M[ok]={...M[ok],s:'ok',why:'Potvrzeno ručně'};render()}
+  if(no){M[no]={s:'no',why:'Návrh zamítnut, platba čeká na ruční přiřazení'};render()}
+});
+$('rem').addEventListener('click',async e=>{const c=e.target.dataset.cp;if(!c)return;try{await navigator.clipboard.writeText($('m-'+c).value);e.target.textContent='Zkopírováno'}catch{e.target.textContent='Kopírování nepovoleno'}});
+$('csv').addEventListener('click',()=>{
+  const rows=[['datum','platce','vs','castka','stav','faktura','duvod'],...PAY.map(p=>{const m=M[p.id];return[p.dt,p.p,p.vs,p.a,ST[m.s][1],m.inv||'',m.why]})];
+  const csv='﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='parovani-plateb.csv';a.click();
+  $('msg').textContent='CSV připraveno ke stažení.';
+});
+render();
+}
+</script>
+</body>
+</html>
