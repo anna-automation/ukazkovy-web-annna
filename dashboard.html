@@ -116,6 +116,15 @@ footer{border-top:1px solid var(--line)}
 .toc{margin-top:18px}
 .grid2{align-items:stretch}
 .grid2>.card{height:100%}
+.funnel{display:grid;gap:4px;margin-top:14px}
+.funnel .fs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.funnel .fshape{height:58px;opacity:.9}
+.funnel .ftxt{display:grid;line-height:1.25}
+.funnel .ftxt span{font-size:14px;color:var(--mute)}
+.funnel .ftxt b{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.04em;color:#fff}
+.funnel .ftxt em{font-style:normal;font-size:12px;color:#8c8aa0}
+.funnel .ftot{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:none}
+.funnel .ftot b{color:#56e4bd}
 .comp{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .comp .hb div{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}
 .comp .hb .t{grid-row:2;grid-column:1/-1}
@@ -196,7 +205,7 @@ footer{border-top:1px solid var(--line)}
       </div>
       <div class="card">
         <h3>Cesta k registraci</h3>
-        <div class="hb" id="fun"></div>
+        <div class="funnel" id="fun"></div>
         <div class="kpis" id="behK" style="margin-bottom:0"></div>
       </div>
     </div>
@@ -385,7 +394,10 @@ function render(){
   const CHN=[{k:'Vyhledávače',v:org},{k:'Placená reklama',v:cur.cl},...['Přímo','Sociální sítě','Odkazy z webů'].map(k=>({k,v:sum(A(O,x=>x.k===k),'v')})),{k:'AI asistenti',v:ai}].sort((a,b)=>b.v-a.v);
   $('chan').innerHTML=hb(CHN,nf,r=>r.k==='AI asistenti'?'best':'');
   $('dev').innerHTML=hb([{k:'Počítač',v:.64},{k:'Mobil',v:.33},{k:'Tablet',v:.03}],pct);
-  $('fun').innerHTML=hb([{k:'Přišli na web',v:vis},{k:'Navštívili ceník',v:vis*.19},{k:'Klikli na registraci',v:reg*1.9},{k:'Registrovali se',v:reg}],nf,r=>r.k==='Registrovali se'?'best':'');
+  {const F=[{k:'Přišli na web',v:vis},{k:'Navštívili ceník',v:vis*.19},{k:'Klikli na registraci',v:reg*1.9},{k:'Registrovali se',v:reg}];
+   const W=F.map(x=>Math.max(.26,Math.sqrt(x.v/F[0].v))*100),C=['#ff3982','#e05aa8','#c47cd6','#a99aff'];
+   $('fun').innerHTML=F.map((x,i)=>{const t=W[i],bt=i<F.length-1?W[i+1]:W[i]*.8,c=(100-t)/2,d=(100-bt)/2;
+     return `<div class="fs"><div class="fshape" style="background:${C[i]};clip-path:polygon(${c}% 0,${100-c}% 0,${100-d}% 100%,${d}% 100%)"></div><div class="ftxt"><span>${x.k}</span><b>${nf(x.v)}</b>${i?`<em>${(x.v/F[i-1].v*100).toLocaleString('cs-CZ',{maximumFractionDigits:1})} % z předchozího kroku</em>`:'<em>100 %</em>'}</div></div>`}).join('')+`<p class="ftot">Celková konverze návštěva → registrace <b>${(reg/vis*100).toLocaleString('cs-CZ',{maximumFractionDigits:1})} %</b></p>`;}
   $('behK').innerHTML=[kpi('Stránek na návštěvu','2,7'),kpi('Délka návštěvy','2:14'),kpi('Míra odchodu','47 %')].join('');
   const PG=[['/vytezovani-faktur',.24],['/',.21],['/blog/e-faktury-2027',.14],['/cenik',.09],['/integrace/pohoda',.08],['/blog/jak-zrychlit-uzaverku',.07],['/pro-ucetni-kancelare',.06],['/registrace',.05]];
   $('pages').innerHTML='<thead><tr><th>Stránka</th><th class="n">Návštěvníci</th><th class="n">Zobrazení</th></tr></thead><tbody>'+PG.map(p=>`<tr><td><code>${p[0]}</code></td><td class="n">${nf(vis*.72*p[1])}</td><td class="n">${nf(vis*p[1]*1.4)}</td></tr>`).join('')+'</tbody>';
