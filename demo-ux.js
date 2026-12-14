@@ -1,7 +1,5 @@
 (()=>{
 const tips={
- faktury:'Vyberte fakturu a klikněte na „Vytěžit a zkontrolovat“.',
- platby:'Spárujte platby a zkontrolujte nejasné shody.',
  doklady:'Roztřiďte schránku a zjistěte, kam jednotlivé doklady patří.'
 };
 function apply(frame){
