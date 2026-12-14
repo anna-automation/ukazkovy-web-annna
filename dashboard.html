@@ -125,6 +125,8 @@ footer{border-top:1px solid var(--line)}
 .funnel .ftxt em{font-style:normal;font-size:12px;color:#8c8aa0}
 .funnel .ftot{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);max-width:none}
 .funnel .ftot b{color:#56e4bd}
+.card:has(#aiC){display:flex;flex-direction:column}
+.card:has(#aiC) .chart{flex:1;min-height:240px}
 .comp{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .comp .hb div{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}
 .comp .hb .t{grid-row:2;grid-column:1/-1}
@@ -365,7 +367,7 @@ function bars(svg,vals,fmt){
   svg.onpointermove=e=>{const i=e.target.dataset?.i;if(i==null){tip.style.opacity=0;return}const b=B[i];tip.textContent=`${b.v.l} · ${fmt(b.v.v)}`;tip.style.left=(b.x+b.w/2)+'px';tip.style.top=(b.yy+6)+'px';tip.style.opacity=1};
   svg.onpointerleave=()=>tip.style.opacity=0;
 }
-const series=(arr,f,field)=>{const o=[],a=Math.max(0,Math.min(R.from,R.to-6));for(let m=a;m<R.to;m++)o.push({l:R.to-a>3?MS[m]:M[m],v:sum(pick(arr,m,m+1,f),field),on:m>=R.from});return o};
+const series=(arr,f,field,n=6)=>{const o=[],a=Math.max(0,Math.min(R.from,R.to-n));for(let m=a;m<R.to;m++)o.push({l:R.to-a>3?MS[m]:M[m],v:sum(pick(arr,m,m+1,f),field),on:m>=R.from});return o};
 const label=()=>R.to-R.from===1?M[R.from]:`${M[R.from]} – ${M[R.to-1]}`;
 
 function render(){
@@ -405,7 +407,7 @@ function render(){
   const f=org/8900;
   const clicks=sum(sc.filter(x=>x.k==='Google'),'v')*.86,clicksP=pr?sum(sp.filter(x=>x.k==='Google'),'v')*.86:null;
   $('seoK').innerHTML=[kpi('Prokliky z Googlu',nf(clicks),dl(clicks,clicksP)),kpi('Zobrazení v Googlu',nf(clicks*24),dl(clicks,clicksP)),kpi('Průměrná pozice','8,4','<em class="up">▲ o 1,2 místa</em>'),kpi('Návštěvy z AI asistentů',nf(ai),dl(ai,pr?aiP:null)),kpi('Podíl AI na organice',pct(ai/(org+ai))),kpi('Prokliky z Bingu',nf(clicks*.06),'<em class="small">doplňkově</em>')].join('');
-  bars($('aiC'),series(S,x=>x.ai,'v'),v=>nf(v)+' návštěv');
+  bars($('aiC'),series(S,x=>x.ai,'v',12),v=>nf(v)+' návštěv');
   $('brand').innerHTML=hb([{k:'Kvitance',v:clicks*.38},{k:'Ostatní',v:clicks*.62}],nf,r=>r.k==='Ostatní'?'best':'');
   const per=R.to-R.from;
   $('aiq').innerHTML='<thead><tr><th>Dotaz</th><th class="n">Citace</th></tr></thead><tbody>'+[['jak automatizovat zpracování faktur',41],['povinná e-faktura od 2027',33],['import dokladů do Pohody',24],['software pro účetní kanceláře',17],['OCR pro účtenky',11]].map(q=>`<tr><td>${q[0]}</td><td class="n">${nf(q[1]*per)}</td></tr>`).join('')+'</tbody>';
