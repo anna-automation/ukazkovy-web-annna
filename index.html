@@ -386,6 +386,7 @@ img.tl{object-fit:contain}
   #roles .rnav button[aria-expanded="true"]{color:#fff}
   #roles .fabric{fill:#191925;transition:fill .25s,stroke .25s}
   #roles .rnav button[aria-expanded="true"] .fabric{fill:var(--em);stroke:#ff3982}
+  #roles .ls{display:none}
   #roles .rnav button::after{content:'+';display:inline-block;color:#9491a9;margin-left:8px;font-size:16px}
   #roles .rnav button[aria-expanded="true"]::after{content:'−';color:var(--em)}
   #roles .rpanel{position:relative;border-top:1px solid #2b2939}
@@ -407,6 +408,7 @@ img.tl{object-fit:contain}
     #roles .rnav button{font-size:clamp(10px,2.9vw,14px);padding-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
     #roles .rnav svg{width:68%;margin-bottom:8px}
     #roles .rnav button::after{display:block;margin:4px 0 0}
+    #roles .lf{display:none}#roles .ls{display:inline}
     #roles article{padding:22px 5%}
     #roles ul{display:block}
     #roles li{padding:0;border:none;margin-top:17px}
@@ -417,7 +419,7 @@ img.tl{object-fit:contain}
   </style>
   <div class="wrap">
     <div class="rhead slead up">
-      <p class="eyebrow">Moje práce v Repilotu</p>
+      <p class="eyebrow">Moje současná práce</p>
       <h2>Šest židlí, <em>jeden člověk</em></h2><span class="uline" aria-hidden="true"></span>
     </div>
     <div class="rnav" role="group" aria-label="Moje role"></div>
@@ -438,14 +440,7 @@ img.tl{object-fit:contain}
   </div>
   <script>
   (()=>{
-    const items=[
-      ['Obchod','Akvizice','Hledám firmy, kterým může Repilot usnadnit správu pronájmů.','CRM','V Notionu eviduji kontakty a plánuji další kroky.','Nabídky','Připravuji nabídky podle toho, co konkrétní firma řeší.','leady','Ukázka práce s leady'],
-      ['Podpora','Dotazy','Pomáhám zákazníkům s nastavením aplikace.','Návody','Z opakovaných dotazů připravuji návody a videa.','Zpětná vazba','Předávám týmu konkrétní místa, kde se lidé v aplikaci ztrácejí.'],
-      ['Marketing','Obsah','Z jednoho rozhovoru připravuji příspěvek na LinkedIn, video a newsletter.','Kampaně','S PPC agenturou vyhodnocuji, které kampaně přivádějí zákazníky.','Automatizace','V Claude tvořím pro tým skilly, které drží jednotný styl značky.','obsah','Ukázka tvorby obsahu'],
-      ['Produkt a QA','Zadání','Pomáhám Product Ownerovi se zadáním pro vývojáře.','Testování','Zkouším nové funkce a popisuji, jak chybu zopakovat.','Použitelnost','Navrhuji úpravy rozhraní a textů, když uživatelům není jasný další krok.'],
-      ['Strategie','Analýzy','Sleduji cestu od návštěvy webu po platícího zákazníka.','Cenotvorba','Podílím se na návrzích cen a podmínek pro zákazníky.','Rozhodování','Připravuji podklady pro obchodní rozhodnutí týmu.','dashboard','Ukázka reportu'],
-      ['Expanze','Zahraniční trhy','Monitoruji zahraniční trhy, kde by mohl Repilot uspět.','Leady','Vyhledávám na nových trzích vhodné firmy a kontakty.','Legislativa','Sleduji pravidla pronájmů a povinnosti v jednotlivých zemích.',null,null,'Zkušební uživatelé','Hledám první uživatele, kteří aplikaci vyzkouší a dají nám zpětnou vazbu.']
-    ];
+    const items=[{"n": "Obchod", "c": [["Akvizice", "Identifikuji potenciální zákazníky, segmentuji cílové skupiny a vyhodnocuji obchodní příležitosti. Pomocí AI automatizuji rešerše firem, kvalifikaci leadů a přípravu personalizovaného oslovení."], ["CRM", "Vytvářím vlastní CRM propojující databázi kontaktů, obchodní příležitosti, e-mailovou komunikaci, správu úkolů a zákaznickou podporu. Automatizuji evidenci i navazující obchodní procesy."], ["Obchodní nabídky", "Připravuji individuální obchodní nabídky, produktové prezentace a návrhy řešení podle potřeb zákazníka. Využívám vlastní AI skilly pro zpracování podkladů a přípravu nabídek."]], "u": "leady", "l": "Ukázka práce s leady"}, {"n": "Zákaznická podpora", "s": "Podpora", "c": [["Technická podpora", "Řeším uživatelské i technické požadavky, analyzuji vzniklé problémy a navrhuji jejich řešení. Pracuji na automatizaci zákaznické podpory pomocí AI asistentů a znalostních bází."], ["Vzdělávání zákazníků", "Vytvářím produktovou dokumentaci, instruktážní videa a interaktivní videokurzy s automatickým vystavováním certifikátů a připisováním bonusového kreditu. Pomocí Playwrightu automatizuji tvorbu uživatelských návodů na webu."], ["Zpětná vazba", "Vyhodnocuji opakující se požadavky zákazníků, identifikuji překážky v používání aplikace a převádím získané poznatky do konkrétních návrhů na produktová a UX vylepšení."]]}, {"n": "Marketing", "c": [["Strategie a obsah", "Zastřešuji marketingovou strategii, komunikaci značky a obsahový marketing napříč kanály. Podílela jsem se na kompletním rebrandingu produktu a vytvářím obsah od odborných článků přes grafiku až po videa."], ["Výkonnost a analytika", "Ve spolupráci s PPC agenturou vyhodnocuji výkonnost kampaní, náklady na akvizici a konverzní cestu uživatelů. Věnuji se také SEO, GEO a zvyšování viditelnosti značky."], ["Automatizace", "Vytvářím vlastní Claude skilly, AI asistenty a automatizované pracovní postupy pro tvorbu obsahu, e-mailing, monitoring konkurence, získávání zpětných odkazů a marketingový reporting."]], "u": "obsah", "l": "Ukázka tvorby obsahu"}, {"n": "Produkt a QA", "c": [["Produktová zadání", "Ve spolupráci s Product Ownerem připravuji podklady pro vývoj nových funkcí. Zpracovávám uživatelské požadavky, navrhuji funkční řešení a pomáhám definovat očekávané chování aplikace."], ["Testování a kontrola kvality", "Provádím manuální testování nových funkcí, ověřuji opravy chyb a připravuji reprodukovatelné scénáře pro vývojáře. Kontroluji funkčnost aplikace také z pohledu koncového uživatele."], ["UX a UI", "Navrhuji úpravy uživatelského rozhraní, interaktivní prototypy a produktové texty. Zaměřuji se na intuitivní ovládání, srozumitelnost a odstranění zbytečných kroků v aplikaci."]]}, {"n": "Strategie", "c": [["Business analytika", "Analyzuji chování potenciálních i stávajících zákazníků, jejich aktivaci, využívání produktu a přechod na placenou službu. Hledám příležitosti ke zvýšení konverzí a dlouhodobému udržení zákazníků."], ["Obchodní rozhodování", "Připravuji analýzy konkurence, tržních příležitostí, nákladů a návratnosti investic. Podílím se na strategických diskusích o dalším směřování a rozvoji produktu."]], "u": "dashboard", "l": "Ukázka reportu"}, {"n": "Expanze", "c": [["Zahraniční trhy", "Provádím průzkum zahraničních trhů, analyzuji lokální konkurenci, cenové modely a potenciál jednotlivých zemí pro rozšíření produktu."], ["Akvizice a partnerství", "Identifikuji potenciální zákazníky a obchodní partnery na nových trzích. Připravuji databáze kontaktů, segmentaci a strategie prvotního oslovení."], ["Legislativa a lokalizace", "Mapuji specifika místního trhu, legislativní požadavky a odlišnosti ve správě pronájmů. Identifikuji oblasti, které mohou vyžadovat přizpůsobení produktu."], ["Validace trhu", "Vyhledávám první testovací uživatele, získávám zpětnou vazbu a ověřuji, zda produkt odpovídá potřebám a očekáváním zákazníků na daném trhu."]]}];
     const root=document.getElementById('roles');
     const nav=root.querySelector('.rnav'),panel=root.querySelector('.rpanel'),out=root.querySelector('article');
     let active=-1,seq=0;
@@ -459,8 +454,7 @@ img.tl{object-fit:contain}
         if(s!==seq)return;
       }
       if(active<0){panel.hidden=true;return}
-      const[,a,b,c,d,e,f,url,label,...more]=items[i];
-      const cols=[[a,b],[c,d],[e,f]];for(let k=0;k<more.length;k+=2)cols.push([more[k],more[k+1]]);
+      const{c:cols,u:url,l:label}=items[i];
       panel.hidden=false;
       panel.style.setProperty('--pos',((i+.5)*100/items.length)+'%');
       out.innerHTML=`<h3>Co teď dělám</h3><ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'');
@@ -468,10 +462,10 @@ img.tl{object-fit:contain}
     }
     out.addEventListener('click',e=>{const l=e.target.closest('a[href$=".html"]');if(!l||!window.ajOpenDemo||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();window.ajOpenDemo(l.getAttribute('href'))});
     const tpl=root.querySelector('template');
-    items.forEach(([name],i)=>{
+    items.forEach(({n:name,s:short},i)=>{
       const b=document.createElement('button');
       b.type='button';b.setAttribute('aria-controls','prace');
-      b.append(tpl.content.cloneNode(true),name);
+      b.append(tpl.content.cloneNode(true));if(short)b.insertAdjacentHTML('beforeend','<span class="lf">'+name+'</span><span class="ls">'+short+'</span>');else b.append(name);
       b.onclick=()=>select(i);
       nav.append(b);
     });
