@@ -3,7 +3,7 @@
 <head><script>if(window.top!==window.self)document.documentElement.classList.add("inmodal")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marketingový dashboard · demo</title>
+<title>Marketingový report · demo</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml"><link rel="icon" href="media/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <meta name="description" content="Interaktivní marketingový dashboard B2B SaaS na modelových datech: placená reklama (Meta, Google Ads, Sklik, ChatGPT), návštěvnost, SEO a GEO, heatmapy, konkurence a organické sociální sítě.">
@@ -109,6 +109,13 @@ thead th,tr:first-child th{border-top:0}
 .note{border-left:0;padding-left:0;font-size:13px}
 .pill{background:#21101f;color:#ff6ba0}
 footer{border-top:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap}
+.hd h1{margin:0}
+.hd .sub{margin:5px 0 0;color:var(--mute);font-size:15px}
+.hd .filters{margin:0}
+.toc{margin-top:18px}
+.grid2{align-items:stretch}
+.grid2>.card{height:100%}
 .comp{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .comp .hb div{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}
 .comp .hb .t{grid-row:2;grid-column:1/-1}
@@ -128,23 +135,24 @@ footer{border-top:1px solid var(--line)}
 
 <header class="band" style="padding-bottom:0">
   <div class="wrap">
-    <span class="tag">Funkční demo · modelová data</span>
-    <h1 id="headline">Marketingový dashboard</h1>
-    <p class="lead">Jeden přehled ze všech marketingových nástrojů. Každá metrika má jeden zdroj, ten nejrelevantnější, a nic se nezobrazuje dvakrát. Data se stahují každou noc a report pro vedení se sestaví sám.</p>
-    <div class="conn" aria-label="Napojené zdroje">
-      <span>Meta Ads</span><span>Google Ads</span><span>Sklik</span><span>ChatGPT Ads</span><span>PostHog</span><span>Search Console</span><span>Bing Webmaster</span><span>Microsoft Clarity</span><span>Ahrefs</span><span>PageSpeed</span><span>YouTube</span><span>Facebook a Instagram</span><span class="man">LinkedIn · ruční export</span>
-    </div>
-    <div class="toc scroll">
-      <a href="#prehled">Přehled</a><a href="#placene">Placená reklama</a><a href="#navstevnost">Návštěvnost</a><a href="#seo">SEO a GEO</a><a href="#heat">Heatmapy</a><a href="#konk">Konkurence</a><a href="#social">Sociální sítě</a><a href="#doporuceni">Doporučení</a>
-    </div>
-    <div class="filters">
+    <div class="hd">
+      <div>
+        <h1>Marketingový report</h1>
+        <p class="sub">Kolik lidí se zaregistrovalo a kde vyšla reklama nejlevněji?</p>
+      </div>
+      <div class="filters">
       <div class="seg" id="per" aria-label="Období"><button aria-pressed="true" data-v="1">Minulý měsíc</button><button aria-pressed="false" data-v="3">3 měsíce</button><button aria-pressed="false" data-v="12">12 měsíců</button><button aria-pressed="false" data-v="c">Vlastní</button></div>
       <div class="custom" id="custom">
         <div><label for="f1" class="small">Od</label><br><select id="f1"></select></div>
         <div><label for="f2" class="small">Do</label><br><select id="f2"></select></div>
       </div>
     </div>
-    <p class="small" id="perl"></p>
+    </div>
+    <span id="headline" hidden></span>
+    <div class="toc scroll">
+      <a href="#prehled">Přehled</a><a href="#placene">Placená reklama</a><a href="#navstevnost">Návštěvnost</a><a href="#seo">SEO a GEO</a><a href="#heat">Heatmapy</a><a href="#konk">Konkurence</a><a href="#social">Sociální sítě</a><a href="#doporuceni">Doporučení</a>
+    </div>
+    <p class="small" id="perl" hidden></p>
   </div>
 </header>
 
