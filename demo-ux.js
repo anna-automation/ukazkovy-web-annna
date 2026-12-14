@@ -1,6 +1,5 @@
 (()=>{
 const tips={
- doklady:'Roztřiďte schránku a zjistěte, kam jednotlivé doklady patří.'
 };
 function apply(frame){
  const d=frame.contentDocument;
@@ -74,7 +73,6 @@ function apply(frame){
   toggle('Podklady k rozhovoru',main.querySelectorAll('.card:has(#tr) > p.small'));
  }
  if(key==='leady')toggle('Upravit váhy pro výběr firem',main.querySelectorAll(':scope > .wrap:first-child:has(#weights)'));
- if(key==='doklady')toggle('Všechny zprávy',main.querySelectorAll('.mails'),true);
 }
 document.addEventListener('load',e=>{if(e.target instanceof HTMLIFrameElement)apply(e.target)},true);
 document.querySelectorAll('iframe').forEach(apply);
