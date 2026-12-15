@@ -11,66 +11,52 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="demo.css">
 <style>
-.mails{display:grid;gap:8px;margin-top:12px}
-.mail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .3s}
-.mail.new{border-color:var(--violet)}
-.mail .from{font-size:13px;color:var(--mute)}
-.mail .subj{font-weight:600}
-.mail .txt{font-size:14px;color:var(--soft);grid-column:1/-1}
-.mail .att{font:500 12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:var(--pink-ink)}
-.res{grid-column:1/-1;display:none;flex-wrap:wrap;gap:6px 14px;align-items:center;border-top:1px dashed var(--line2);margin-top:8px;padding-top:8px;font-size:14px}
-.mail.done .res{display:flex}
-.res code{font-size:13px}
-.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
-.p-high{background:var(--bad);color:#07060f}.p-mid{background:var(--pink);color:var(--pink-ink);border:1px solid var(--violet)}.p-low{background:var(--card2);color:var(--mute)}
-.t{background:var(--em);color:#fff}
-.res a{color:var(--em-d);font-weight:600}
-.hb{display:grid;gap:9px;margin-top:10px}
-.hb div{display:grid;grid-template-columns:130px minmax(0,1fr) 32px;gap:10px;align-items:center;font-size:15px}
-.hb .bar{height:18px;background:var(--line);border-radius:0 6px 6px 0;overflow:hidden}
-.hb .bar i{display:block;height:100%;background:var(--em);border-radius:0 6px 6px 0;transition:width .4s}
-.hb b{text-align:right}
-form{display:grid;gap:10px}
-textarea.plain{font-family:inherit;font-size:16px;min-height:110px}
-/* vzhled jako AI fakturace */
-body{background:#080710}
+body{margin:0;background:#080710;color:#fff;font:15px/1.5 Inter,Arial,sans-serif}
 .dk{max-width:1220px;margin:auto;padding:3vw}
-.dk .cols{display:grid;grid-template-columns:44% 51%;gap:5%;align-items:start}
-.dk .left{display:flex;flex-direction:column;gap:16px;min-width:0}
+.dk .cols{display:grid;grid-template-columns:44% 51%;gap:5%}
+.dk .left{display:flex;flex-direction:column;gap:15px;min-width:0}
 .dk h1{font-size:clamp(34px,4vw,54px);line-height:1.04;letter-spacing:-.055em;margin:0;font-weight:700}
-.dk h1 span{display:block;color:#a99aff}
-.dk .intro{margin:0;color:#c4c1d0;font-size:15px}
-.dk .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.dk .steps span.on{background:rgb(169 154 255 / .16);border-color:#a99aff;color:#fff}
-.dk .sumbox{border-top:1px solid #2a2939;padding-top:16px}
-.dk small{letter-spacing:1.6px;font-size:11px;font-weight:700;color:#9a96aa}
-.dk .hb div{grid-template-columns:120px minmax(0,1fr) 28px;font-size:14px}
-.dk .hb .bar{height:6px;background:#1d1b2a;border-radius:4px}
-.dk .hb .bar i{background:#56e4bd;border-radius:4px}
-.dk .hb p{color:#9a96aa;font-size:14px;margin:0}
+.dk h1 span{display:block;color:#ff2673}
+.dk .intro{margin:0;color:#c4c1d0;font-size:15px;max-width:none}
+.dk .box{border-radius:16px;border:1px solid #332f40;background:#12111d;padding:18px 20px}
+.dk .box small{display:block;letter-spacing:1.6px;font-size:11px;font-weight:700;color:#9a96aa;margin-bottom:6px}
+.hb{display:grid;gap:9px;margin-top:10px}
+.hb div{display:grid;grid-template-columns:120px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px;color:#e5e3ef}
+.hb .bar{height:6px;background:#1d1b2a;border-radius:4px;overflow:hidden}
+.hb .bar i{display:block;height:100%;background:#56e4bd;border-radius:4px;transition:width .4s}
+.hb b{text-align:right}
+.hb p{color:#9a96aa;font-size:14px;margin:0}
 .dk .urg{font-size:13px;color:#ff9f8a;margin:12px 0 0}
 .dk .urg:empty{display:none}
-.dk details.own{border-top:1px solid #2a2939;padding-top:14px;font-size:14px}
-.dk details.own summary{font-weight:700;cursor:pointer;color:#e3e1ef}
-.dk details.own form{margin-top:12px}
-.dk .paper{background:#fcfbfa;color:#19171e;border-radius:22px;padding:clamp(20px,3vw,34px);min-width:0}
-.dk .paper small{color:#736d78}
-.dk .mail{background:#fff;border:1px solid #e6e2e4}
-.dk .mail.new{border-color:#a99aff;box-shadow:0 0 0 2px rgb(169 154 255 / .25)}
-.dk .mail .from{color:#77747e}
-.dk .mail .subj{color:#19171e}
-.dk .mail .txt{color:#57535f}
-.dk .mail .att{color:#6d4fe0}
-.dk .res{border-top-color:#e6e2e4;color:#3b3842}
-.dk .res code{background:#f3f1f6;color:#3b3842;padding:1px 6px;border-radius:6px}
-.dk .res .small{color:#8a8692}
-.dk .res a{color:#6d4fe0}
-.dk .st.t{background:#efeaff;color:#5b45c9}
-.dk .p-high{background:#ffebe5;color:#9a351a}
-.dk .p-mid{background:#e3f7f1;color:#11705c;border:0}
-.dk .p-low{background:#f1f0f3;color:#77747e}
+.dk .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.dk .row .em{padding:13px 22px;border-radius:28px;font-weight:700}
+.dk .row .plain{background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:0;cursor:pointer;min-height:0}
+.dk .row .plain:hover{color:#ff2673}
+.dk details.own{font-size:14px}
+.dk details.own summary{font-weight:700;cursor:pointer;color:#fff}
+.dk details.own form{display:grid;gap:10px;margin-top:12px}
+textarea.plain{font-family:inherit;font-size:16px;min-height:110px}
+.dk .paper{background:#fcfbfa;color:#19171e;border-radius:22px;padding:clamp(20px,3vw,34px);min-width:0;height:0;min-height:max(100%,580px);overflow:auto;scrollbar-width:thin;box-sizing:border-box}
+.dk .paper>small{letter-spacing:1.6px;font-size:11px;font-weight:700;color:#736d78}
+.mails{margin-top:6px}
+.mail{padding:14px 0;border-bottom:1px solid #e6e2e4}
+.mail:last-child{border-bottom:0}
+.mail.new{background:#f6f3ff;margin:0 -12px;padding:14px 12px;border-radius:12px}
+.mail .mh{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#77747e}
+.mail .mh span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mail .att{flex:none;max-width:55%;font:500 12px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#6d4fe0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail .subj{font-weight:700;color:#19171e;margin-top:2px}
+.mail .txt{font-size:14px;color:#57535f;margin-top:2px}
+.mail.done .txt{display:none}
+.res{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:14px;color:#3b3842}
+.res2{margin-top:6px;font-size:13px;color:#686371}
+.res2 code{background:#f3f1f6;color:#3b3842;padding:1px 6px;border-radius:6px;font-size:12px}
+.res2 a{color:#6d4fe0;font-weight:600}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.st.t{background:#efeaff;color:#5b45c9}
+.p-high{background:#ffebe5;color:#9a351a}.p-mid{background:#e3f7f1;color:#11705c}.p-low{background:#f1f0f3;color:#686371}
 .dk .note{font-size:12px;font-style:italic;color:#9a96aa;max-width:none;border:0;padding:0;margin-top:32px}
-@media(max-width:760px){.dk{padding:20px}.dk .cols{display:block}.dk .paper{margin-top:24px}}
+@media(max-width:740px){.dk{padding:20px}.dk .cols{display:block}.dk .paper{margin-top:22px;height:auto;max-height:520px;min-height:0}}
 </style>
 </head>
 <body>
@@ -78,16 +64,15 @@ body{background:#080710}
   <div class="cols">
     <section class="left">
       <h1>Schránka se roztřídí<span>sama</span></h1>
-      <p class="intro">Automatizace u každého e-mailu pozná typ dokladu, přiřadí ho klientovi, uloží do správné složky a urgentní věci posune nahoru.</p>
-      <div class="row">
-        <button type="button" class="em" id="run">Roztřídit schránku</button>
-        <button type="button" class="ghost" id="reset">Začít znovu</button>
-      </div>
-      <div class="steps" id="steps"><span>Načtení e-mailů</span><span>Typ dokladu</span><span>Klient</span><span>Složka</span><span>Priorita</span></div>
-      <div class="sumbox" aria-live="polite">
+      <p class="intro">Spusťte třídění. Uvidíte, jak se každý e-mail přiřadí ke klientovi, do složky a podle priority.</p>
+      <div class="box" aria-live="polite">
         <small>PŘEHLED</small>
         <div class="hb" id="sum"></div>
         <p class="urg" id="urg"></p>
+      </div>
+      <div class="row">
+        <button type="button" class="em" id="run">Roztřídit schránku</button>
+        <button type="button" class="plain" id="reset">Začít znovu</button>
       </div>
       <details class="own">
         <summary>Vyzkoušejte vlastní e-mail</summary>
@@ -100,12 +85,12 @@ body{background:#080710}
         </form>
       </details>
     </section>
-    <section class="paper">
-      <small>SDÍLENÁ SCHRÁNKA</small>
+    <section class="paper" aria-label="Sdílená schránka">
+      <small id="cnt">SDÍLENÁ SCHRÁNKA</small>
       <div class="mails" id="mails"></div>
     </section>
   </div>
-  <p class="note">* V reálném nasazení automatizace čte sdílenou schránku (Gmail nebo Outlook), typ dokladu a klienta určuje jazykový model a soubory ukládá na Disk nebo do účetního programu. Tady třídí sada pravidel přímo v prohlížeči.</p>
+  <p class="note">* Fiktivní e-maily · Ukázka třídí podle pravidel přímo v prohlížeči.</p>
 </main>
 
 <script>
@@ -153,11 +138,12 @@ function render(){
   const rows=list.map((m,i)=>{const r=done||m.r?m.r||classify(m):null;return{m,r,i}});
   const ord=done?rows.slice().sort((a,b)=>({high:0,mid:1,low:2})[a.r.pri]-({high:0,mid:1,low:2})[b.r.pri]):rows;
   $('mails').innerHTML=ord.map(({m,r})=>`<article class="mail ${r?'done':''} ${m.isNew?'new':''}">
-    <div><div class="from">${esc(m.f)}</div><div class="subj">${esc(m.s)}</div></div>
-    ${m.a?`<span class="att">${esc(m.a)}</span>`:'<span></span>'}
+    <div class="mh"><span>${esc(m.f)}</span>${m.a?`<span class="att">${esc(m.a)}</span>`:''}</div>
+    <div class="subj">${esc(m.s)}</div>
     <div class="txt">${esc(m.t)}</div>
-    ${r?`<div class="res"><span class="st t">${r.typ}</span><span class="st ${PRI[r.pri][0]}">${PRI[r.pri][1]}</span><span>${esc(r.klient)}</span><code>${esc(r.folder)}</code><span>Další krok: ${LINK[r.act]?`<a href="${LINK[r.act]}">${r.act} →</a>`:r.act}</span><span class="small">Jistota: ${r.jist}</span></div>`:''}
+    ${r?`<div class="res"><span class="st t">${r.typ}</span><span class="st ${PRI[r.pri][0]}">${PRI[r.pri][1]}</span><span>${esc(r.klient)}</span></div><div class="res2"><code>${esc(r.folder)}</code> · ${LINK[r.act]?`<a href="${LINK[r.act]}">${r.act} →</a>`:r.act}</div>`:''}
   </article>`).join('');
+  $('cnt').textContent=done?`SDÍLENÁ SCHRÁNKA · ROZTŘÍDĚNO ${list.length}`:`SDÍLENÁ SCHRÁNKA · ${list.filter(m=>!m.r).length} NEPŘEČTENÝCH`;
   const cnt={};rows.forEach(x=>{if(x.r)cnt[x.r.typ]=(cnt[x.r.typ]||0)+1});
   const keys=[...TYPES.map(t=>t[0]),'Ostatní'].filter(k=>cnt[k]),mx=Math.max(1,...Object.values(cnt));
   $('sum').innerHTML=keys.length?keys.map(k=>`<div><span>${k}</span><span class="bar"><i style="width:${cnt[k]/mx*100}%"></i></span><b>${cnt[k]}</b></div>`).join(''):`<p>${list.length} nepřečtených e-mailů čeká na roztřídění.</p>`;
@@ -166,16 +152,15 @@ function render(){
 }
 const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms));
 $('run').addEventListener('click',async()=>{
-  $('run').disabled=true;const st=[...$('steps').children];st.forEach(s=>s.classList.remove('on'));
-  for(const s of st){s.classList.add('on');await wait(260)}
-  list.forEach(m=>m.r=classify(m));done=true;render();$('run').disabled=false;ajDone();
+  const b=$('run');b.disabled=true;b.textContent='Třídím…';await wait(900);
+  list.forEach(m=>m.r=classify(m));done=true;render();b.disabled=false;b.textContent='Roztřídit schránku';$('mails').parentElement.scrollTop=0;ajDone();
 });
-$('reset').addEventListener('click',()=>{list=MAILS.map(m=>({...m}));done=false;[...$('steps').children].forEach(s=>s.classList.remove('on'));render()});
+$('reset').addEventListener('click',()=>{list=MAILS.map(m=>({...m}));done=false;render()});
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const m={f:$('ff').value.trim()||'neznamy@odesilatel.cz',s:$('fs').value.trim()||'(bez předmětu)',t:$('ft').value.trim(),a:$('fa').value.trim(),isNew:true};
   m.r=classify(m);list.unshift(m);render();ajDone();
-  $('mails').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  $('mails').parentElement.scrollTop=0;if(innerWidth<=740)$('mails').parentElement.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 });
 render();
 }
