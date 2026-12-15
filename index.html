@@ -167,6 +167,16 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 #stack h3,#stack #moreBtn{text-align:center}#stack #moreBtn{display:block;margin-inline:auto}
 #cv .cvrow{justify-content:center;text-align:center}#cv .cvbtn{justify-content:center}
 }
+/* mobil: jednotný rytmus – 48 px okraje sekcí, 28 px od nadpisu k obsahu */
+@media(max-width:639px){
+.band,.lpin,.lpin.ba,#stack{padding-top:48px;padding-bottom:48px}
+.hero2 .htext{padding-bottom:48px}
+html #vysledek .ba{gap:32px}html #vysledek .balead{margin-bottom:12px}
+html #roles .rnav{margin-top:28px}
+html #faq-aj .slead{margin-bottom:28px}
+html #cv .cvrow{gap:28px}
+html #stack h2{margin-bottom:28px}
+}
 .uline{display:block;margin-top:20px;height:4px;width:4.5rem;border-radius:999px;background:linear-gradient(90deg,#ff1466,#7c3aed);box-shadow:0 0 18px -2px rgb(124 58 237 / .7)}
 .intg{display:grid;gap:40px;align-items:center}
 @media(min-width:1024px){.intg{grid-template-columns:20rem 1fr;gap:56px}}
@@ -527,7 +537,14 @@ img.tl{object-fit:contain}
   #roles .rlink a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--violet);padding-bottom:1px}
   #roles .rlink a:hover{color:var(--violet)}
   #roles .rintro{max-width:40rem;margin:14px auto 0;color:#c0bfce;font-size:17px;line-height:1.6}
-  #roles .rnav{display:grid;grid-template-columns:repeat(6,1fr);margin:44px auto 0}
+  #roles .rhint{display:flex;flex-direction:column;align-items:center;gap:6px;margin:40px auto 0;max-width:none;text-align:center;line-height:1.3}
+  #roles .rhint strong{font-size:19px;color:#fff;letter-spacing:-.3px}
+  #roles .rhint span{font-size:15px;color:#b9b8cb}
+  #roles .rhint svg{width:22px;height:22px;color:var(--violet);margin-top:4px;animation:rh-bob 1.6s ease-in-out infinite}
+  #roles.picked .rhint svg{animation:none;opacity:.5}
+  @keyframes rh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  @media(prefers-reduced-motion:reduce){#roles .rhint svg{animation:none}}
+  #roles .rnav{display:grid;grid-template-columns:repeat(6,1fr);margin:18px auto 0}
   #roles .rnav button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;text-align:center;color:#b9b8cb;font:inherit;font-size:16px;font-weight:600;padding:9px 0 24px;min-width:0}
   #roles .rnav button:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:8px}
   #roles .rnav svg{width:74px;display:block;margin:0 auto 15px;color:#8f90a7;transition:transform .28s,color .28s}
@@ -544,6 +561,7 @@ img.tl{object-fit:contain}
   #roles .mask{overflow:hidden}
   #roles article{padding:24px 2% 14px;transform-origin:top}
   #roles h3{margin:0 0 24px;font-size:19px;letter-spacing:-.65px}
+  #roles article{text-align:center}#roles li p{margin-inline:auto}
   #roles ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,3),1fr)}
   #roles li{padding:0 23px;border-left:1px solid #312f40}
   #roles li:first-child{padding-left:0;border:0}
@@ -572,6 +590,7 @@ img.tl{object-fit:contain}
       <h2>Šest židlí, <em>jeden člověk</em></h2>
       <p class="rintro">V Repilotu zastřešuji marketing s přesahem do dalších pěti oblastí. Díky tomu rozumím celé cestě zákazníka od prvního kontaktu až po každodenní používání produktu.</p>
     </div>
+    <p class="rhint"><strong>Co teď dělám</strong><span>Vyberte si křeslo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></p>
     <div class="rnav" role="group" aria-label="Moje role"></div>
     <div class="rpanel" id="prace" hidden>
       <div class="mask"><article aria-live="polite"></article></div>
@@ -616,10 +635,10 @@ img.tl{object-fit:contain}
       const b=document.createElement('button');
       b.type='button';b.setAttribute('aria-controls','prace');
       b.append(tpl.content.cloneNode(true));if(short)b.insertAdjacentHTML('beforeend','<span class="lf">'+name+'</span><span class="ls">'+short+'</span>');else b.append(name);
-      b.onclick=()=>select(i);
+      b.onclick=()=>{root.classList.add('picked');select(i)};
       nav.append(b);
     });
-    const html=i=>{const{c:cols,u:url,l:label}=items[i];return `<h3>Co teď dělám</h3><ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'')};
+    const html=i=>{const{c:cols,u:url,l:label}=items[i];return `<ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'')};
     function fitH(){
       out.style.minHeight='';
       if(matchMedia('(max-width:720px)').matches||panel.hidden)return;
@@ -629,7 +648,6 @@ img.tl{object-fit:contain}
       out.style.minHeight=h+'px';
     }
     addEventListener('resize',fitH);if(document.fonts)document.fonts.ready.then(fitH);
-    select(2);
   })();
   </script>
 </section>
