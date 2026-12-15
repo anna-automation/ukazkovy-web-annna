@@ -620,20 +620,37 @@ img.tl{object-fit:contain}
   </script>
 </section>
 
-<section id="automatizace" class="lpsec">
-  <div class="lpin">
-    <div class="intg">
-      <div class="slead up"><p class="eyebrow">V čem vytvářím</p><h2>Automatizace</h2></div>
-      <ul class="tiles" id="atiles"></ul>
+<section id="stack" class="lpsec">
+<style>
+#stack{background:#07060f;color:white;font:15px Inter,Arial,sans-serif;padding:48px 5%}
+#stack h2{text-align:center;font:800 clamp(30px,4vw,48px)/1.1 Inter,Arial,sans-serif;letter-spacing:-.05em;margin:0 0 42px;text-transform:none}
+#stack h2 span{color:#ff2673}
+#stack .duo{display:grid;grid-template-columns:1fr 1fr;max-width:1180px;margin:auto}
+#stack .duo>div{padding-right:7%}
+#stack .duo>div+div{padding:0 0 0 7%;border-left:1px solid #302d40}
+#stack h3{margin:0 0 20px;font:bold 21px Arial;letter-spacing:-.6px;color:#50dfce}
+#stack .duo>div+div h3{color:#b4a5ff}
+#stack ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:0}
+#stack li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:99px;background:#0e0d19;border:1px solid #222131;border-radius:16px;transition:all .2s ease}
+#stack li:hover{transform:translateY(-3px);border-color:#49445e}
+#stack .tl{width:34px!important;height:34px!important}
+#stack li p{font:13px/1.2 Arial;color:#eeeef6;margin:0}
+#stack button{background:none;color:#b4a5ff;border:0;padding:18px 0 0;font:14px Arial;cursor:pointer}
+#stack button:hover{color:white}
+#stack [hidden]{display:none}
+@media(max-width:980px){#stack ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){#stack .duo{display:block}#stack .duo>div{padding:0}#stack .duo>div+div{border:0;padding:36px 0 0}#stack li{min-height:90px}#stack h2{margin-bottom:30px}}
+</style>
+  <h2>Můj technologický <span>stack</span></h2>
+  <div class="duo">
+    <div>
+      <h3>V čem tvořím automatizace</h3>
+      <ul id="atiles"></ul>
     </div>
-  </div>
-</section>
-
-<section id="nastroje" class="lpsec">
-  <div class="lpin">
-    <div class="intg">
-      <div class="slead up"><p class="eyebrow">Co umím</p><h2>Propojit</h2></div>
-      <ul class="tiles" id="tiles"></ul>
+    <div>
+      <h3>Co umím propojit</h3>
+      <ul id="tiles"></ul>
+      <button type="button" id="moreBtn" aria-expanded="false" aria-controls="tiles">+ Zobrazit dalších 14 nástrojů</button>
     </div>
   </div>
 </section>
@@ -721,8 +738,12 @@ const MAIN=["PostHog", "Google Analytics", "Clarity", "Search Console", "Bing", 
 const tile=(n,x)=>`<li${x?' class="extra"':''}>${LOGO[n]}<p>${n}</p></li>`;
 const tl=document.getElementById('tiles');
 document.getElementById('atiles').innerHTML=AUTO.map(n=>tile(n)).join('');
-tl.innerHTML=MAIN.map(n=>tile(n)).join('')+EXTRA.map(n=>tile(n,1)).join('')+(EXTRA.length?`<li class="moretg"><button type="button" id="moreBtn" aria-expanded="false" aria-controls="tiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Další nástroje</span></button></li>`:'');
-document.getElementById('moreBtn')?.addEventListener('click',e=>{const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);tl.classList.toggle('open',o);b.querySelector('span').textContent=o?'Méně nástrojů':'Další nástroje'});
+const FIRST=['Google Analytics','PostHog','Search Console','Ahrefs','Google Ads','Meta Ads','LinkedIn','WordPress','Ecomail','Raynet','Notion','Google Sheets'];
+const ALL=[...MAIN,...EXTRA],rk=n=>{const i=FIRST.indexOf(n);return i<0?99:i};
+tl.innerHTML=ALL.map((n,i)=>[n,i]).sort((x,y)=>rk(x[0])-rk(y[0])||x[1]-y[1]).map(([n])=>tile(n)).join('');
+{const btn=document.getElementById('moreBtn'),rest=ALL.length-FIRST.length;
+ const tg=o=>{[...tl.children].slice(FIRST.length).forEach(x=>x.hidden=!o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'− Zobrazit méně':'+ Zobrazit dalších '+rest+' nástrojů'};
+ tg(false);btn.addEventListener('click',()=>tg(btn.getAttribute('aria-expanded')!=='true'));}
 }
 </script>
 <script src="./demo-ux.js"></script>
