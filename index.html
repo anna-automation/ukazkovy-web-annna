@@ -27,7 +27,7 @@
 ::selection{background:var(--em);color:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter",ui-sans-serif,system-ui,sans-serif;font-feature-settings:'cv05' 1,'ss03' 1;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{line-height:1.06;margin:0 0 .4em;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;line-height:1.2}
@@ -117,7 +117,7 @@ footer .contact-cv{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;m
 footer .contact-cv a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid #3a3850;color:#fff;font-size:.95rem;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
 footer .contact-cv a:last-child{background:#fff;color:#07060f;border-color:#fff}
 footer .contact-cv a:hover{border-color:var(--em)}
-footer .contact-cv a:last-child:hover{background:var(--em);border-color:var(--em);color:#fff}
+footer .contact-cv a:last-child:hover{background:#e8005a;border-color:#e8005a;color:#fff}
 footer .kontakt .sig{justify-content:center;margin-top:24px}
 footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--mute);font-size:14px}footer .sig img{height:18px;width:auto}
 
@@ -149,6 +149,7 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 .pill:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 44px -10px rgb(255 20 102 / .95),inset 0 1px 0 rgb(255 255 255 / .32)}
 .pill svg{width:20px;height:20px}
 .hsig{margin-top:1.5rem}
+@media(max-width:639px){.ring{width:62%;right:-4%;top:2%}.portrait{width:58%;margin:.25rem -3% 0 auto;opacity:.95}.veil{background:linear-gradient(to bottom,transparent 0%,transparent 34%,rgb(7 6 15 / .55) 50%,#07060f 66%)}.htext{padding-top:15.5rem}}
 @media(min-width:640px){.ring{width:41%;top:5%}.portrait{opacity:1;width:46%;margin-right:2%;margin-top:1rem}.veil{background:linear-gradient(100deg,#07060f 16%,rgb(7 6 15 / .3) 42%,transparent 66%)}.htext{padding-top:8rem}}
 @media(min-width:1024px){.ring{width:32%;top:7%;right:6%}.portrait{width:min(32%,380px);margin-right:7%;margin-top:1.25rem}.veil{background:linear-gradient(100deg,#07060f 12%,rgb(7 6 15 / .18) 32%,transparent 52%)}.htext{padding:7rem max(5vw,16px) 4rem}.hcol{max-width:38rem}.hero2{min-height:min(560px,calc(min(32vw,380px) * 1.33 + 1.25rem))}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}.pill{transition:none}}
@@ -191,7 +192,7 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 .lpneon::before{z-index:2}
 .lpneon::after{padding:4.8px;filter:blur(13px);opacity:.75;z-index:-1}
 .batab{position:absolute;top:-16px;left:50%;transform:translateX(-50%);z-index:10;border-radius:999px;padding:8px 24px;font-weight:700;font-size:.95rem;white-space:nowrap;border:1px solid rgb(255 255 255 / .12);background:#20233a;color:rgb(255 255 255 / .9);box-shadow:0 8px 26px -14px rgb(0 0 0 / .9)}
-.batab.pink{border:0;background:linear-gradient(135deg,#ff3b7f,#ff0f5f);color:#fff;box-shadow:0 8px 26px -8px rgb(255 20 102 / .9)}
+.batab.pink{border:0;background:linear-gradient(135deg,#e8005a,#d10051);color:#fff;box-shadow:0 8px 26px -8px rgb(255 20 102 / .9)}
 .ba ul{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 .ba li{display:flex;align-items:center;gap:16px;font-size:1rem;color:rgb(255 255 255 / .9)}
 .ba li i{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid rgb(255 255 255 / .22);background:rgb(255 255 255 / .04);color:rgb(255 255 255 / .85)}
@@ -507,7 +508,7 @@ img.tl{object-fit:contain}
   #vyber4 summary{font-size:14px;color:#e3e1ef;cursor:pointer;transition:color .2s}
   #vyber4 summary:hover{color:var(--em-d)}
   #vyber4 .radek a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border-radius:999px;background:#fff;color:#07060f;font-weight:800;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
-  #vyber4 .radek a:hover{background:var(--em);color:#fff}
+  #vyber4 .radek a:hover{background:#e8005a;color:#fff}
   #vyber4 .radek a:focus-visible{outline:2px solid var(--em);outline-offset:3px}
   #vyber4 aside{border-left:1px solid #302d40;padding:15px 0 15px 12%}
   #vyber4 aside>small{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--violet)}
@@ -577,7 +578,7 @@ img.tl{object-fit:contain}
       <button type="button" class="x" aria-label="Zavřít" autofocus>×</button>
     </div>
     <iframe title="Ukázka automatizace"></iframe>
-    <div class="save" aria-live="polite"><strong></strong><span>Ruční zpracování<b class="s1"></b></span><span>S automatizací<b class="s2"></b></span><span>Modelová úspora<b class="s3"></b></span></div>
+    <div class="save" aria-live="polite"><strong></strong><span>Ruční zpracování<b class="s1"></b></span><span>S automatizací<b class="s2"></b></span><span>Úspora času<b class="s3"></b></span></div>
     <div class="ft">
       <div class="ftb">
         <button type="button" class="back">← Zpět na přehled</button><button type="button" class="next">Vyzkoušet další automatizaci →</button>
@@ -589,22 +590,20 @@ img.tl{object-fit:contain}
     const D=[{"t": "Marketingový report", "u": "dashboard.html", "man": 90, "auto": 5, "steps": ["Data ze všech marketingových nástrojů se stáhnou každou noc", "Každá metrika má jeden nejrelevantnější zdroj", "Přehled ukáže cestu od návštěvy po platbu", "Report pro vedení se sestaví sám i s doporučeními"], "tech": ["Demo: HTML a JavaScript v prohlížeči, modelová data", "V praxi: GA4, Search Console, PostHog, reklamní systémy, Google Sheets"]}, {"t": "Tvorba obsahu", "u": "obsah.html", "man": 120, "auto": 15, "steps": ["Vložíte zápis rozhovoru", "AI vybere nejsilnější myšlenky a citace", "Vznikne článek, newsletter, LinkedIn a scénář reels", "Text se zkontroluje podle pravidel značky a tónu"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní data", "V praxi: Claude, vlastní skill s hlasem značky, znalostní báze"]}, {"t": "Oslovení firem", "u": "leady.html", "man": 60, "auto": 8, "steps": ["Automatizace sleduje veřejné signály účetních kanceláří", "Každou firmu ohodnotí podle vah, které si nastavíte", "Popíše její potřebu", "Napíše oslovení na míru, které před odesláním zkontrolujete"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní data", "V praxi: Claude, AI agent pro dohledání informací, Notion jako CRM"]}, {"t": "Zpracování faktur", "u": "faktury.html", "man": 45, "auto": 3, "steps": ["Vyberete vzorovou fakturu nebo vložíte vlastní text", "Automatizace vytáhne údaje", "Ověří IČO, DPH, splatnost a duplicitu", "Navrhne předkontaci a připraví export do CSV"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní faktury", "V praxi: Claude, kontrolní pravidla, export pro účetní software"]}, {"t": "Třídění dokladů", "u": "doklady.html", "man": 40, "auto": 3, "steps": ["Do sdílené schránky přijdou doklady od klientů", "U každého e-mailu se pozná typ dokladu", "Doklad se přiřadí klientovi a uloží do složky", "Urgentní věci se posunou nahoru"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní e-maily", "V praxi: e-mailová schránka, Claude pro rozpoznání dokladu, Google Drive"]}];
     const root=document.getElementById('dema'),dlg=document.getElementById('dmod'),fr=dlg.querySelector('iframe');
     const sw=dlg.querySelector('.sw'),save=dlg.querySelector('.save');
-    const done=new Set();let cur=0;
+    let cur=0;const V='20261215';
     D.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.textContent=d.t;b.onclick=()=>open(k);sw.append(b)});
     function addSave(k){
-      if(done.has(k))return;done.add(k);const d=D[k],m=d.man-d.auto;
-      save.querySelector('strong').textContent='Právě jste ušetřili '+m+' minut.';
+      if(k!==cur||!dlg.open)return;const d=D[k],m=d.man-d.auto;
+      save.querySelector('strong').textContent='Odhadovaná časová úspora: '+m+' minut';
       save.querySelector('.s1').textContent=d.man+' min';save.querySelector('.s2').textContent=d.auto+' min';save.querySelector('.s3').textContent=Math.round(m/d.man*100)+' %';
       save.classList.add('on');
-      
     }
     fr.addEventListener('load',()=>{
       const k=cur;
       try{
-        const doc=fr.contentDocument;
-        
-        doc.addEventListener('click',e=>{if(e.target.closest('button,input,select,label,[role=button],tr,li'))setTimeout(()=>{if(cur===k)addSave(k)},900)});
-      }catch(e){setTimeout(()=>{if(cur===k&&dlg.open)addSave(k)},8000)}
+        const w=fr.contentWindow;
+        if(w.ajDone)addSave(k);else w.addEventListener('aj:done',()=>addSave(k));
+      }catch(e){}
     });
     function open(k){
       cur=k;const d=D[k];
@@ -612,7 +611,7 @@ img.tl{object-fit:contain}
       [...sw.children].forEach((b,i)=>b.setAttribute('aria-current',i===k));
       sw.children[k].scrollIntoView({block:'nearest',inline:'nearest'});
       save.classList.remove('on');
-      fr.src=d.u+'?v='+Date.now();
+      fr.src=d.u+'?v='+V;
       if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
     }
     window.ajOpenDemo=u=>open(Math.max(0,D.findIndex(d=>d.u===u)));
@@ -713,14 +712,14 @@ document.getElementById('moreBtn')?.addEventListener('click',e=>{const b=e.curre
   <form method="dialog" style="margin:0">
     <button class="zavrit" value="x" aria-label="Zavřít">×</button>
     <h2 id="pozdrav">Speciálně<br>pro Digitoo</h2>
-    <p>Většina mých automatizací patří klientům. Proto jsem pro vás vytvořila ukázky na fiktivních datech.</p>
-    <button value="dema" autofocus>Jdeme na to　→</button>
+    <p>Většina mých automatizací patří klientům. Proto jsem pro vás vytvořila interaktivní ukázky na fiktivních datech.</p>
+    <button value="ok" autofocus>Prohlédnout portfolio</button>
   </form>
 </dialog>
 <script>
 (()=>{const d=document.getElementById('uvod');
- d.addEventListener('close',()=>{if(d.returnValue==='dema')document.getElementById('dema').scrollIntoView({behavior:'smooth'})});
- d.showModal();
+ let seen=false;try{seen=sessionStorage.getItem('aj-uvod')==='1';sessionStorage.setItem('aj-uvod','1')}catch(e){}
+ if(!seen)d.showModal();
 })();
 </script>
 </body>

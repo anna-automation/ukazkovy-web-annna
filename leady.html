@@ -114,13 +114,14 @@ function renderD(){
   <div class="row"><button type="button" id="cp">Kopírovat e-mail</button><button type="button" id="rs">Obnovit návrh</button><span id="cmsg"></span></div>`;
   $('mail').oninput=e=>drafts[sel]=e.target.value;
 }
+const ajDone=()=>{window.ajDone=true;window.dispatchEvent(new Event('aj:done'))};
 renderW();renderL();
 $('weights').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;w[k]=+e.target.value;$('o-'+k).textContent=w[k];renderL()});
-$('leads').addEventListener('click',e=>{const b=e.target.closest('.lead-row');if(!b)return;sel=+b.dataset.i;renderL()});
+$('leads').addEventListener('click',e=>{const b=e.target.closest('.lead-row');if(!b)return;sel=+b.dataset.i;renderL();ajDone()});
 $('filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;[...$('filter').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderL()});
 $('detail').addEventListener('click',async e=>{
   if(e.target.id==='rs'){delete drafts[sel];$('mail').value=mail(L[sel])}
-  if(e.target.id==='cp'){try{await navigator.clipboard.writeText($('mail').value);$('cmsg').textContent='Zkopírováno.'}catch{$('cmsg').textContent='Kopírování prohlížeč nepovolil.'}}
+  if(e.target.id==='cp'){try{await navigator.clipboard.writeText($('mail').value);$('cmsg').textContent='Zkopírováno.';ajDone()}catch{$('cmsg').textContent='Kopírování prohlížeč nepovolil.'}}
 });
 }
 </script>

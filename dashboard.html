@@ -114,6 +114,12 @@ footer{border-top:1px solid var(--line)}
 .hd .sub{margin:5px 0 0;color:var(--mute);font-size:15px}
 .hd .filters{margin:0}
 .toc{margin-top:18px}
+.toc{scrollbar-width:none;-webkit-overflow-scrolling:touch}.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.toc a[aria-selected=true]{color:#fff;border-bottom-color:var(--em)}
+.toc a:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:4px}
+section.sec[hidden]{display:none!important}
+section.sec{padding-top:32px!important}
 .grid2{align-items:stretch}
 .grid2>.card{height:100%}
 .funnel{display:grid;gap:3px;margin-top:14px}
@@ -525,6 +531,26 @@ $('per').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('f1').addEventListener('change',setCustom);$('f2').addEventListener('change',setCustom);
 const ro=new ResizeObserver(()=>render());ro.observe($('paidC'));
 render();
+// záložky: vždy jen jedna sekce
+{
+  const toc=document.querySelector('.toc'),tabs=[...toc.querySelectorAll('a')];
+  const secs=tabs.map(a=>document.querySelector(a.getAttribute('href')));
+  toc.setAttribute('role','tablist');toc.setAttribute('aria-label','Části reportu');
+  tabs.forEach((a,i)=>{a.setAttribute('role','tab');a.id='tab-'+secs[i].id;a.setAttribute('aria-controls',secs[i].id);secs[i].setAttribute('role','tabpanel');secs[i].setAttribute('aria-labelledby',a.id)});
+  const show=(i,focus)=>{
+    secs.forEach((x,k)=>x.hidden=k!==i);
+    tabs.forEach((a,k)=>{a.setAttribute('aria-selected',k===i);a.tabIndex=k===i?0:-1});
+    tabs[i].scrollIntoView({block:'nearest',inline:'nearest'});
+    if(focus)tabs[i].focus();
+    render();
+    const top=toc.getBoundingClientRect().top;if(top<0)scrollBy({top:top-8});
+  };
+  tabs.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();show(i)}));
+  toc.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;
+    const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();show((n+tabs.length)%tabs.length,true)});
+  const h=secs.findIndex(x=>'#'+x.id===location.hash);show(h<0?0:h);
+}
+window.ajDone=true;window.dispatchEvent(new Event('aj:done'));
 }
 </script>
 </body>

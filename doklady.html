@@ -110,6 +110,7 @@ body{background:#080710}
 
 <script>
 {
+const ajDone=()=>{window.ajDone=true;window.dispatchEvent(new Event('aj:done'))};
 const CL=[['Zelený Dvůr s.r.o.','zelenydvur.cz'],['Pekárna U Mostu s.r.o.','pekarna-umostu.cz'],['Studio Pixel s.r.o.','studiopixel.cz']];
 const TYPES=[
   ['Upomínka',/upom[ií]nk|po splatnosti|neuhrazen|výzva k úhradě/i,'high','Upozornit klienta ještě dnes'],
@@ -167,13 +168,13 @@ const wait=ms=>new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:r
 $('run').addEventListener('click',async()=>{
   $('run').disabled=true;const st=[...$('steps').children];st.forEach(s=>s.classList.remove('on'));
   for(const s of st){s.classList.add('on');await wait(260)}
-  list.forEach(m=>m.r=classify(m));done=true;render();$('run').disabled=false;
+  list.forEach(m=>m.r=classify(m));done=true;render();$('run').disabled=false;ajDone();
 });
 $('reset').addEventListener('click',()=>{list=MAILS.map(m=>({...m}));done=false;[...$('steps').children].forEach(s=>s.classList.remove('on'));render()});
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
   const m={f:$('ff').value.trim()||'neznamy@odesilatel.cz',s:$('fs').value.trim()||'(bez předmětu)',t:$('ft').value.trim(),a:$('fa').value.trim(),isNew:true};
-  m.r=classify(m);list.unshift(m);render();
+  m.r=classify(m);list.unshift(m);render();ajDone();
   $('mails').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 });
 render();

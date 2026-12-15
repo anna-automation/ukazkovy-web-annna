@@ -25,7 +25,7 @@ button:disabled,.busy .btn{opacity:.5;pointer-events:none}
 .seg button{color:#c4c1d0;padding:7px 12px;border-radius:22px}
 .seg button[aria-pressed=true]{color:#1a1820;background:white}
 textarea{width:100%;height:clamp(170px,32vh,290px);resize:none;border-radius:16px;border:1px solid #332f40;background:#12111d;color:#e5e3ef;padding:18px;font:14px/1.5 monospace;scrollbar-color:#494559 transparent}
-.em,#csv{background:#ff206a;color:white;padding:13px 22px;border-radius:28px;font-weight:bold}
+.em,#csv{background:#e8005a;color:white;padding:13px 22px;border-radius:28px;font-weight:bold}
 #out{background:#fcfbfa;color:#19171e;border-radius:22px;padding:clamp(20px,3vw,38px);height:0;min-height:100%;overflow:auto;scrollbar-width:thin}
 #out small{color:#736d78;letter-spacing:1.6px;font-size:11px;font-weight:bold}
 #out h2{font-size:27px;line-height:1.15;letter-spacing:-.04em;margin:9px 0 18px}
@@ -84,6 +84,7 @@ main>details{margin-top:32px}
 
 <script>
 {
+const ajDone=()=>{window.ajDone=true;window.dispatchEvent(new Event('aj:done'))};
 const OUR_ICO='44190271';
 const PROCESSED_VS=['20260398','20260377'];
 const S={
@@ -235,7 +236,7 @@ async function run(){
   <details><summary>Export JSON</summary><pre>${esc(JSON.stringify(row(d),null,2))}</pre></details>`;
   out.scrollTop=0;lock(false);
   const i=queue.findIndex(q=>q.cislo===d.cislo);if(i>=0)queue.splice(i,1);
-  queue.unshift(d);renderQ();$('run').disabled=false;
+  queue.unshift(d);renderQ();$('run').disabled=false;ajDone();
 }
 const row=d=>({cislo:d.cislo,vs:d.vs,dodavatel:d.dodavatel,ico:d.ico,dic:d.dic,vystaveni:d.vystaveni,duzp:d.duzp,splatnost:d.splatnost,zaklad:d.zaklad,sazba_dph:d.sazba,dph:d.dph,celkem:d.celkem,predkontace:d.predkontace,stav:d.stav});
 function renderQ(){
