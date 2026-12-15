@@ -62,7 +62,7 @@ h3{margin-top:4px}
 .recs ol{margin:8px 0 0;padding-left:22px}.recs li{margin-bottom:8px}
 .recs li b{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
 .hi{background:var(--em);color:#fff}.mid{background:var(--pink);color:var(--pink-ink)}
-details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:20px;font-weight:400;line-height:1;color:#a78bfa}details[open]>summary::after{content:"−"}summary:hover{color:#a78bfa}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style id="minimal">
@@ -198,6 +198,7 @@ main.band .note{margin-top:20px}
     <p class="srcl">Zdroj: <b>PostHog</b></p>
     <div class="kpis" id="headK"></div>
     <p class="sum" id="hsum" hidden></p>
+    <details><summary>Data po měsících v tabulce</summary><div class="scroll"><table id="tbl"></table></div></details>
   </section>
 
   <section class="sec" id="placene">
@@ -216,7 +217,7 @@ main.band .note{margin-top:20px}
         <div class="hb" id="roas"></div>
       </div>
     </div>
-    <div class="scroll" style="margin-top:16px"><table id="paidT"></table></div>
+    <details><summary>Detail podle platforem</summary><div class="scroll"><table id="paidT"></table></div></details>
   </section>
 
   <section class="sec" id="navstevnost">
@@ -235,7 +236,7 @@ main.band .note{margin-top:20px}
         <div class="kpis" id="behK" style="margin-bottom:0"></div>
       </div>
     </div>
-    <details open><summary>Nejnavštěvovanější stránky</summary><div class="scroll"><table id="pages"></table></div></details>
+    <details><summary>Nejnavštěvovanější stránky</summary><div class="scroll"><table id="pages"></table></div></details>
   </section>
 
   <section class="sec" id="seo">
@@ -257,7 +258,8 @@ main.band .note{margin-top:20px}
         <div class="scroll"><table id="aiq"></table></div>
       </div>
     </div>
-    <div class="grid2" style="margin-top:20px">
+    <details><summary>Dotazy a příležitosti bez prokliku</summary>
+    <div class="grid2" style="margin-top:8px">
       <div class="card">
         <h3>Nejčastější dotazy</h3>
         <label for="qs" class="small">Hledat dotaz</label>
@@ -270,7 +272,8 @@ main.band .note{margin-top:20px}
         <div class="scroll"><table id="opp"></table></div>
       </div>
     </div>
-    <h3 style="margin-top:24px">Technický stav webu</h3>
+    </details>
+    <h3 style="margin-top:28px">Technický stav webu</h3>
     <div class="kpis" id="techK"></div>
   </section>
 
@@ -291,9 +294,10 @@ main.band .note{margin-top:20px}
 
   <section class="sec" id="konk">
     <h2>Srovnání s konkurencí</h2>
-    <p class="srcl">Zdroj: <b>Ahrefs</b> · AI citace ruční měření 120 dotazů · reklamy z knihovny Meta · LinkedIn ruční export · konkurenti jsou fiktivní</p>
+    <p class="srcl">Zdroj: <b>Ahrefs</b> · AI citace ruční měření 120 dotazů · konkurenti jsou fiktivní</p>
     <div class="comp" id="comp"></div>
-    <div class="grid2" style="margin-top:20px">
+    <details><summary>Odkazy a kde publikovat</summary>
+    <div class="grid2" style="margin-top:8px">
       <div class="card">
         <h3>Odkud mají odkazy konkurenti a my ne</h3>
         <ul class="gap" id="gap"></ul>
@@ -303,6 +307,7 @@ main.band .note{margin-top:20px}
         <ul class="gap" id="todo"></ul>
       </div>
     </div>
+    </details>
   </section>
 
   <section class="sec" id="social">
@@ -322,10 +327,6 @@ main.band .note{margin-top:20px}
     </div>
   </section>
 
-  <details>
-    <summary>Zobrazit data po měsících v tabulce</summary>
-    <div class="scroll"><table id="tbl"></table></div>
-  </details>
   <p class="note">* Všechna čísla, konkurenti, dotazy a příspěvky jsou modelové. V reálném nasazení se data každou noc stahují přes API jednotlivých nástrojů do jedné tabulky. Měsíční zdroje (Ahrefs, audit, rychlost webu) se stahují prvního v měsíci, LinkedIn a citace v AI se nahrávají ručně. Shrnutí a doporučení tady skládají pravidla z dat, v reálném nasazení je píše jazykový model.</p>
 </div>
 </main>
@@ -499,7 +500,7 @@ $('find').innerHTML='<thead><tr><th>Stránka</th><th>Zjištění</th><th>Doporu�
 
 // competitors (fiktivní)
 const CO=['Kvitance','Dokladovna','Účtenka Pro','FakturBot'];
-const CM=[['Domain Rating',[34,46,29,22],nf],['Odhad organické návštěvnosti / měsíc',[9800,14200,6100,3900],nf],['Citace v AI asistentech (ze 120 dotazů)',[37,22,9,14],nf],['Aktivní reklamy v knihovně Meta',[12,31,4,8],nf],['Sledující na LinkedInu',[4820,7350,2100,1650],nf],['Hodnocení na srovnávačích (z 5)',[4.7,4.4,4.1,4.5],v=>d1(v)]];
+const CM=[['Domain Rating',[34,46,29,22],nf],['Odhad organické návštěvnosti / měsíc',[9800,14200,6100,3900],nf],['Citace v AI asistentech (ze 120 dotazů)',[37,22,9,14],nf]];
 $('comp').innerHTML=CM.map(c=>`<div class="card"><h3>${c[0]}</h3><div class="hb">${hb(CO.map((k,i)=>({k,v:c[1][i]})),c[2],r=>r.k==='Kvitance'?'me':'')}</div></div>`).join('');
 $('gap').innerHTML=[['Srovnávač účetních aplikací','DR 44 · mají všichni 3'],['Oborový magazín pro účetní – katalog dodavatelů','DR 52 · Dokladovna, FakturBot'],['Startupový katalog SaaS','DR 41 · Dokladovna'],['Blog o podnikání pro OSVČ – recenze nástrojů','DR 39 · Účtenka Pro'],['Podcast o financích – stránka epizody','DR 35 · Dokladovna']].map(g=>`<li><span>${g[0]}</span><span class="small">${g[1]}</span></li>`).join('');
 $('todo').innerHTML=[['Zapsat se do srovnávače účetních aplikací','katalog'],['Nabídnout magazínu případovou studii kanceláře','PR článek'],['Host v podcastu o financích na téma e-faktury','podcast'],['Recenze na blogu pro OSVČ s ukázkou zdarma','spolupráce']].map(g=>`<li><span>${g[0]}</span><span class="small">${g[1]}</span></li>`).join('');
@@ -517,7 +518,7 @@ function soc(k){
   const s=SO[k];[...$('st').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   $('socsrc').innerHTML=`Zdroj: <b>${k}</b> · ${s.src} · posledních 30 dní, bez placené podpory`;
   $('socK').innerHTML=[kpi('Sledující',nf(s.f),`<em class="up">▲ +${d1(s.g)} %</em>`),kpi('Dosah',nf(s.r)),kpi('Míra interakce',d1(s.er)+' %'),kpi('Příspěvky',s.n)].join('');
-  $('posts').innerHTML=s.p.map(p=>`<div class="post"><span class="small">${p[1]} 2026</span><p><b>${p[0]}</b></p><div class="small"><span>Dosah ${nf(p[2])}</span><span>Reakce ${nf(p[3])}</span></div></div>`).join('');
+  $('posts').innerHTML=s.p.slice(0,3).map(p=>`<div class="post"><span class="small">${p[1]} 2026</span><p><b>${p[0]}</b></p><div class="small"><span>Dosah ${nf(p[2])}</span><span>Reakce ${nf(p[3])}</span></div></div>`).join('');
 }
 $('st').addEventListener('click',e=>{const b=e.target.closest('button');if(b)soc(b.dataset.k)});
 soc('LinkedIn');
