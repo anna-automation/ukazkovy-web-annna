@@ -143,6 +143,7 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 .hero2 h1 span{display:block;font-size:clamp(2.5rem,5.8vw,4.6rem);line-height:1.04}
 .hero2 h1 .pk{margin-top:.25rem;color:var(--em)}
 .htag{margin:1.6rem 0 0;font-size:clamp(1.2rem,1.9vw,1.6rem);font-weight:700;line-height:1.3;letter-spacing:-.02em;color:#fff}
+.hcta{margin-top:1.75rem}.hbtn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 26px;border-radius:999px;background:#fff;color:#07060f;font-weight:700;font-size:1rem;text-decoration:none;transition:background .2s,color .2s}.hbtn:hover{background:#e8005a;color:#fff}
 .hlead{margin-top:.9rem;max-width:30em;text-wrap:pretty;font-size:clamp(1rem,1.45vw,1.3rem);line-height:1.45;color:rgb(255 255 255 / .8)}
 .hero2 .cta{margin-top:2.25rem;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:.6rem;min-height:56px;padding:0 30px;border-radius:999px;background:linear-gradient(135deg,#ff3b7f 0%,#ff0f5f 52%,#e60050 100%);color:#fff;text-decoration:none;font-variant-caps:all-small-caps;font-size:1.25rem;font-weight:700;letter-spacing:.06em;box-shadow:0 10px 34px -10px rgb(255 20 102 / .85),inset 0 1px 0 rgb(255 255 255 / .28);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,filter .35s}
@@ -249,6 +250,7 @@ img.tl{object-fit:contain}
     <h1><span>AI Marketing</span><span class="pk">Department</span></h1>
     <p class="htag">Jeden člověk. Možnosti celého týmu</p>
     <p class="hlead">Ukázka toho, jak s pomocí AI, vlastních nástrojů a automatizací stavím marketing B2B SaaS produktu.</p>
+    <div class="hcta"><a class="hbtn" href="Anna-Jansen-CV.pdf" download="Anna-Jansen-CV.pdf">Stáhnout CV</a></div>
   </div></div>
 </header>
 
@@ -335,166 +337,6 @@ img.tl{object-fit:contain}
     </div>
     <div class="slead up balead"><p class="eyebrow">Výsledek</p><h2>Více času<br>na to, <span>co má smysl</span></h2></div>
   </div>
-</section>
-
-<section id="automatizace" class="lpsec">
-  <div class="lpin">
-    <div class="intg">
-      <div class="slead up"><p class="eyebrow">V čem vytvářím</p><h2>Automatizace</h2></div>
-      <ul class="tiles" id="atiles"></ul>
-    </div>
-  </div>
-</section>
-<section class="band" id="faq-aj">
-  <style>
-  #faq-aj .faqg{display:grid;gap:7%;grid-template-columns:1fr 34%}
-  #faq-aj .faqg>.slead{order:2}
-  #faq-aj details{border-bottom:1px solid #2b2937}
-  #faq-aj summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;font-size:18px;font-weight:600;line-height:1.35;transition:color .2s ease}
-  #faq-aj summary::-webkit-details-marker{display:none}
-  #faq-aj summary::after{content:"+";flex:none;font-size:26px;line-height:1;font-weight:400;color:var(--violet)}
-  #faq-aj details[open] summary::after{content:"−"}
-  #faq-aj summary:hover{color:#ff5993}
-  #faq-aj summary:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
-  #faq-aj details p{color:#c5c2d2;margin:0 6% 20px 0;max-width:none;line-height:1.55}
-  @media(prefers-reduced-motion:no-preference){#faq-aj details[open] p{animation:aj-in .18s ease-out}@keyframes aj-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
-  @media(max-width:850px){#faq-aj .faqg{display:block}#faq-aj summary{font-size:17px}#faq-aj .slead{margin-bottom:32px}}
-  </style>
-  <div class="wrap faqg">
-    <div class="slead up"><p class="eyebrow">FAQ pro Digitoo</p><h2>Co by vás <span>mohlo zajímat</span></h2></div>
-    <div>
-      <details name="aj" open><summary>Máte zkušenosti s účetnictvím?</summary><p>Pracovala jsem jako juniorní účetní v P.U.K. a STRUKTUR servis. Když píšu o automatizaci faktur, zajímá mě hlavně to, co už účetní nebude muset přepisovat a co si ještě bude chtít zkontrolovat.</p></details>
-      <details name="aj"><summary>Máte zkušenosti s marketingem automatizačních nástrojů?</summary><p>Ano. V současnosti zastřešuji marketing Repilotu, online aplikace pro automatizaci správy pronájmů nemovitostí. Věnuji se také obchodu, technické podpoře a testování produktu. Sama vytvářím automatizace, nastavuji AI skilly a kontroluji jejich výstupy. Rozumím tak produktu z pohledu zákazníka i jeho technického fungování.</p></details>
-      <details name="aj"><summary>Dokážete samostatně zastřešit celý marketing?</summary><p>Ano, aktuálně je to moje každodenní práce. Od strategie a plánování přes tvorbu obsahu, grafiku, správu webu, e-mailing a kampaně až po analytiku a reporting.</p><p>Moje současná role ale sahá výrazně dál. Zastřešuji také obchod, technickou podporu, testování aplikace, tvorbu automatizací a podílím se na obchodních rozhodnutích i přípravě zadání pro vývoj ve spolupráci s Product Ownerem.</p></details>
-      <details name="aj"><summary>Jak využíváte Claude v každodenní práci?</summary><p>Claude využívám při tvorbě obsahu, analýze dat, přípravě marketingových strategií, programování i automatizaci procesů. Vytvářím vlastní skilly s pravidly značky, tónem komunikace a konkrétními pracovními postupy. Díky tomu nemusím každý úkol zadávat od začátku a udržuji konzistentní kvalitu výstupů.</p></details>
-      <details name="aj"><summary>Co už jste v B2B marketingu automatizovala?</summary><p>V Silic Media jsem se jako specialistka na B2B marketingovou automatizaci věnovala chatbotům, automatizacím pomocí WordPress pluginů, sběru a kvalifikaci leadů, sjednávání online schůzek pro obchodníky i správě PPC kampaní.</p><p>V Repilotu dnes propojuji marketing, obchod a zákaznickou péči. Vytvářím vlastní AI asistenty a skilly, automatizuji procesy v CRM, vyhledávání a hodnocení leadů, personalizované oslovování e-mailem a přes LinkedIn, zákaznickou podporu i tvorbu návodů. Automatizuji také vyhodnocování úspěšnosti kampaní a analýzu chování potenciálních i stávajících uživatelů.</p><p>Samostatně jsem realizovala automatizace také pro neziskovou organizaci Youth Progress a obchodní oddělení Prague Boats (Prague Tickets s.r.o.).</p></details>
-      <details name="aj"><summary>Jak poznáte, že kampaň funguje?</summary><p>Úspěšnost kampaní vyhodnocuji podle jejich přínosu pro obchodní cíle. Sleduji celou konverzní cestu od návštěvy webu přes registraci a aktivaci uživatele až po přechod na placenou službu. Zohledňuji také náklady na získání zákazníka a návratnost investic. Pokud některá fáze zaostává, analyzuji chování uživatelů, identifikuji příčiny a navrhuji konkrétní opatření.</p></details>
-      <details name="aj"><summary>Co když vám hotové nástroje nestačí nebo si nevíte rady?</summary><p>Pomocí n8n, Make, API a vlastních skriptů propojuji nástroje a vytvářím řešení na míru. S využitím Claude Code a vibecodingu si dokážu připravit vlastní aplikace, interaktivní dashboardy nebo automatizace. Příkladem je i tento web, který jsem vytvořila speciálně pro Digitoo.</p><p>Pravidelně se vzdělávám a sleduji novinky v oblasti AI a automatizací. Zároveň jsem v kontaktu se zkušenými kolegy z oboru, se kterými sdílíme zkušenosti, testujeme nové technologie a konzultujeme konkrétní postupy i složitější technická řešení.</p></details>
-      <details name="aj"><summary>Proč právě Digitoo?</summary><p>Málokdy narazím na pracovní příležitost, ve které se tak přirozeně potkávají tři oblasti mé profesní dráhy – účetnictví, marketing a automatizace.</p><p>Sama jsem začínala jako juniorní účetní, takže dobře rozumím každodenní rutině i problémům, které váš produkt řeší. Dnes se věnuji marketingu B2B SaaS aplikace, která podobně jako Digitoo pomáhá zákazníkům zbavit se administrativní zátěže.</p><p>Na Digitoo mě ale oslovil i váš přístup k samotnému marketingu. Hledáte člověka, který bude pomocí AI a automatizací měnit způsob, jakým marketing funguje. A přesně tímto směrem se dlouhodobě profesně rozvíjím.</p><p>Láká mě představa, že budu pomocí automatizací budovat marketing produktu, který sám automatizuje práci tisícům lidí.</p></details>
-      <details name="aj"><summary>A proč bychom vás měli pozvat na pohovor?</summary><p>Věřím, že díky kombinaci zkušeností z účetnictví, B2B marketingu a automatizací vám mohu nabídnout zajímavý přesah. Tento web jsem připravila speciálně pro vás, abyste si už před případným setkáním mohli udělat představu o tom, jak přemýšlím, pracuji a přistupuji k řešení konkrétních úkolů.</p><p>Ráda vám při osobním setkání ukážu více.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="nastroje" class="lpsec">
-  <div class="lpin">
-    <div class="intg">
-      <div class="slead up"><p class="eyebrow">Co umím</p><h2>Propojit</h2></div>
-      <ul class="tiles" id="tiles"></ul>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="roles">
-  <style>
-  #roles .rhead{text-align:center}
-  #roles .rhead .eyebrow{max-width:none}
-  #roles .rhead .uline{margin-inline:auto}
-  #roles .rintro{max-width:40rem;margin:14px auto 0;color:#c0bfce;font-size:17px;line-height:1.6}
-  #roles .rnav{display:grid;grid-template-columns:repeat(6,1fr);margin:44px auto 0}
-  #roles .rnav button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;text-align:center;color:#b9b8cb;font:inherit;font-size:16px;font-weight:600;padding:9px 0 24px;min-width:0}
-  #roles .rnav button:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:8px}
-  #roles .rnav svg{width:74px;display:block;margin:0 auto 15px;color:#8f90a7;transition:transform .28s,color .28s}
-  #roles .rnav button:is(:hover,[aria-expanded="true"]) svg{transform:translateY(-3px);color:var(--em)}
-  #roles .rnav button[aria-expanded="true"]{color:#fff}
-  #roles .fabric{fill:#191925;transition:fill .25s,stroke .25s}
-  #roles .rnav button[aria-expanded="true"] .fabric{fill:var(--em);stroke:#ff3982}
-  #roles .ls{display:none}
-  #roles .rnav button::after{content:'+';display:inline-block;color:#9491a9;margin-left:8px;font-size:16px}
-  #roles .rnav button[aria-expanded="true"]::after{content:'−';color:var(--em)}
-  #roles .rpanel{position:relative;border-top:1px solid #2b2939}
-  #roles .rpanel::before{content:'';position:absolute;left:var(--pos,50%);transform:translate(-50%,-2px);height:3px;width:11%;background:var(--em);border-radius:4px;transition:left .16s;z-index:2}
-  #roles .rpanel[hidden]{display:none}
-  #roles .mask{overflow:hidden}
-  #roles article{padding:24px 2% 14px;transform-origin:top}
-  #roles h3{margin:0 0 24px;font-size:19px;letter-spacing:-.65px}
-  #roles ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,3),1fr)}
-  #roles li{padding:0 23px;border-left:1px solid #312f40}
-  #roles li:first-child{padding-left:0;border:0}
-  #roles li:last-child{padding-right:0}
-  #roles li p{color:#c0bfce;line-height:1.55;margin:7px 0 0;max-width:none}
-  #roles article a{display:inline-block;color:#ff4889;text-decoration:none;font-weight:700;font-size:15px;margin-top:24px}
-  #roles article a:hover{text-decoration:underline}
-  @media(max-width:720px){
-    #roles h2 em{display:block}
-    #roles .rnav{margin-top:24px}
-    #roles .rnav button{font-size:clamp(10px,2.9vw,14px);padding-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
-    #roles .rnav svg{width:68%;margin-bottom:8px}
-    #roles .rnav button::after{display:block;margin:4px 0 0}
-    #roles .lf{display:none}#roles .ls{display:inline}
-    #roles article{padding:22px 5%}
-    #roles ul{display:block}
-    #roles li{padding:0;border:none;margin-top:17px}
-    #roles li p{font-size:15px;margin-top:3px}
-    #roles h3{font-size:20px;margin:0}
-  }
-  @media(prefers-reduced-motion:reduce){#roles *{transition:none!important}}
-  </style>
-  <div class="wrap">
-    <div class="rhead slead up">
-      <p class="eyebrow">Moje současná práce</p>
-      <h2>Šest židlí, <em>jeden člověk</em></h2>
-      <p class="rintro">V Repilotu zastřešuji marketing s přesahem do dalších pěti oblastí. Díky tomu rozumím celé cestě zákazníka od prvního kontaktu až po každodenní používání produktu.</p>
-    </div>
-    <div class="rnav" role="group" aria-label="Moje role"></div>
-    <div class="rpanel" id="prace" hidden>
-      <div class="mask"><article aria-live="polite"></article></div>
-    </div>
-    <template>
-      <svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M40 36v18 M40 65v15 M14 87l26-9 26 9 M40 78v10 M11 45v9q0 5 7 5h44q7 0 7-5v-9 M7 44h9 M64 44h9"/>
-        <g class="fabric">
-          <path d="M18 16 Q17 5 29 4 Q40 3 51 4 Q63 5 62 16 L60 35 Q59 42 51 42 H29 Q21 42 20 35Z"/>
-          <rect x="17" y="52" width="46" height="12" rx="6"/>
-        </g>
-        <path d="M25 14q0-4 6-4h13" stroke="white" opacity=".32" stroke-width="2"/>
-        <g fill="#080710"><circle cx="14" cy="89" r="3"/><circle cx="40" cy="91" r="3"/><circle cx="66" cy="89" r="3"/></g>
-      </svg>
-    </template>
-  </div>
-  <script>
-  (()=>{
-    const items=[{"n": "Obchod", "c": [["Akvizice a lead generation", "Automatizuji vyhledávání firem, kvalifikaci leadů a přípravu personalizovaného obchodního oslovení."], ["Vlastní CRM", "Vytvářím CRM propojující kontakty, obchodní příležitosti, e-maily, úkoly a zákaznickou podporu."], ["Obchodní nabídky", "Pomocí vlastních AI skillů připravuji individuální nabídky a produktové prezentace podle potřeb zákazníka."]], "u": "leady", "l": "Vyzkoušet oslovení firem"}, {"n": "Zákaznická podpora", "s": "Podpora", "c": [["AI asistenti", "Pracuji na automatizaci zákaznické podpory pomocí AI asistentů, znalostních bází a návrhů odpovědí."], ["Automatizovaná tvorba návodů", "Pomocí Playwrightu automatizuji tvorbu uživatelských návodů pro webovou aplikaci."], ["Vzdělávání zákazníků", "Vytvářím interaktivní videokurzy s automatickým vystavením certifikátu a připsáním bonusového kreditu."]]}, {"n": "Marketing", "c": [["Strategie a obsah", "Zastřešuji marketingovou strategii, komunikaci značky a tvorbu obsahu. Podílela jsem se na kompletním rebrandingu produktu."], ["AI a automatizace", "Vytvářím Claude skilly a AI asistenty pro tvorbu obsahu, e-mailing, monitoring konkurence a automatizaci SEO a GEO."], ["Výkonnost a analytika", "S PPC agenturou vyhodnocuji kampaně. Sleduji náklady na akvizici a cestu uživatele od návštěvy webu po platbu."]], "u": "obsah", "l": "Vyzkoušet tvorbu obsahu"}, {"n": "Produkt a QA", "c": [["Produktová zadání", "Pomáhám Product Ownerovi převádět potřeby zákazníků do konkrétních zadání pro vývojáře."], ["UX a UI", "Navrhuji uživatelská rozhraní, interaktivní prototypy a produktové texty pro jednodušší používání aplikace."], ["Manuální testování", "Testuji nové funkce, ověřuji opravy chyb a připravuji scénáře pro jejich reprodukci."]]}, {"n": "Strategie", "c": [["Business analytika", "Analyzuji chování uživatelů, jejich aktivaci, využívání produktu a přechod na placenou službu."], ["Analýza konkurence", "Sleduji konkurenční produkty, jejich marketingovou komunikaci, funkcionality a tržní příležitosti."], ["Obchodní rozhodování", "Připravuji datové podklady pro rozhodování o dalším směřování a rozvoji produktu."]], "u": "dashboard", "l": "Vyzkoušet marketingový report"}, {"n": "Expanze", "c": [["Průzkum zahraničních trhů", "Analyzuji lokální konkurenci, potřeby zákazníků a potenciál zahraničních trhů pro vstup produktu."], ["Akvizice a partnerství", "Vyhledávám potenciální zákazníky a obchodní partnery a připravuji podklady pro jejich oslovení."], ["Lokalizace a validace", "Mapuji místní legislativní specifika a vyhledávám první testovací uživatele pro ověření produktu na novém trhu."]]}];
-    const root=document.getElementById('roles');
-    const nav=root.querySelector('.rnav'),panel=root.querySelector('.rpanel'),out=root.querySelector('article');
-    let active=-1,seq=0;
-    async function select(i){
-      const s=++seq,old=active;
-      const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:150;
-      active=i===old?-1:i;
-      [...nav.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===active));
-      if(!panel.hidden){
-        await out.animate([{opacity:1},{opacity:0}],{duration:ms*.4,easing:'ease-out'}).finished;
-        if(s!==seq)return;
-      }
-      if(active<0){panel.hidden=true;return}
-      const wasHidden=panel.hidden;panel.hidden=false;
-      panel.style.setProperty('--pos',((i+.5)*100/items.length)+'%');
-      out.innerHTML=html(i);if(wasHidden||!out.style.minHeight)fitH();
-      if(old!==-1||s>1)out.animate([{transform:'translateY(-4px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:ms,easing:'ease-out'});
-    }
-    out.addEventListener('click',e=>{const l=e.target.closest('a[href$=".html"]');if(!l||!window.ajOpenDemo||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();window.ajOpenDemo(l.getAttribute('href'))});
-    const tpl=root.querySelector('template');
-    items.forEach(({n:name,s:short},i)=>{
-      const b=document.createElement('button');
-      b.type='button';b.setAttribute('aria-controls','prace');
-      b.append(tpl.content.cloneNode(true));if(short)b.insertAdjacentHTML('beforeend','<span class="lf">'+name+'</span><span class="ls">'+short+'</span>');else b.append(name);
-      b.onclick=()=>select(i);
-      nav.append(b);
-    });
-    const html=i=>{const{c:cols,u:url,l:label}=items[i];return `<h3>Co teď dělám</h3><ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'')};
-    function fitH(){
-      out.style.minHeight='';
-      if(matchMedia('(max-width:720px)').matches||panel.hidden)return;
-      const m=document.createElement('article');m.setAttribute('aria-hidden','true');
-      m.style.cssText='position:absolute;visibility:hidden;left:0;right:0;top:0';
-      panel.append(m);let h=0;items.forEach((_,i)=>{m.innerHTML=html(i);h=Math.max(h,m.offsetHeight)});m.remove();
-      out.style.minHeight=h+'px';
-    }
-    addEventListener('resize',fitH);if(document.fonts)document.fonts.ready.then(fitH);
-    select(2);
-  })();
-  </script>
 </section>
 
 <section class="band" id="dema">
@@ -662,8 +504,182 @@ img.tl{object-fit:contain}
   </script>
 </section>
 
+<section class="band" id="roles">
+  <style>
+  #roles .rhead{text-align:center}
+  #roles .rhead .eyebrow{max-width:none}
+  #roles .rhead .uline{margin-inline:auto}
+  #roles .rintro{max-width:40rem;margin:14px auto 0;color:#c0bfce;font-size:17px;line-height:1.6}
+  #roles .rnav{display:grid;grid-template-columns:repeat(6,1fr);margin:44px auto 0}
+  #roles .rnav button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;text-align:center;color:#b9b8cb;font:inherit;font-size:16px;font-weight:600;padding:9px 0 24px;min-width:0}
+  #roles .rnav button:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:8px}
+  #roles .rnav svg{width:74px;display:block;margin:0 auto 15px;color:#8f90a7;transition:transform .28s,color .28s}
+  #roles .rnav button:is(:hover,[aria-expanded="true"]) svg{transform:translateY(-3px);color:var(--em)}
+  #roles .rnav button[aria-expanded="true"]{color:#fff}
+  #roles .fabric{fill:#191925;transition:fill .25s,stroke .25s}
+  #roles .rnav button[aria-expanded="true"] .fabric{fill:var(--em);stroke:#ff3982}
+  #roles .ls{display:none}
+  #roles .rnav button::after{content:'+';display:inline-block;color:#9491a9;margin-left:8px;font-size:16px}
+  #roles .rnav button[aria-expanded="true"]::after{content:'−';color:var(--em)}
+  #roles .rpanel{position:relative;border-top:1px solid #2b2939}
+  #roles .rpanel::before{content:'';position:absolute;left:var(--pos,50%);transform:translate(-50%,-2px);height:3px;width:11%;background:var(--em);border-radius:4px;transition:left .16s;z-index:2}
+  #roles .rpanel[hidden]{display:none}
+  #roles .mask{overflow:hidden}
+  #roles article{padding:24px 2% 14px;transform-origin:top}
+  #roles h3{margin:0 0 24px;font-size:19px;letter-spacing:-.65px}
+  #roles ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--n,3),1fr)}
+  #roles li{padding:0 23px;border-left:1px solid #312f40}
+  #roles li:first-child{padding-left:0;border:0}
+  #roles li:last-child{padding-right:0}
+  #roles li p{color:#c0bfce;line-height:1.55;margin:7px 0 0;max-width:none}
+  #roles article a{display:inline-block;color:#ff4889;text-decoration:none;font-weight:700;font-size:15px;margin-top:24px}
+  #roles article a:hover{text-decoration:underline}
+  @media(max-width:720px){
+    #roles h2 em{display:block}
+    #roles .rnav{margin-top:24px}
+    #roles .rnav button{font-size:clamp(10px,2.9vw,14px);padding-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+    #roles .rnav svg{width:68%;margin-bottom:8px}
+    #roles .rnav button::after{display:block;margin:4px 0 0}
+    #roles .lf{display:none}#roles .ls{display:inline}
+    #roles article{padding:22px 5%}
+    #roles ul{display:block}
+    #roles li{padding:0;border:none;margin-top:17px}
+    #roles li p{font-size:15px;margin-top:3px}
+    #roles h3{font-size:20px;margin:0}
+  }
+  @media(prefers-reduced-motion:reduce){#roles *{transition:none!important}}
+  </style>
+  <div class="wrap">
+    <div class="rhead slead up">
+      <p class="eyebrow">Moje současná práce</p>
+      <h2>Šest židlí, <em>jeden člověk</em></h2>
+      <p class="rintro">V Repilotu zastřešuji marketing s přesahem do dalších pěti oblastí. Díky tomu rozumím celé cestě zákazníka od prvního kontaktu až po každodenní používání produktu.</p>
+    </div>
+    <div class="rnav" role="group" aria-label="Moje role"></div>
+    <div class="rpanel" id="prace" hidden>
+      <div class="mask"><article aria-live="polite"></article></div>
+    </div>
+    <template>
+      <svg viewBox="0 0 80 96" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M40 36v18 M40 65v15 M14 87l26-9 26 9 M40 78v10 M11 45v9q0 5 7 5h44q7 0 7-5v-9 M7 44h9 M64 44h9"/>
+        <g class="fabric">
+          <path d="M18 16 Q17 5 29 4 Q40 3 51 4 Q63 5 62 16 L60 35 Q59 42 51 42 H29 Q21 42 20 35Z"/>
+          <rect x="17" y="52" width="46" height="12" rx="6"/>
+        </g>
+        <path d="M25 14q0-4 6-4h13" stroke="white" opacity=".32" stroke-width="2"/>
+        <g fill="#080710"><circle cx="14" cy="89" r="3"/><circle cx="40" cy="91" r="3"/><circle cx="66" cy="89" r="3"/></g>
+      </svg>
+    </template>
+  </div>
+  <script>
+  (()=>{
+    const items=[{"n": "Obchod", "c": [["Akvizice a lead generation", "Automatizuji vyhledávání firem, kvalifikaci leadů a přípravu personalizovaného obchodního oslovení."], ["Vlastní CRM", "Vytvářím CRM propojující kontakty, obchodní příležitosti, e-maily, úkoly a zákaznickou podporu."], ["Obchodní nabídky", "Pomocí vlastních AI skillů připravuji individuální nabídky a produktové prezentace podle potřeb zákazníka."]], "u": "leady", "l": "Vyzkoušet oslovení firem"}, {"n": "Zákaznická podpora", "s": "Podpora", "c": [["AI asistenti", "Pracuji na automatizaci zákaznické podpory pomocí AI asistentů, znalostních bází a návrhů odpovědí."], ["Automatizovaná tvorba návodů", "Pomocí Playwrightu automatizuji tvorbu uživatelských návodů pro webovou aplikaci."], ["Vzdělávání zákazníků", "Vytvářím interaktivní videokurzy s automatickým vystavením certifikátu a připsáním bonusového kreditu."]]}, {"n": "Marketing", "c": [["Strategie a obsah", "Zastřešuji marketingovou strategii, komunikaci značky a tvorbu obsahu. Podílela jsem se na kompletním rebrandingu produktu."], ["AI a automatizace", "Vytvářím Claude skilly a AI asistenty pro tvorbu obsahu, e-mailing, monitoring konkurence a automatizaci SEO a GEO."], ["Výkonnost a analytika", "S PPC agenturou vyhodnocuji kampaně. Sleduji náklady na akvizici a cestu uživatele od návštěvy webu po platbu."]], "u": "obsah", "l": "Vyzkoušet tvorbu obsahu"}, {"n": "Produkt a QA", "c": [["Produktová zadání", "Pomáhám Product Ownerovi převádět potřeby zákazníků do konkrétních zadání pro vývojáře."], ["UX a UI", "Navrhuji uživatelská rozhraní, interaktivní prototypy a produktové texty pro jednodušší používání aplikace."], ["Manuální testování", "Testuji nové funkce, ověřuji opravy chyb a připravuji scénáře pro jejich reprodukci."]]}, {"n": "Strategie", "c": [["Business analytika", "Analyzuji chování uživatelů, jejich aktivaci, využívání produktu a přechod na placenou službu."], ["Analýza konkurence", "Sleduji konkurenční produkty, jejich marketingovou komunikaci, funkcionality a tržní příležitosti."], ["Obchodní rozhodování", "Připravuji datové podklady pro rozhodování o dalším směřování a rozvoji produktu."]], "u": "dashboard", "l": "Vyzkoušet marketingový report"}, {"n": "Expanze", "c": [["Průzkum zahraničních trhů", "Analyzuji lokální konkurenci, potřeby zákazníků a potenciál zahraničních trhů pro vstup produktu."], ["Akvizice a partnerství", "Vyhledávám potenciální zákazníky a obchodní partnery a připravuji podklady pro jejich oslovení."], ["Lokalizace a validace", "Mapuji místní legislativní specifika a vyhledávám první testovací uživatele pro ověření produktu na novém trhu."]]}];
+    const root=document.getElementById('roles');
+    const nav=root.querySelector('.rnav'),panel=root.querySelector('.rpanel'),out=root.querySelector('article');
+    let active=-1,seq=0;
+    async function select(i){
+      const s=++seq,old=active;
+      const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:150;
+      active=i===old?-1:i;
+      [...nav.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===active));
+      if(!panel.hidden){
+        await out.animate([{opacity:1},{opacity:0}],{duration:ms*.4,easing:'ease-out'}).finished;
+        if(s!==seq)return;
+      }
+      if(active<0){panel.hidden=true;return}
+      const wasHidden=panel.hidden;panel.hidden=false;
+      panel.style.setProperty('--pos',((i+.5)*100/items.length)+'%');
+      out.innerHTML=html(i);if(wasHidden||!out.style.minHeight)fitH();
+      if(old!==-1||s>1)out.animate([{transform:'translateY(-4px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:ms,easing:'ease-out'});
+    }
+    out.addEventListener('click',e=>{const l=e.target.closest('a[href$=".html"]');if(!l||!window.ajOpenDemo||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();window.ajOpenDemo(l.getAttribute('href'))});
+    const tpl=root.querySelector('template');
+    items.forEach(({n:name,s:short},i)=>{
+      const b=document.createElement('button');
+      b.type='button';b.setAttribute('aria-controls','prace');
+      b.append(tpl.content.cloneNode(true));if(short)b.insertAdjacentHTML('beforeend','<span class="lf">'+name+'</span><span class="ls">'+short+'</span>');else b.append(name);
+      b.onclick=()=>select(i);
+      nav.append(b);
+    });
+    const html=i=>{const{c:cols,u:url,l:label}=items[i];return `<h3>Co teď dělám</h3><ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'')};
+    function fitH(){
+      out.style.minHeight='';
+      if(matchMedia('(max-width:720px)').matches||panel.hidden)return;
+      const m=document.createElement('article');m.setAttribute('aria-hidden','true');
+      m.style.cssText='position:absolute;visibility:hidden;left:0;right:0;top:0';
+      panel.append(m);let h=0;items.forEach((_,i)=>{m.innerHTML=html(i);h=Math.max(h,m.offsetHeight)});m.remove();
+      out.style.minHeight=h+'px';
+    }
+    addEventListener('resize',fitH);if(document.fonts)document.fonts.ready.then(fitH);
+    select(2);
+  })();
+  </script>
+</section>
 
+<section id="automatizace" class="lpsec">
+  <div class="lpin">
+    <div class="intg">
+      <div class="slead up"><p class="eyebrow">V čem vytvářím</p><h2>Automatizace</h2></div>
+      <ul class="tiles" id="atiles"></ul>
+    </div>
+  </div>
+</section>
 
+<section id="nastroje" class="lpsec">
+  <div class="lpin">
+    <div class="intg">
+      <div class="slead up"><p class="eyebrow">Co umím</p><h2>Propojit</h2></div>
+      <ul class="tiles" id="tiles"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq-aj">
+  <style>
+  #faq-aj .faqg{display:grid;gap:7%;grid-template-columns:1fr 34%}
+  #faq-aj .faqg>.slead{order:2}
+  #faq-aj details{border-bottom:1px solid #2b2937}
+  #faq-aj summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;font-size:18px;font-weight:600;line-height:1.35;transition:color .2s ease}
+  #faq-aj summary::-webkit-details-marker{display:none}
+  #faq-aj summary::after{content:"+";flex:none;font-size:26px;line-height:1;font-weight:400;color:var(--violet)}
+  #faq-aj details[open] summary::after{content:"−"}
+  #faq-aj summary:hover{color:#ff5993}
+  #faq-aj summary:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}
+  #faq-aj details p{color:#c5c2d2;margin:0 6% 20px 0;max-width:none;line-height:1.55}
+  @media(prefers-reduced-motion:no-preference){#faq-aj details[open] p{animation:aj-in .18s ease-out}@keyframes aj-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+  @media(max-width:850px){#faq-aj .faqg{display:block}#faq-aj summary{font-size:17px}#faq-aj .slead{margin-bottom:32px}}
+  </style>
+  <div class="wrap faqg">
+    <div class="slead up"><p class="eyebrow">FAQ pro Digitoo</p><h2>Co by vás <span>mohlo zajímat</span></h2></div>
+    <div>
+      <details name="aj" open><summary>Máte zkušenosti s účetnictvím?</summary><p>Pracovala jsem jako juniorní účetní v P.U.K. a STRUKTUR servis. Když píšu o automatizaci faktur, zajímá mě hlavně to, co už účetní nebude muset přepisovat a co si ještě bude chtít zkontrolovat.</p></details>
+      <details name="aj"><summary>Máte zkušenosti s marketingem automatizačních nástrojů?</summary><p>Ano. V současnosti zastřešuji marketing Repilotu, online aplikace pro automatizaci správy pronájmů nemovitostí. Věnuji se také obchodu, technické podpoře a testování produktu. Sama vytvářím automatizace, nastavuji AI skilly a kontroluji jejich výstupy. Rozumím tak produktu z pohledu zákazníka i jeho technického fungování.</p></details>
+      <details name="aj"><summary>Dokážete samostatně zastřešit celý marketing?</summary><p>Ano, aktuálně je to moje každodenní práce. Od strategie a plánování přes tvorbu obsahu, grafiku, správu webu, e-mailing a kampaně až po analytiku a reporting.</p><p>Moje současná role ale sahá výrazně dál. Zastřešuji také obchod, technickou podporu, testování aplikace, tvorbu automatizací a podílím se na obchodních rozhodnutích i přípravě zadání pro vývoj ve spolupráci s Product Ownerem.</p></details>
+      <details name="aj"><summary>Jak využíváte Claude v každodenní práci?</summary><p>Claude využívám při tvorbě obsahu, analýze dat, přípravě marketingových strategií, programování i automatizaci procesů. Vytvářím vlastní skilly s pravidly značky, tónem komunikace a konkrétními pracovními postupy. Díky tomu nemusím každý úkol zadávat od začátku a udržuji konzistentní kvalitu výstupů.</p></details>
+      <details name="aj"><summary>Co už jste v B2B marketingu automatizovala?</summary><p>V Silic Media jsem se jako specialistka na B2B marketingovou automatizaci věnovala chatbotům, automatizacím pomocí WordPress pluginů, sběru a kvalifikaci leadů, sjednávání online schůzek pro obchodníky i správě PPC kampaní.</p><p>V Repilotu dnes propojuji marketing, obchod a zákaznickou péči. Vytvářím vlastní AI asistenty a skilly, automatizuji procesy v CRM, vyhledávání a hodnocení leadů, personalizované oslovování e-mailem a přes LinkedIn, zákaznickou podporu i tvorbu návodů. Automatizuji také vyhodnocování úspěšnosti kampaní a analýzu chování potenciálních i stávajících uživatelů.</p><p>Samostatně jsem realizovala automatizace také pro neziskovou organizaci Youth Progress a obchodní oddělení Prague Boats (Prague Tickets s.r.o.).</p></details>
+      <details name="aj"><summary>Jak poznáte, že kampaň funguje?</summary><p>Úspěšnost kampaní vyhodnocuji podle jejich přínosu pro obchodní cíle. Sleduji celou konverzní cestu od návštěvy webu přes registraci a aktivaci uživatele až po přechod na placenou službu. Zohledňuji také náklady na získání zákazníka a návratnost investic. Pokud některá fáze zaostává, analyzuji chování uživatelů, identifikuji příčiny a navrhuji konkrétní opatření.</p></details>
+      <details name="aj"><summary>Co když vám hotové nástroje nestačí nebo si nevíte rady?</summary><p>Pomocí n8n, Make, API a vlastních skriptů propojuji nástroje a vytvářím řešení na míru. S využitím Claude Code a vibecodingu si dokážu připravit vlastní aplikace, interaktivní dashboardy nebo automatizace. Příkladem je i tento web, který jsem vytvořila speciálně pro Digitoo.</p><p>Pravidelně se vzdělávám a sleduji novinky v oblasti AI a automatizací. Zároveň jsem v kontaktu se zkušenými kolegy z oboru, se kterými sdílíme zkušenosti, testujeme nové technologie a konzultujeme konkrétní postupy i složitější technická řešení.</p></details>
+      <details name="aj"><summary>Proč právě Digitoo?</summary><p>Málokdy narazím na pracovní příležitost, ve které se tak přirozeně potkávají tři oblasti mé profesní dráhy – účetnictví, marketing a automatizace.</p><p>Sama jsem začínala jako juniorní účetní, takže dobře rozumím každodenní rutině i problémům, které váš produkt řeší. Dnes se věnuji marketingu B2B SaaS aplikace, která podobně jako Digitoo pomáhá zákazníkům zbavit se administrativní zátěže.</p><p>Na Digitoo mě ale oslovil i váš přístup k samotnému marketingu. Hledáte člověka, který bude pomocí AI a automatizací měnit způsob, jakým marketing funguje. A přesně tímto směrem se dlouhodobě profesně rozvíjím.</p><p>Láká mě představa, že budu pomocí automatizací budovat marketing produktu, který sám automatizuje práci tisícům lidí.</p></details>
+      <details name="aj"><summary>A proč bychom vás měli pozvat na pohovor?</summary><p>Věřím, že díky kombinaci zkušeností z účetnictví, B2B marketingu a automatizací vám mohu nabídnout zajímavý přesah. Tento web jsem připravila speciálně pro vás, abyste si už před případným setkáním mohli udělat představu o tom, jak přemýšlím, pracuji a přistupuji k řešení konkrétních úkolů.</p><p>Ráda vám při osobním setkání ukážu více.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cv">
+  <style>
+  #cv .cvrow{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+  #cv .cvrow p.lead{margin:14px 0 0;color:var(--soft);max-width:34rem}
+  #cv .cvbtn{display:flex;gap:12px;flex-wrap:wrap}
+  #cv .cvbtn a{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid #3a3850;color:#fff;font-size:1rem;font-weight:700;text-decoration:none;transition:border-color .2s,background .2s,color .2s}
+  #cv .cvbtn a.dl{background:#fff;color:#07060f;border-color:#fff}
+  #cv .cvbtn a:hover{border-color:var(--violet)}
+  #cv .cvbtn a.dl:hover{background:#e8005a;border-color:#e8005a;color:#fff}
+  </style>
+  <div class="wrap cvrow">
+    <div class="slead up"><p class="eyebrow">Další krok</p><h2>Životopis <span>ke stažení</span></h2><p class="lead">Kompletní přehled zkušeností a motivační dopis v jednom PDF.</p></div>
+    <div class="cvbtn"><a href="Anna-Jansen-CV.pdf" target="_blank" rel="noopener">Otevřít CV</a><a class="dl" href="Anna-Jansen-CV.pdf" download="Anna-Jansen-CV.pdf">Stáhnout CV (PDF)</a></div>
+  </div>
+</section>
 
 <section class="band" id="duvernost">
   <div class="wrap note">
@@ -691,7 +707,6 @@ img.tl{object-fit:contain}
     <h2 class="contact-label">Kontakt</h2>
     <div class="contact-name">Anna Jansen</div>
     <div class="contact-links"><a href="mailto:anicka.jansen@gmail.com">anicka.jansen@gmail.com</a><a href="tel:+420723506896">723 506 896</a></div>
-    <div class="contact-cv"><a href="Anna-Jansen-CV.pdf" target="_blank" rel="noopener">Otevřít CV</a><a href="Anna-Jansen-CV.pdf" download="Anna-Jansen-CV.pdf">Stáhnout CV (PDF)</a></div>
   </div>
 </footer>
 
