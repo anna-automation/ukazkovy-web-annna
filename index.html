@@ -161,6 +161,12 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 .slead+.lead{margin-top:24px}
 .slead h2 :is(span,em){color:#ff1466;font-style:normal}
 .slead.up h2{text-transform:uppercase}
+@media(max-width:639px){
+.slead{text-align:center}.slead .eyebrow,.slead h2,.slead .lead{margin-inline:auto}
+#vyber4 aside{text-align:center}#vyber4 aside output strong{margin-inline:auto}#vyber4 .roi div{text-align:left}#vyber4 aside summary{text-align:center}#vyber4 aside .vstupy{text-align:left}
+#stack h3,#stack #moreBtn{text-align:center}#stack #moreBtn{display:block;margin-inline:auto}
+#cv .cvrow{justify-content:center;text-align:center}#cv .cvbtn{justify-content:center}
+}
 .uline{display:block;margin-top:20px;height:4px;width:4.5rem;border-radius:999px;background:linear-gradient(90deg,#ff1466,#7c3aed);box-shadow:0 0 18px -2px rgb(124 58 237 / .7)}
 .intg{display:grid;gap:40px;align-items:center}
 @media(min-width:1024px){.intg{grid-template-columns:20rem 1fr;gap:56px}}
@@ -412,7 +418,7 @@ img.tl{object-fit:contain}
   <div class="wrap">
     <div id="vyber4">
       <div>
-        <div class="slead up"><p class="eyebrow">Vyzkoušejte si demo</p><h2>Kolik času vám může <em>AI ušetřit?</em></h2></div>
+        <div class="slead up"><p class="eyebrow">Vyzkoušejte si demo</p><h2>Kolik času vám může <em>AI ušetřit</em></h2></div>
         <label class="rate" for="hodina">Hodnota hodiny práce <b id="sazba"></b></label>
         <input id="hodina" type="range" min="200" max="2000" step="50" value="600">
         <div class="ulohy"></div>
