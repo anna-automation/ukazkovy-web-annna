@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
+<script>try{history.scrollRestoration="manual"}catch(e){}if(location.hash)history.replaceState(null,"",location.pathname+location.search);addEventListener("pageshow",()=>scrollTo({top:0,left:0,behavior:"instant"}))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Marketing Department</title>
 <meta name="robots" content="noindex, nofollow">
@@ -92,14 +93,6 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-inlin
 .meter i{display:block;height:100%;background:var(--em)}
 
 
-/* note */
-.note{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-@media(max-width:860px){.note{grid-template-columns:minmax(0,1fr)}}
-blockquote{margin:0;background:var(--card);border-left:2px solid var(--vio);border-radius:16px;padding:24px;font-size:17px}
-.lock{display:grid;gap:10px}
-.lock div{display:flex;gap:12px;align-items:flex-start}
-.lock .y,.lock .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
-.lock .y{background:var(--ok);color:#07060f}.lock .n{background:var(--pink);color:var(--pink-ink);border:1px solid var(--line2)}
 
 
 
@@ -700,27 +693,6 @@ img.tl{object-fit:contain}
     <div class="cvbtn"><a href="Anna-Jansen-CV.pdf" target="_blank" rel="noopener">Otevřít CV</a><a class="dl" href="Anna-Jansen-CV.pdf" download="Anna-Jansen-CV.pdf">Stáhnout CV (PDF)</a></div>
   </div>
 </section>
-
-<section class="band" id="duvernost">
-  <div class="wrap note">
-    <div>
-      <div class="slead up"><h2>Portfolio a důvěrnost klientských projektů</h2></div>
-      <blockquote>Většina mých automatizací je majetkem klientů. Proto jsem pro portfolio připravila fiktivní firmu a modelová data. Skutečný postup ráda ukážu osobně.</blockquote>
-      <p class="small" style="margin:14px 0 0">U firmy, která zpracovává účetní doklady, je práce s důvěrnými informacemi samozřejmost — i to tady ukazuji.</p>
-    </div>
-    <div class="lock">
-      <h3>Co ukazuji</h3>
-      <div><span class="y">✓</span>Vlastní demo projekty na fiktivní značce</div>
-      <div><span class="y">✓</span>Veřejné výstupy a můj skutečný podíl na nich</div>
-      <div><span class="y">✓</span>Účel, vstup, průběh a výstup skillů</div>
-      <h3 style="margin-top:14px">Co nezveřejňuji</h3>
-      <div><span class="n">×</span>Interní automatizace a zdrojové kódy</div>
-      <div><span class="n">×</span>Klientské databáze a neveřejné statistiky</div>
-      <div><span class="n">×</span>Originální skilly a interní prompty</div>
-    </div>
-  </div>
-</section>
-
 
 <footer class="band" id="kontakt">
   <div class="wrap kontakt">
