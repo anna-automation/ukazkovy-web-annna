@@ -18,11 +18,11 @@ Demonstrační portfolio postavené na fiktivní účetní platformě. Stránka 
 
 | Demo | Co umí |
 |---|---|
-| [Vytěžení faktury](faktury.html) | vytěžení údajů z textu faktury, kontrola IČO (kontrolní součet), DIČ, DPH, splatnosti a duplicity VS, návrh předkontace, export do CSV/JSON |
+| [Zpracování faktur](faktury.html) | vytěžení údajů z textu faktury, kontrola IČO (kontrolní součet), DIČ, DPH, splatnosti a duplicity VS, návrh předkontace, export do CSV/JSON |
 | [Třídění dokladů](doklady.html) | třídění e-mailů s doklady: typ dokladu, klient, složka, priorita a další krok; vlastní e-mail k vyzkoušení |
-| [Od leadu po e-mail](leady.html) | skórování účetních kanceláří podle signálů s nastavitelnými vahami, analýza potřeby, personalizovaný e-mail |
-| [Content Studio](obsah.html) | jeden rozhovor → článek, newsletter, LinkedIn, scénář reels; brand voice ve 3 tónech; živá kontrola textu podle pravidel značky |
-| [Dashboard](dashboard.html) | placená reklama (Meta, Google Ads, Sklik, ChatGPT Ads), návštěvnost a trychtýř (PostHog), SEO a GEO (Search Console, citace v AI), heatmapy (Clarity), srovnání s konkurencí, organické sociální sítě, doporučení podle dopadu |
+| [Oslovení firem](leady.html) | skórování účetních kanceláří podle signálů s nastavitelnými vahami, analýza potřeby, personalizovaný e-mail |
+| [Tvorba obsahu](obsah.html) | jeden rozhovor → článek, newsletter, LinkedIn, scénář reels; brand voice ve 3 tónech; živá kontrola textu podle pravidel značky |
+| [Marketingový report](dashboard.html) | placená reklama (Meta, Google Ads, Sklik, ChatGPT Ads), návštěvnost a trychtýř (PostHog), SEO a GEO (Search Console, citace v AI), heatmapy (Clarity), srovnání s konkurencí, organické sociální sítě, doporučení podle dopadu |
 
 Všechna dema běží v prohlížeči bez serveru a nic neodesílají.
 
