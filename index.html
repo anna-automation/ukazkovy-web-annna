@@ -537,14 +537,15 @@ img.tl{object-fit:contain}
   #roles .rlink a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--violet);padding-bottom:1px}
   #roles .rlink a:hover{color:var(--violet)}
   #roles .rintro{max-width:40rem;margin:14px auto 0;color:#c0bfce;font-size:17px;line-height:1.6}
-  #roles .rhint{display:flex;flex-direction:column;align-items:center;gap:6px;margin:40px auto 0;max-width:none;text-align:center;line-height:1.3}
-  #roles .rhint strong{font-size:19px;color:#fff;letter-spacing:-.3px}
-  #roles .rhint span{font-size:15px;color:#b9b8cb}
-  #roles .rhint svg{width:22px;height:22px;color:var(--violet);margin-top:4px;animation:rh-bob 1.6s ease-in-out infinite}
-  #roles.picked .rhint svg{animation:none;opacity:.5}
-  @keyframes rh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  #roles .rhint{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px auto 0;max-width:none;text-align:center;line-height:1.3}
+  #roles .rhint svg{width:22px;height:22px;color:var(--violet);animation:rh-bob 1.6s ease-in-out infinite}
+  #roles .rhint .rpill{display:inline-flex;align-items:baseline;flex-wrap:wrap;justify-content:center;gap:4px 10px;padding:10px 22px;border-radius:999px;border:1px solid rgb(167 139 250 / .5);background:rgb(167 139 250 / .12);box-shadow:0 0 24px -8px rgb(167 139 250 / .6)}
+  #roles .rhint strong{font-size:17px;color:#c4b5fd;letter-spacing:-.3px}
+  #roles .rhint span{font-size:15px;color:#dcdaea}
+  #roles.open .rhint{display:none}
+  @keyframes rh-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   @media(prefers-reduced-motion:reduce){#roles .rhint svg{animation:none}}
-  #roles .rnav{display:grid;grid-template-columns:repeat(6,1fr);margin:18px auto 0}
+  #roles .rnav{display:grid;grid-template-columns:repeat(6,1fr);margin:44px auto 0}
   #roles .rnav button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;text-align:center;color:#b9b8cb;font:inherit;font-size:16px;font-weight:600;padding:9px 0 24px;min-width:0}
   #roles .rnav button:focus-visible{outline:2px solid var(--em);outline-offset:2px;border-radius:8px}
   #roles .rnav svg{width:74px;display:block;margin:0 auto 15px;color:#8f90a7;transition:transform .28s,color .28s}
@@ -590,8 +591,8 @@ img.tl{object-fit:contain}
       <h2>Šest židlí, <em>jeden člověk</em></h2>
       <p class="rintro">V Repilotu zastřešuji marketing s přesahem do dalších pěti oblastí. Díky tomu rozumím celé cestě zákazníka od prvního kontaktu až po každodenní používání produktu.</p>
     </div>
-    <p class="rhint"><strong>Co teď dělám</strong><span>Vyberte si křeslo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></p>
     <div class="rnav" role="group" aria-label="Moje role"></div>
+    <p class="rhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg><span class="rpill"><strong>Co teď dělám</strong><span>Vyberte si křeslo</span></span></p>
     <div class="rpanel" id="prace" hidden>
       <div class="mask"><article aria-live="polite"></article></div>
     </div>
@@ -618,6 +619,7 @@ img.tl{object-fit:contain}
       const s=++seq,old=active;
       const ms=matchMedia('(prefers-reduced-motion: reduce)').matches?0:150;
       active=i===old?-1:i;
+      root.classList.toggle('open',active>=0);
       [...nav.children].forEach((b,k)=>b.setAttribute('aria-expanded',k===active));
       if(!panel.hidden){
         await out.animate([{opacity:1},{opacity:0}],{duration:ms*.4,easing:'ease-out'}).finished;
@@ -635,7 +637,7 @@ img.tl{object-fit:contain}
       const b=document.createElement('button');
       b.type='button';b.setAttribute('aria-controls','prace');
       b.append(tpl.content.cloneNode(true));if(short)b.insertAdjacentHTML('beforeend','<span class="lf">'+name+'</span><span class="ls">'+short+'</span>');else b.append(name);
-      b.onclick=()=>{root.classList.add('picked');select(i)};
+      b.onclick=()=>select(i);
       nav.append(b);
     });
     const html=i=>{const{c:cols,u:url,l:label}=items[i];return `<ul style="--n:${cols.length}">${cols.map(([h,t])=>`<li><strong>${h}</strong><p>${t}</p></li>`).join('')}</ul>`+(url?`<a href="${url}.html">${label} →</a>`:'')};
