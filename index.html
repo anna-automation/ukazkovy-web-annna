@@ -33,7 +33,7 @@ h1,h2,h3{line-height:1.06;margin:0 0 .4em;font-weight:600;letter-spacing:-.03em;
 h1{font-size:clamp(36px,5.2vw,60px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:21px;line-height:1.2}
 p{margin:0 0 1em;max-width:66ch}
 a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:0}
+.band{padding-block:clamp(40px,5vw,64px);padding-inline:0}
 .band>.wrap{max-width:1312px;margin-inline:auto;padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
@@ -149,7 +149,8 @@ footer .sig{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(-
 #ai~footer.band{border-top:0}
 #ai~:is(section.lpsec,section.band,footer.band)::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1312px,100%);height:1px;padding-inline:max(5vw,16px);box-sizing:border-box;background:linear-gradient(90deg,transparent,#2a2838 12%,#2a2838 88%,transparent) content-box;pointer-events:none}
 .lpsec h2{font-weight:800;letter-spacing:-.035em;line-height:1.02}
-.lpin{max-width:1312px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lpin{max-width:1312px;margin:0 auto;padding:clamp(40px,5vw,64px) max(5vw,16px)}
+.lpin.ba{padding-top:calc(clamp(40px,5vw,64px) + 16px)}
 .divider{height:1px;margin-bottom:48px;background:linear-gradient(90deg,transparent,rgb(255 255 255 / .12) 18%,rgb(255 255 255 / .12) 82%,transparent)}
 .eyebrow{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#ff1466}
 .slead h2{margin:12px 0 0;font-size:clamp(1.75rem,4.2vw,2.5rem);font-weight:800;letter-spacing:-.035em;line-height:1.02}
@@ -645,7 +646,7 @@ img.tl{object-fit:contain}
     <div>
       <div class="slead up"><p class="eyebrow">Ochrana dat</p><h2>Portfolio a důvěrnost klientských projektů</h2><span class="uline" aria-hidden="true"></span></div>
       <blockquote>Většina mých automatizací je majetkem klientů. Proto jsem pro portfolio připravila fiktivní firmu a modelová data. Skutečný postup ráda ukážu osobně.</blockquote>
-      <p class="small" style="margin-top:14px">U firmy, která zpracovává účetní doklady, je práce s důvěrnými informacemi samozřejmost — i to tady ukazuji.</p>
+      <p class="small" style="margin:14px 0 0">U firmy, která zpracovává účetní doklady, je práce s důvěrnými informacemi samozřejmost — i to tady ukazuji.</p>
     </div>
     <div class="lock">
       <h3>Co ukazuji</h3>
