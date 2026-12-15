@@ -52,6 +52,9 @@ nav .wrap{display:flex;align-items:center;gap:24px;min-height:64px;padding-inlin
 .links{display:flex;gap:24px;margin-left:auto;overflow-x:auto;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .links a{text-decoration:none;white-space:nowrap;padding:10px 0;color:var(--soft)}
 .links a:hover{color:var(--ink)}
+.links a{flex:none}.nav-s{display:none}
+@media(max-width:600px){nav .wrap,nav .in{gap:12px}.logo{font-size:17px}.links{gap:14px;font-size:12px;letter-spacing:.04em;overflow:visible}.links .nav-home{display:none}.nav-l{display:none}.nav-s{display:inline}}
+@media(max-width:360px){.logo{font-size:15px}.links{gap:10px;font-size:11px}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -220,8 +223,8 @@ img.tl{object-fit:contain}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Ukázkový web – úvod">Ukázkový <b>web</b></a>
     <div class="links">
-      <a href="#top">Domů</a>
-      <a href="#dema">Vyzkoušet demo</a>
+      <a class="nav-home" href="#top">Domů</a>
+      <a href="#dema"><span class="nav-l">Vyzkoušet demo</span><span class="nav-s">Dema</span></a>
       <a href="cv.pdf">CV</a>
       <a href="#kontakt">Kontakt</a>
     </div>
@@ -481,9 +484,13 @@ img.tl{object-fit:contain}
   #vyber4 .slead{margin-bottom:28px}
   #vyber4 .rate{display:flex;justify-content:space-between;align-items:baseline;gap:14px;color:var(--soft)}
   #vyber4 #sazba{color:var(--em-d);font-size:20px}
-  #vyber4 #hodina{display:block;width:100%;margin:12px 0 24px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--em) var(--fill,30%),#343043 var(--fill,30%));border-radius:8px;height:5px;cursor:pointer}
-  #vyber4 #hodina::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;background:#fff;width:16px;height:16px;border-radius:50%;box-shadow:0 0 0 4px var(--em);cursor:pointer}
-  #vyber4 #hodina::-moz-range-thumb{background:#fff;width:16px;height:16px;border:none;border-radius:50%;box-shadow:0 0 0 4px var(--em);cursor:pointer}
+  #vyber4 #hodina{--th:18px;display:block;width:100%;height:28px;margin:4px 0 16px;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
+  #vyber4 #hodina::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--em) var(--fill,30%),#343043 var(--fill,30%))}
+  #vyber4 #hodina::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;margin-top:-6px;background:#fff;width:var(--th);height:var(--th);border-radius:50%;box-shadow:0 0 0 4px var(--em);cursor:grab}
+  #vyber4 #hodina:active::-webkit-slider-thumb{cursor:grabbing}
+  #vyber4 #hodina::-moz-range-track{height:6px;border-radius:6px;background:#343043}
+  #vyber4 #hodina::-moz-range-progress{height:6px;border-radius:6px;background:var(--em)}
+  #vyber4 #hodina::-moz-range-thumb{background:#fff;width:var(--th);height:var(--th);border:none;border-radius:50%;box-shadow:0 0 0 4px var(--em);cursor:grab}
   #vyber4 #hodina:focus-visible{outline:2px solid var(--em);outline-offset:6px}
   #vyber4 .radek{display:flex;align-items:center;border-bottom:1px solid #282634;gap:26px}
   #vyber4 .radek label{display:flex;align-items:center;gap:14px;cursor:pointer;flex:1;padding:16px 0}
@@ -627,7 +634,7 @@ img.tl{object-fit:contain}
       root.querySelectorAll('.radek').forEach((r,i)=>{r.querySelector('span').textContent=fmt(v[i])+' h';if(r.querySelector('input').checked){hours+=v[i];count++}});
       const sl=q('#hodina'),rate=Number(sl.value);
       q('#sazba').textContent=fmt(rate)+' Kč';
-      sl.style.setProperty('--fill',(rate-sl.min)/(sl.max-sl.min)*100+'%');
+      {const t=(rate-sl.min)/(sl.max-sl.min);sl.style.setProperty('--fill',`calc(${t*100}% + ${(0.5-t)*18}px)`)}
       const monthly=hours*rate,impl=v[5],run=v[6],cost=impl+12*run,net=12*monthly-cost,roi=cost>0?net/cost*100:null;
       q('output').innerHTML=`<strong>${fmt(hours)} h</strong>`;
       q('aside p').hidden=!!count;
