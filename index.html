@@ -393,8 +393,10 @@ img.tl{object-fit:contain}
   #dmod .x:hover{border-color:var(--em)}
   #dmod :is(.sw button,.x,.ft button):focus-visible{outline:2px solid var(--em);outline-offset:2px}
   #dmod iframe{flex:1;width:100%;border:0;background:#07060f}
-  #dmod .save{display:none;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 22px;border-top:1px solid #1d1b29;background:rgb(45 212 191 / .08)}
-  #dmod .save.on{display:flex;animation:dm-in .3s ease-out}
+  #dmod .save{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 22px;border-top:1px solid #1d1b29;background:rgb(45 212 191 / .08)}
+  #dmod .save :is(strong,b){transition:color .4s,opacity .4s}
+  #dmod .save:not(.on) strong{color:var(--mute);font-weight:600}
+  #dmod .save:not(.on) b{color:var(--mute);opacity:.6}
   #dmod .save strong{font-size:1.05rem;color:#2dd4bf}
   #dmod .save span{font-size:.85rem;color:var(--mute)}
   #dmod .save span b{display:block;color:#fff;font-size:1rem}
@@ -405,7 +407,7 @@ img.tl{object-fit:contain}
   #dmod .ft .back{color:var(--mute);font-size:.92rem}
   #dmod .ft .back:hover{color:#fff}
   @media(max-width:700px){#dmod{width:100vw;height:100dvh;border-radius:0}#dmod .sw{order:3;margin-left:0;width:100%}#dmod .x{margin-left:auto}}
-  @media(prefers-reduced-motion:reduce){#dema .dcard{transition:none}#dmod[open],#dmod .save.on{animation:none}}
+  @media(prefers-reduced-motion:reduce){#dema .dcard{transition:none}#dmod[open]{animation:none}#dmod .save :is(strong,b){transition:none}}
   </style>
   <div class="wrap">
     <div id="vyber4">
@@ -444,7 +446,7 @@ img.tl{object-fit:contain}
     const D=[{"t": "Marketingový report", "u": "dashboard.html", "man": 90, "auto": 5, "steps": ["Data ze všech marketingových nástrojů se stáhnou každou noc", "Každá metrika má jeden nejrelevantnější zdroj", "Přehled ukáže cestu od návštěvy po platbu", "Report pro vedení se sestaví sám i s doporučeními"], "tech": ["Demo: HTML a JavaScript v prohlížeči, modelová data", "V praxi: GA4, Search Console, PostHog, reklamní systémy, Google Sheets"]}, {"t": "Tvorba obsahu", "u": "obsah.html", "man": 120, "auto": 15, "steps": ["Vložíte zápis rozhovoru", "AI vybere nejsilnější myšlenky a citace", "Vznikne článek, newsletter, LinkedIn a scénář reels", "Text se zkontroluje podle pravidel značky a tónu"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní data", "V praxi: Claude, vlastní skill s hlasem značky, znalostní báze"]}, {"t": "Oslovení firem", "u": "leady.html", "man": 60, "auto": 8, "steps": ["Automatizace sleduje veřejné signály účetních kanceláří", "Každou firmu ohodnotí podle vah, které si nastavíte", "Popíše její potřebu", "Napíše oslovení na míru, které před odesláním zkontrolujete"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní data", "V praxi: Claude, AI agent pro dohledání informací, Notion jako CRM"]}, {"t": "Zpracování faktur", "u": "faktury.html", "man": 45, "auto": 3, "steps": ["Vyberete vzorovou fakturu nebo vložíte vlastní text", "Automatizace vytáhne údaje", "Ověří IČO, DPH, splatnost a duplicitu", "Navrhne předkontaci a připraví export do CSV"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní faktury", "V praxi: Claude, kontrolní pravidla, export pro účetní software"]}, {"t": "Třídění dokladů", "u": "doklady.html", "man": 40, "auto": 3, "steps": ["Do sdílené schránky přijdou doklady od klientů", "U každého e-mailu se pozná typ dokladu", "Doklad se přiřadí klientovi a uloží do složky", "Urgentní věci se posunou nahoru"], "tech": ["Demo: HTML a JavaScript v prohlížeči, fiktivní e-maily", "V praxi: e-mailová schránka, Claude pro rozpoznání dokladu, Google Drive"]}];
     const root=document.getElementById('dema'),dlg=document.getElementById('dmod'),fr=dlg.querySelector('iframe');
     const sw=dlg.querySelector('.sw'),save=dlg.querySelector('.save');
-    let cur=0;const V='20261215b';
+    let cur=0;const V='20261215c';
     D.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.textContent=d.t;b.onclick=()=>open(k);sw.append(b)});
     function addSave(k){
       if(k!==cur||!dlg.open)return;const d=D[k],m=d.man-d.auto;
@@ -465,6 +467,9 @@ img.tl{object-fit:contain}
       [...sw.children].forEach((b,i)=>b.setAttribute('aria-current',i===k));
       sw.children[k].scrollIntoView({block:'nearest',inline:'nearest'});
       save.classList.remove('on');
+      save.querySelector('strong').textContent='Vyzkoušejte demo a uvidíte úsporu času';
+      save.querySelectorAll('b').forEach(x=>x.textContent='–');
+      const last=k===D.length-1;dlg.querySelector('.next').textContent=last?'← Předchozí automatizace':'Vyzkoušet další automatizaci →';
       fr.src=d.u+'?v='+V;
       if(!dlg.open){dlg.showModal();document.documentElement.style.overflow='hidden'}
     }
@@ -473,7 +478,7 @@ img.tl{object-fit:contain}
     dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';fr.src='about:blank'});
     dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
     dlg.querySelector('.back').onclick=()=>dlg.close();
-    dlg.querySelector('.next').onclick=()=>open((cur+1)%D.length);
+    dlg.querySelector('.next').onclick=()=>open(cur===D.length-1?cur-1:cur+1);
   })();
   </script>
   <script>

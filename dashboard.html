@@ -552,7 +552,7 @@ render();
     const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(n===undefined)return;e.preventDefault();show((n+tabs.length)%tabs.length,true)});
   const h=secs.findIndex(x=>'#'+x.id===location.hash);show(h<0?0:h);
 }
-window.ajDone=true;window.dispatchEvent(new Event('aj:done'));
+addEventListener('click',function f(e){if(!e.target.closest('button,a,summary,select'))return;removeEventListener('click',f);window.ajDone=true;window.dispatchEvent(new Event('aj:done'))});
 }
 </script>
 </body>
